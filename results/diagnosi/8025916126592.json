@@ -48,7 +48,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 328843,
+   "byte": 328829,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -336,11 +336,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=w_sErwUpr8FH0A9S0o52VhQx9QKODy_tCNKSe0RLuoJo1XYCSrZaHlKZa5ge6sKxM0gS8123QxLldbLJ6xWAbKEu9-MABxKC2WxP2Iisw9E%3D&searchTerm=8025916126592",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=z-IjQZgbaI3c-AhnVwJmBlndeDXW6GTgE90FER3hlL44PW1YzjAZtgId8qieomZV_SFnpmIx8fVUtZgrXxsphmBREXG6-gIwm99DSeefT_o%3D&searchTerm=8025916126592",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 232491,
+   "byte": 232503,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -507,15 +507,27 @@
  "C_verifica_del_servizio": {
   "consultabili": 14,
   "provate": 14,
-  "confermate": 0,
+  "confermate": 1,
   "somiglianze": 0,
   "incomplete": 0
  },
- "C_conferme_salvate": [],
+ "C_conferme_salvate": [
+  {
+   "chain": "Todis",
+   "level": 2,
+   "url": "https://todisacasa.it/prodotto/solo-sano-semi-di-zucca-decorticati-1248013",
+   "title": "Semi di zucca decorticati",
+   "price": 2.69
+  }
+ ],
  "C_esiti_per_catena": [
   {
    "chain": "Prezzemolo & Vitale",
    "outcome": "bloccato"
+  },
+  {
+   "chain": "Todis",
+   "outcome": "confermato"
   },
   {
    "chain": "Bofrost",
@@ -563,10 +575,6 @@
   },
   {
    "chain": "Oasi",
-   "outcome": "scheda_senza_codice"
-  },
-  {
-   "chain": "Todis",
    "outcome": "scheda_senza_codice"
   }
  ]
