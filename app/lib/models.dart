@@ -104,6 +104,19 @@ class OffersState {
       );
 }
 
+/// Ricerca aperta sul web (OmniRoute): in_corso = i risultati arrivano da soli, l'app si aggiorna.
+class DiscoveryInfo {
+  final String state; // non_configurato | non_avviata | in_corso | completata | errore
+  final int candidates, verified;
+  const DiscoveryInfo({required this.state, required this.candidates, required this.verified});
+  bool get inProgress => state == 'in_corso';
+  factory DiscoveryInfo.fromJson(Map<String, dynamic> j) => DiscoveryInfo(
+        state: _str(j['state']) ?? 'non_configurato',
+        candidates: _int(j['candidates']),
+        verified: _int(j['verified']),
+      );
+}
+
 class Basis {
   final int level;
   final String label;
@@ -180,6 +193,7 @@ class ScanResponse {
   final List<CatalogItem> catalogs, catalogNameMatches;
   final List<OfferItem> onlineOffers;
   final OffersState offersState;
+  final DiscoveryInfo discovery;
   final List<StoreItem> storesWithProduct, storesWithoutInfo;
   final IndexingInfo indexing;
   final List<LimitItem> limits;
@@ -192,6 +206,7 @@ class ScanResponse {
     required this.catalogNameMatches,
     required this.onlineOffers,
     required this.offersState,
+    required this.discovery,
     required this.storesWithProduct,
     required this.storesWithoutInfo,
     required this.indexing,
@@ -210,6 +225,7 @@ class ScanResponse {
       catalogNameMatches: _list(j['catalog_name_matches'], CatalogItem.fromJson),
       onlineOffers: _list(j['online_offers'], OfferItem.fromJson),
       offersState: OffersState.fromJson((j['online_offers_state'] as Map<String, dynamic>?) ?? const {}),
+      discovery: DiscoveryInfo.fromJson((j['discovery'] as Map<String, dynamic>?) ?? const {}),
       storesWithProduct: _list(j['stores_with_product_in_catalog'], StoreItem.fromJson),
       storesWithoutInfo: _list(j['stores_without_information'], StoreItem.fromJson),
       indexing: IndexingInfo.fromJson((j['indexing'] as Map<String, dynamic>?) ?? const {}),

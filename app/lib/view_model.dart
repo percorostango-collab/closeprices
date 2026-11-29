@@ -23,10 +23,11 @@ class SectionVm {
 class ResultVm {
   final String headline;
   final String? subline, imageUrl;
-  final bool recognized, canSuggestName;
+  final bool recognized, canSuggestName, refreshing;
   final List<SectionVm> sections;
   final List<LimitItem> limits; // avvisi prima, informazioni dopo
-  const ResultVm(this.headline, this.subline, this.imageUrl, this.recognized, this.canSuggestName, this.sections, this.limits);
+  const ResultVm(this.headline, this.subline, this.imageUrl, this.recognized, this.canSuggestName, this.sections, this.limits,
+      {this.refreshing = false});
 }
 
 String formatDistance(int m) {
@@ -181,5 +182,6 @@ ResultVm buildResult(ScanResponse r) {
 
   final limits = [...r.limits.where((l) => l.isWarning), ...r.limits.where((l) => !l.isWarning)];
   return ResultVm(headline, subline, p.imageUrl, p.recognized, p.state == 'non_riconosciuto',
-      [offers, catalogs, if (r.catalogNameMatches.isNotEmpty) nameMatches, withProduct, others], limits);
+      [offers, catalogs, if (r.catalogNameMatches.isNotEmpty) nameMatches, withProduct, others], limits,
+      refreshing: r.discovery.inProgress);
 }

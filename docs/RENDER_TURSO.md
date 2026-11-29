@@ -65,3 +65,26 @@ Da lì in poi gira da solo: ogni ora la coda dei prodotti, ogni giorno la scoper
 Con questi numeri bastano per circa 100-200 prodotti diversi al mese. Se superi la quota gratuita dovresti passare a un piano a pagamento: non è gratuito oltre.
 
 **Come si leggono i prezzi.** Ogni riga dice come è stata trovata: *"trovato cercando il codice a barre"* oppure *"somiglianza di nome: controlla che sia lo stesso prodotto"*. Non sono verificati sulla pagina del negozio.
+
+## 7. Ricerca aperta sul web con OmniRoute
+Per trovare i negozi online che non sono nel registro (SpesaSicura, Carrefour, grossisti, ecc.) il servizio usa OmniRoute:
+**OmniRoute propone** gli indirizzi (ricerca web) e **il nostro codice li verifica** leggendo la pagina vera. L'LLM non inventa
+indirizzi e non decide da solo che un prodotto "c'è": un prezzo indicato dall'LLM vale solo se la frase che lo contiene esiste
+davvero, parola per parola, nella pagina.
+
+**Su Render → Environment** (serve un OmniRoute raggiungibile da internet: se gira solo sul tuo PC, Render non lo vede):
+| Nome | Valore |
+|---|---|
+| `PV_OMNIROUTE_URL` | l'indirizzo pubblico di OmniRoute (con o senza `/v1` finale) |
+| `PV_OMNIROUTE_KEY` | la chiave API di OmniRoute |
+| `PV_LLM_MODEL` | il nome del modello o della combo per la chat (senza, non si usa l'LLM) |
+| `PV_SEARCH_PROVIDER` | facoltativo: provider di ricerca da usare |
+| `PV_FETCH_PROVIDER` | facoltativo: provider per leggere le pagine che bloccano i nostri server |
+
+Poi apri `https://prezzi-vicini-api.onrender.com/v1/diag/omniroute`: fa una prova dal vivo di ricerca, lettura e chat e dice, per
+ciascuna, se ha funzionato e com'è fatta la risposta (solo le chiavi dei campi, mai i contenuti né la chiave). Se qualcosa non
+torna, incollami quella risposta: le risposte di ricerca di OmniRoute seguono lo schema di ciascun provider e il lettore le
+accetta in più forme, ma l'unica prova vera è quella.
+
+**Tempi.** La scoperta parte insieme al resto della scansione e la scansione aspetta fino a 25 secondi (`PV_DISCOVERY_BUDGET_S`);
+se non ha finito, risponde comunque e l'app si aggiorna da sola ogni 12 secondi. Il risultato resta salvato 7 giorni.

@@ -51,3 +51,12 @@ Un nome simile **non** vale come prova.
 - **Somiglianze per nome nei cataloghi**: quando il codice non compare in nessuna scheda, si cerca per nome e si accetta una scheda solo se il titolo ha la stessa marca, lo stesso formato, la stessa confezione e nessuna variante in più (per esempio "plant-based", "zero", "light"). Compaiono in una sezione a parte, come *"possibile corrispondenza, NON verificata col codice a barre"*, e **non** sbloccano i negozi vicini.
 - **Più banche dati per riconoscere il prodotto**: se Open Food Facts non conosce il codice si prova Open Beauty Facts, Open Pet Food Facts e Open Products Facts.
 - **Suggerimento di nome**: per un prodotto non riconosciuto, il titolo indicato da Google Shopping viene mostrato come suggerimento *non verificato*; il prodotto resta "non riconosciuto".
+
+## Aggiunte del 27/11/2026
+- **Una conferma non può più essere l'eco della ricerca.** Sui siti veri alcune pagine di ricerca ripetevano il codice cercato (casella,
+  titolo, intestazione "Risultati per…", indirizzo con `?s=…`) e venivano scambiate per prodotti. Ora un codice dopo un `?`, in un
+  campo di ricerca o dopo una frase come "Risultati per" non conta. Un codice nel *percorso* di un indirizzo di prodotto
+  (`/p/nome/8001250120267.html`) invece sì. Le conferme false salvate prima della correzione sono state cancellate.
+- **Schede che citano altri codici** (prodotti correlati): valgono se la pagina dichiara un solo prodotto e il titolo è coerente col prodotto cercato.
+- **Ricerca aperta sul web (OmniRoute)**: vedi `docs/RENDER_TURSO.md`, sezione 7. Limiti: dipende da ciò che i provider di ricerca restituiscono; un sito che blocca
+  sia i nostri server sia quelli di OmniRoute resta invisibile; un prezzo letto dall'LLM è sempre un riferimento, non un prezzo certificato.

@@ -46,14 +46,19 @@
    "chain": "Conad",
    "level": 1,
    "level_label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-   "url": "http://127.0.0.1:41329/prodotto/acqua-1",
+   "url": "http://127.0.0.1:44521/prodotto/acqua-1",
    "title": "Acqua Uliveto 1,5 L",
    "price": 0.89,
    "currency": "EUR",
-   "verified_at": "2026-11-27T06:14:49Z"
+   "verified_at": "2026-11-29T02:25:50Z"
   }
  ],
  "catalog_name_matches": [],
+ "discovery": {
+  "state": "non_configurato",
+  "candidates": 0,
+  "verified": 0
+ },
  "stores_with_product_in_catalog": [
   {
    "chain": "Conad",
@@ -66,7 +71,7 @@
    "basis": {
     "level": 1,
     "label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-    "url": "http://127.0.0.1:41329/prodotto/acqua-1",
+    "url": "http://127.0.0.1:44521/prodotto/acqua-1",
     "price": 0.89,
     "currency": "EUR"
    }
@@ -82,7 +87,7 @@
    "basis": {
     "level": 1,
     "label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-    "url": "http://127.0.0.1:41329/prodotto/acqua-1",
+    "url": "http://127.0.0.1:44521/prodotto/acqua-1",
     "price": 0.89,
     "currency": "EUR"
    }
@@ -132,12 +137,17 @@
   {
    "code": "COVERAGE",
    "severity": "info",
-   "text": "Cataloghi consultabili in automatico: 1 su 51 catene. Le altre bloccano gli accessi automatici, mostrano i prodotti solo con JavaScript o non indicano il codice a barre: per quelle non possiamo dire nulla."
+   "text": "Cataloghi consultabili in automatico: 1 su 62. Le altre bloccano gli accessi automatici, mostrano i prodotti solo con JavaScript o non indicano il codice a barre: per quelle non possiamo dire nulla."
   },
   {
    "code": "OFFERS_INFO",
    "severity": "info",
    "text": "I prezzi online sono riferimenti trovati su Google Shopping: spedizione, disponibilità e condizioni dipendono dal negozio online."
+  },
+  {
+   "code": "DISCOVERY_NOT_CONFIGURED",
+   "severity": "info",
+   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",

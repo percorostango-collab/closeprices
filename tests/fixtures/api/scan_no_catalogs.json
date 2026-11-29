@@ -24,6 +24,11 @@
  },
  "catalogs": [],
  "catalog_name_matches": [],
+ "discovery": {
+  "state": "non_configurato",
+  "candidates": 0,
+  "verified": 0
+ },
  "stores_with_product_in_catalog": [],
  "stores_without_information": [
   {
@@ -88,6 +93,11 @@
    "code": "OFFERS_NOT_CONFIGURED",
    "severity": "warning",
    "text": "I prezzi online di riferimento non sono attivi: manca la chiave del servizio di ricerca (PV_SERPAPI_KEY)."
+  },
+  {
+   "code": "DISCOVERY_NOT_CONFIGURED",
+   "severity": "info",
+   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",

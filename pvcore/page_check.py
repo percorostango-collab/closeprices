@@ -36,6 +36,7 @@ class PageResult:
     matched_name: str | None = None
     product_count: int = 0       # prodotti dichiarati nei dati strutturati della pagina
     is_listing: bool = False     # più prodotti: l'identità della pagina non è scontata
+    crowded: bool = False        # cita molti altri codici (prodotti correlati): il titolo deve confermare il prodotto
     detail: str = ""
 
     @property
@@ -91,6 +92,10 @@ LISTING_THRESHOLD = 3
 
 
 _ECHO_CTX = re.compile(r"(?:query|search|searchterm|term|keywords?|text|ricerca|cerca|q|s)[\"']?\s*[:=]\s*[\"']?$", re.I)
+_ECHO_TEXT = re.compile(
+    r"(?:risultat[oi]\s+(?:della\s+ricerca\s+)?(?:per|di)|ricerca\s+(?:per|di)|hai\s+cercato|cercato\s+per|cerca(?:to)?\s*:|"
+    r"nessun\s+risultat[oi]\s+(?:trovat[oi]\s+)?per|search\s+results?\s+for|results?\s+for|no\s+results?\s+for)"
+    r"[\s:]*(?:[\"'«“]|&laquo;|&quot;|&ldquo;)?\s*$", re.I)
 _TOKEN_BREAK = " \t\n\r\"'<>(),;"
 
 
@@ -105,7 +110,7 @@ def _is_echo(s: str, i: int, j: int) -> bool:
     before = s[a:i].lower()
     if "?" in before or "%3f" in before:
         return True
-    return bool(_ECHO_CTX.search(s[max(0, i - 40):i]))
+    return bool(_ECHO_CTX.search(s[max(0, i - 40):i])) or bool(_ECHO_TEXT.search(s[max(0, i - 70):i]))
 
 
 def real_match(rx, s: str) -> bool:
@@ -161,7 +166,8 @@ def check_page(html, gtin: str, status: int = 200) -> PageResult:
         body = s.string or s.get_text() or ""
         if body and real_match(rx, body):
             return PageResult(Verdict.CONFIRMED_JSON, product_count=count,
-                              is_listing=count > 1 or distinct_valid_gtins(body) >= LISTING_THRESHOLD,
+                                  is_listing=count > 1 or (distinct_valid_gtins(body) >= LISTING_THRESHOLD and count == 0),
+                              crowded=distinct_valid_gtins(body) >= LISTING_THRESHOLD,
                               detail="script/JSON incorporato")
 
     # 3) testo e attributi, senza script e stili
@@ -173,7 +179,8 @@ def check_page(html, gtin: str, status: int = 200) -> PageResult:
     flat = str(soup)
     if real_match(rx, flat):
         return PageResult(Verdict.CONFIRMED_TEXT, product_count=count,
-                          is_listing=count > 1 or distinct_valid_gtins(flat) >= LISTING_THRESHOLD,
+                          is_listing=count > 1 or (distinct_valid_gtins(flat) >= LISTING_THRESHOLD and count == 0),
+                          crowded=distinct_valid_gtins(flat) >= LISTING_THRESHOLD,
                           detail="testo o attributo della pagina")
     return PageResult(Verdict.ABSENT, product_count=count)
 

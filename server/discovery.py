@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup
 
 from probe.probe import NOT_PRODUCT, brand_tokens, is_product_url, page_title
 from pvcore.gtin import boundary_regex, gtin_variants
-from pvcore.identity import name_match
+from pvcore.identity import name_match, title_supports
 from pvcore.page_check import (Verdict, check_page, distinct_valid_gtins, find_prices, looks_blocked,
                                real_match)
 from pvcore.registry import source_for_url
@@ -128,6 +128,9 @@ def analyse(url, gtin, product, fetcher, robots, omni, llm):
         text = soup.get_text(" ", strip=True)
         if pr.confirmed and not (pr.is_listing and not (pr.verdict == Verdict.CONFIRMED_STRUCTURED and pr.matched_name)):
             level = 1 if pr.verdict == Verdict.CONFIRMED_STRUCTURED else 2
+            if pr.crowded and pr.verdict != Verdict.CONFIRMED_STRUCTURED and not title_supports(
+                    product.get("brand") or "", product.get("name") or "", title):
+                level = None
         sp = find_prices(html)
         price = sp[0][0] if sp else None
     else:

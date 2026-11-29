@@ -65,6 +65,9 @@ void main(List<String> args) {
   check(full.limits.any((l) => l.code == 'OFFERS_INFO'), 'avviso sui prezzi online');
   check(full.catalogNameMatches.isEmpty && !vm.sections.any((x) => x.id == 'namematches'), 'nessuna sezione somiglianze se vuota');
 
+  check(full.discovery.state == 'non_configurato' && !vm.refreshing, 'ricerca sul web non attiva: nessun aggiornamento automatico');
+  check(full.limits.any((l) => l.code == 'DISCOVERY_NOT_CONFIGURED'), 'avviso: ricerca sul web non attiva');
+
   // --- prodotto sconosciuto: deve dirlo chiaramente
   final unk = load(dir, 'scan_unknown');
   final u = buildResult(unk);

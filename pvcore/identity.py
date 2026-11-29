@@ -142,3 +142,13 @@ def name_match(brand: str, name: str, quantity: str, title: str):
     if extra:
         return False, f"variante in più: {extra[0]}"
     return True, ""
+
+
+def title_supports(brand: str, name: str, title: str) -> bool:
+    """Il titolo della pagina è coerente col prodotto cercato? Serve per le pagine che citano anche altri codici
+    (prodotti correlati): lì il codice da solo non basta, il titolo deve contenere almeno una parola DISTINTIVA
+    del nome (non 'acqua', 'minerale'...) o la marca, e il resto del nome non deve contraddirlo."""
+    t = (title or "").lower()
+    toks = [stem(w) for w in re.split(r"[^a-zà-ú]+", (name or "").lower()) if len(w) >= 4 and w not in GENERIC]
+    toks += [stem(w) for w in re.split(r"[^a-zà-ú]+", (brand or "").lower()) if len(w) >= 3]
+    return bool(toks) and any(k in t for k in toks) and identity_ok(name or "", title or "")

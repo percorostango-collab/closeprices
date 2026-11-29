@@ -135,3 +135,17 @@ def test_search_page_echoing_the_code_is_not_a_confirmation():
 def test_echo_in_results_does_not_break_the_real_card():
     out, ev, att, _ = run("json", decoys=2)
     assert att == {"Conad": "confermato"} and ev[0]["url"].endswith("/prodotto/acqua-1") and "cerca" not in ev[0]["url"]
+
+
+# ---- il caso Todis reale: la scheda vera cita anche i codici dei prodotti correlati ----
+PU = {"brand": "Uliveto", "name": "Acqua minerale naturale", "quantity": "1,5 l"}
+
+
+def test_crowded_page_with_a_coherent_title_is_still_a_proof():
+    out, ev, att, _ = run("crowded_ok", product=PU)
+    assert att == {"Conad": "confermato"} and ev[0]["level"] == 2 and ev[0]["price"] == 0.89
+
+
+def test_crowded_page_of_another_product_that_lists_our_code_is_not():
+    out, ev, att, _ = run("crowded_wrong", product=PU)
+    assert ev == [] and att["Conad"] != "confermato"

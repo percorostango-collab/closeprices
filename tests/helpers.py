@@ -46,6 +46,12 @@ def page_for(mode, gtin):
         return '<script type="application/ld+json">%s</script><h1>Acqua Sant Anna</h1>' % json.dumps(node)
     if mode == "carousel":
         return ("<h1>Acqua</h1><p>EAN 8020141800002</p><ul><li>%s</li><li>8001620014172</li><li>80134091</li></ul>" % gtin)
+    if mode in ("crowded_ok", "crowded_wrong"):
+        name = "Acqua Uliveto 1,5 L" if mode == "crowded_ok" else "Acqua Sant'Anna 1,5 L"
+        node = {"@type": "Product", "name": name, "offers": {"@type": "Offer", "price": "0.89", "priceCurrency": "EUR"}}
+        related = "".join(f'<li data-ean="{c}">altro</li>' for c in ("8020141800002", "8001620014172", "80134091", "80412021"))
+        ours = f'<span data-ean="{gtin}"></span>' if mode == "crowded_ok" else f'<li data-ean="{gtin}">correlato</li>'
+        return ('<script type="application/ld+json">%s</script><h1>%s</h1>%s<ul>%s</ul>' % (json.dumps(node), name, ours, related))
     if mode == "nocode_variant":
         return "<h1>Acqua Uliveto Zero 1,5 L</h1><p>Prezzo 0,99 €</p>"
     return "<h1>Acqua Uliveto 1,5 L</h1><p>Prezzo 0,89 €</p>"          # nocode

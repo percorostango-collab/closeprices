@@ -80,11 +80,18 @@ ECHOES = {
     "script search=": f'<script>var u="search={CODE}";</script>',
     "returnurl codificato": f'<a href="/login?returnurl=https%3A%2F%2Fx.it%2F%3Fs%3D{CODE}">Accedi</a>',
     "canonical ?q=": f'<head><link rel="canonical" href="https://x.it/cerca?q={CODE}"></head><body>x</body>',
+    "intestazione 'Risultati per'": f"<h1>Risultati per {CODE}</h1>",
+    "intestazione con virgolette": f"<h1>Risultati della ricerca per «{CODE}»</h1>",
+    "'Hai cercato'": f"<p>Hai cercato: {CODE}</p>",
+    "nessun risultato": f'<p>Nessun risultato per "{CODE}"</p>',
+    "search results for": f"<h2>Search results for {CODE}</h2>",
 }
 GENUINE = {
     "percorso prodotto in JSON (Carrefour)": (f'<script>var p={{"url":"https://www.carrefour.it/p/de-cecco/{CODE}.html"}}</script>', "confirmed_embedded_json"),
     "testo EAN": (f"<p>Codice EAN: {CODE}</p>", "confirmed_text"),
     "attributo dati": (f'<div data-product-ean="{CODE}">Prodotto</div>', "confirmed_text"),
+    "codice a barre in chiaro": (f"<p>Codice a barre {CODE}</p>", "confirmed_text"),
+    "codice con trattino": (f"<li>Cod. prodotto per il confronto: EAN {CODE}</li>", "confirmed_text"),
     "JSON-LD": ('<script type="application/ld+json">{"@type":"Product","gtin13":"%s"}</script>' % CODE, "confirmed_structured"),
 }
 
@@ -100,3 +107,18 @@ def test_genuine_product_codes_still_confirm(name):
     from pvcore.page_check import check_page
     html, expected = GENUINE[name]
     assert check_page(f"<html><body>{html}</body></html>", CODE).verdict.value == expected
+
+
+def test_page_with_one_declared_product_and_related_codes_is_not_a_listing():
+    from pvcore.page_check import Verdict, check_page
+    html = ('<script type="application/ld+json">{"@type":"Product","name":"Semi di zucca","offers":{"price":"2.69"}}</script>'
+            '<span data-ean="8025916126592"></span><ul>' + "".join(f'<li data-ean="{c}"></li>' for c in
+            ("8020141800002", "8001620014172", "80134091", "80412021")) + "</ul>")
+    r = check_page(html, "8025916126592")
+    assert r.verdict == Verdict.CONFIRMED_TEXT and r.crowded and not r.is_listing
+
+
+def test_page_with_many_codes_and_no_declared_product_stays_a_listing():
+    from pvcore.page_check import check_page
+    r = check_page(page("carousel_text.html"), "8008490000021")
+    assert r.is_listing and r.crowded

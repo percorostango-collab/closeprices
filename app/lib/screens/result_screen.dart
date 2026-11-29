@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -19,6 +20,8 @@ class _ResultScreenState extends State<ResultScreen> {
   String? _error;
   String? _locationNote;
   bool _loading = true;
+  Timer? _timer;
+  int _refreshes = 0;
 
   @override
   void initState() {
@@ -42,9 +45,27 @@ class _ResultScreenState extends State<ResultScreen> {
         desiredAccuracy: LocationAccuracy.medium, timeLimit: const Duration(seconds: 15));
   }
 
-  Future<void> _load() async {
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  /// Mentre il servizio cerca altri negozi sul web, richiede il risultato ogni 12 secondi (massimo 8 volte).
+  void _scheduleRefresh() {
+    _timer?.cancel();
+    if (_vm?.refreshing == true && _refreshes < 8) {
+      _timer = Timer(const Duration(seconds: 12), () {
+        _refreshes++;
+        _load(silent: true);
+      });
+    }
+  }
+
+  Future<void> _load({bool silent = false}) async {
+    if (!silent) _refreshes = 0;
     setState(() {
-      _loading = true;
+      _loading = !silent;
       _error = null;
       _locationNote = null;
     });
@@ -59,10 +80,13 @@ class _ResultScreenState extends State<ResultScreen> {
         lon: pos == null ? null : double.parse(pos.longitude.toStringAsFixed(2)),
         radiusKm: widget.radiusKm,
       );
-      if (mounted) setState(() {
-            _vm = buildResult(r);
-            _loading = false;
-          });
+      if (mounted) {
+        setState(() {
+          _vm = buildResult(r);
+          _loading = false;
+        });
+        _scheduleRefresh();
+      }
     } on ApiException catch (e) {
       if (mounted) setState(() {
             _error = e.message;
@@ -263,6 +287,14 @@ class _ResultScreenState extends State<ResultScreen> {
         ),
         if (_locationNote != null)
           Padding(padding: const EdgeInsets.all(8), child: Text(_locationNote!)),
+        if (vm.refreshing)
+          const Card(
+            child: ListTile(
+              leading: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
+              title: Text('Sto cercando altri negozi online sul web…'),
+              subtitle: Text('Il risultato si aggiorna da solo.'),
+            ),
+          ),
         for (final s in vm.sections) _section(s),
         _limits(vm.limits),
       ]);

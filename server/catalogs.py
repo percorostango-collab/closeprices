@@ -14,9 +14,9 @@ from bs4 import BeautifulSoup
 from probe.probe import (NOT_PRODUCT, Robots, brand_tokens, candidate_links, find_search, is_js_shell,
                          is_product_url, page_title)
 from pvcore.evidence import from_page_result
-from pvcore.identity import name_match
+from pvcore.identity import name_match, title_supports
 from pvcore.gtin import boundary_regex, gtin_variants
-from pvcore.page_check import check_page, distinct_valid_gtins, find_prices, looks_blocked
+from pvcore.page_check import Verdict, check_page, distinct_valid_gtins, find_prices, looks_blocked
 from pvcore.registry import load_registry, registrable
 
 from .db import now_iso, older_than
@@ -197,6 +197,9 @@ def _check_by_code(gtin, product, prof, fetcher, robots) -> dict:
                 continue
             p = fetcher.get(link)
             pr = check_page(p.text if p.status else None, gtin, p.status or 0)
+            if pr.confirmed and pr.crowded and pr.verdict != Verdict.CONFIRMED_STRUCTURED and not title_supports(
+                    product.get("brand") or "", product.get("name") or "", page_title(BeautifulSoup(p.text, "html.parser"))):
+                continue            # cita molti altri codici (correlati) e il titolo non è il prodotto cercato
             ev = from_page_result(chain, link, pr)
             if ev is None:
                 continue

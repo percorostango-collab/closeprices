@@ -109,3 +109,18 @@ def test_variant_words_only_count_when_the_reference_lacks_them():
 def test_name_match_with_unknown_quantity_still_checks_the_rest():
     assert name_match("Barilla", "Spaghetti n.5", "", "Barilla Spaghetti n.5 500 g")[0]
     assert not name_match("Barilla", "Spaghetti n.5", "", "Barilla Penne Rigate 500 g")[0]
+
+
+from pvcore.identity import title_supports  # noqa: E402
+
+
+@pytest.mark.parametrize("brand,name,title,ok", [
+    ("Todis", "Semi di zucca", "Semi di zucca decorticati", True),            # marca OFF sbagliata, ma il nome distintivo c'è
+    ("Uliveto", "Acqua minerale naturale", "Acqua Uliveto 1,5 L", True),
+    ("Uliveto", "Acqua minerale naturale", "Acqua Sant'Anna 1,5 L", False),   # nome generico: serve la marca
+    ("De Cecco", "Mezzi Rigatoni", "De Cecco Mezzi Rigatoni n.26 500 g", True),
+    ("De Cecco", "Mezzi Rigatoni", "Penne Rigate Barilla", False),
+    ("", "", "Qualsiasi cosa", False),
+])
+def test_title_supports(brand, name, title, ok):
+    assert title_supports(brand, name, title) is ok
