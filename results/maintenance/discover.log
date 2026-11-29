@@ -1,5 +1,5 @@
 Conad: usabile
-Esselunga: senza_ricerca
+Esselunga: bloccato
 Carrefour: usabile
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
@@ -36,7 +36,7 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: senza_ricerca
+D’Ambros: bloccato
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -71,5 +71,5 @@ SpesaSicura: usabile
 ABC Food Service: bloccato
 Rossofine Food: bloccato
 Zaino Food: usabile
-IMA SpA: errore
-{'usabile': 14, 'senza_ricerca': 40, 'bloccato': 13, 'js_senza_ricerca': 6, 'errore': 1}
+IMA SpA: ricerca_post
+{'usabile': 14, 'bloccato': 15, 'js_senza_ricerca': 6, 'senza_ricerca': 38, 'ricerca_post': 1}
