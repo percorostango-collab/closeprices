@@ -1,0 +1,612 @@
+{
+ "codice_dato": "8025916124826",
+ "gtin": "8025916124826",
+ "prodotto": {
+  "state": "riconosciuto",
+  "name": "Noci sgusciate",
+  "brand": "Solosano",
+  "quantity": "100 g",
+  "source": "Open Food Facts"
+ },
+ "A_indirizzi_forniti": [
+  {
+   "url": "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177",
+   "robots_consente": true,
+   "status": 200,
+   "errore": null,
+   "finale": null,
+   "bloccata": false,
+   "byte": 196164,
+   "titolo": "Noci Sgusciate",
+   "js_shell": false,
+   "verdetto": "confirmed_text",
+   "codice_ovunque_nel_html": true,
+   "gtin_dichiarati": {},
+   "prezzi_strutturati": [
+    [
+     1.99,
+     "EUR"
+    ]
+   ],
+   "prezzi_nel_testo": [
+    "19,90",
+    "1,99",
+    "1,99",
+    "17,90",
+    "1,79"
+   ],
+   "esito": "codice_confermato:confirmed_text"
+  }
+ ],
+ "B_catene_consultabili": [
+  {
+   "catena": "Conad",
+   "sito": "https://www.conad.it/",
+   "ricerca": "https://www.conad.it/",
+   "parametro": "q",
+   "url_ricerca": "https://www.conad.it/?q=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 323935,
+   "js_shell": false,
+   "codice_nei_risultati": false,
+   "occorrenze_del_codice": [],
+   "vicino_al_codice": [],
+   "candidati": [
+    {
+     "url": "https://www.conad.it/prodotti-e-marchi/i-nostri-valori",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "I Nostri Valori: Tradizione, Autenticità e Qualità | Conad",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.conad.it/prodotti-e-marchi",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Tutti i prodotti a marchio | Conad",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.conad.it/prodotti-e-marchi/bassi-e-fissi",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Bassi e Fissi Conad, scopri i prodotti e le offerte del volantino | Conad",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.conad.it/prodotti-e-marchi/i-nostri-valori/il-buono-del-paese",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Il Buono del Paese: Prodotti Locali e Tradizioni Italiane | Conad",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.conad.it/prodotti-e-marchi/i-nostri-valori/scelte-di-benessere",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Scelte di Benessere Conad: Alimentazione sana e Cura del corpo | Conad",
+     "prezzi": []
+    }
+   ],
+   "esito": "candidati_senza_codice"
+  },
+  {
+   "catena": "Carrefour",
+   "sito": "https://www.carrefour.it/",
+   "ricerca": "https://www.carrefour.it/search",
+   "parametro": "q",
+   "url_ricerca": "https://www.carrefour.it/search?q=8025916124826",
+   "robots_consente": false,
+   "esito": "robots_vieta"
+  },
+  {
+   "catena": "Todis",
+   "sito": "https://www.todisacasa.it/",
+   "ricerca": "https://todisacasa.it/ricerca",
+   "parametro": "search",
+   "url_ricerca": "https://todisacasa.it/ricerca?search=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 166329,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "Online, scegli la data e l&#39;ora e ricevi la spesa a casa\" /><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5\" /><title>\r \t8025916124826\r </title>\r \t<meta property=\"og:title\" content=\"8025916124826\" />\r \t<meta property=\"og:description\" ",
+    "/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5\" /><title>\r \t8025916124826\r </title>\r \t<meta property=\"og:title\" content=\"8025916124826\" />\r \t<meta property=\"og:description\" content=\"Ordina la Spesa Online, scegli la data e l&#39;ora e",
+    "40\" />\r \t<meta property=\"og:image:height\" content=\"747\" />\r \r \t<meta name=\"twitter:card\" content=\"summary_large_image\" />\r \t<meta name=\"twitter:title\" content=\"8025916124826\" />\r \t<meta name=\"twitter:description\" content=\"Ordina la Spesa Online, scegli la data e l&#39;ora ",
+    "istElement\" itemscope=\"itemscope\" itemtype=\"http://schema.org/ListItem\">\r                         <a itemprop=\"item\" href=\"https://todisacasa.it/ricerca?search=8025916124826\" title=\"8025916124826\"><span itemprop=\"name\">8025916124826</span></a>\r                         <met"
+   ],
+   "vicino_al_codice": [
+    "https://todisacasa.it/",
+    "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177"
+   ],
+   "candidati": [
+    {
+     "url": "https://todisacasa.it/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Todis a Casa | Todis | Consegna a domicilio",
+     "prezzi": []
+    },
+    {
+     "url": "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177",
+     "status": 200,
+     "verdetto": "confirmed_text",
+     "titolo": "Noci Sgusciate",
+     "prezzi": [
+      [
+       1.99,
+       "EUR"
+      ]
+     ]
+    },
+    {
+     "url": "https://todisacasa.it/prodotti-viso_75",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Prodotti viso | Todis a Casa | Consegna a casa",
+     "prezzi": []
+    },
+    {
+     "url": "https://todisacasa.it/prodotti-per-dentiere_158",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Prodotti per dentiere | Todis a Casa | Consegna a casa",
+     "prezzi": []
+    }
+   ],
+   "esito": "confermato"
+  },
+  {
+   "catena": "Migross",
+   "sito": "https://www.emigross.it/",
+   "ricerca": "https://emigross.it/",
+   "parametro": "s",
+   "url_ricerca": "https://emigross.it/?post_type=product&dgwt_wcas=1&s=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 298634,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8025916124826 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
+    " Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/8025916124826/\" /> \t<me",
+    " content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/8025916124826/\" /> \t<meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summa",
+    "meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 8025916124826 - Emigross\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/"
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
+  },
+  {
+   "catena": "Prezzemolo & Vitale",
+   "sito": "https://www.prezzemoloevitale.it/",
+   "ricerca": "https://www.prezzemoloevitale.it/it/catalogsearch/result/",
+   "parametro": "q",
+   "url_ricerca": "https://www.prezzemoloevitale.it/it/catalogsearch/result/?q=8025916124826",
+   "robots_consente": true,
+   "status": 403,
+   "bloccata": true,
+   "esito": "ricerca_non_riuscita"
+  },
+  {
+   "catena": "Oasi",
+   "sito": "https://www.oasitigre.it/",
+   "ricerca": "https://www.oasitigre.it/",
+   "parametro": "address",
+   "url_ricerca": "https://www.oasitigre.it/?addressId=&address=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 132892,
+   "js_shell": false,
+   "codice_nei_risultati": false,
+   "occorrenze_del_codice": [],
+   "vicino_al_codice": [],
+   "candidati": [
+    {
+     "url": "https://www.oasitigre.it/it/prodotti-a-marchio/fatti-buoni.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Fatti Buoni",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.oasitigre.it/it/prodotti-a-marchio/consilia.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Consilia",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.oasitigre.it/it/prodotti-a-marchio/selezione-qualita.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Selezione Qualità",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.oasitigre.it/content/ot/it/it/prodotti-a-marchio/fatti-buoni/natale.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Natale Fatti Buoni",
+     "prezzi": []
+    },
+    {
+     "url": "https://www.oasitigre.it/prodotti/pastarisocibietniciepronti/pastaeriso/consiliasapersceglierepastaalluovofantasiequadruccin49250g-73957.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Consilia Saper Scegliere Pasta all'Uovo Fantasie Quadrucci N.49 250 g",
+     "prezzi": []
+    }
+   ],
+   "esito": "candidati_senza_codice"
+  },
+  {
+   "catena": "Dem",
+   "sito": "https://www.supermercatidem.com/",
+   "ricerca": "https://www.supermercatidem.com/",
+   "parametro": "s",
+   "url_ricerca": "https://www.supermercatidem.com/?s=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 410826,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v27.6 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8025916124826 - Supermercati DEM</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\"",
+    "rcati DEM</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Supermercati DEM\" /> \t<meta property=\"og:url\" content=\"https://www.supermercatidem.com/search/802",
+    "> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Supermercati DEM\" /> \t<meta property=\"og:url\" content=\"https://www.supermercatidem.com/search/8025916124826/\" /> \t<meta property=\"og:site_name\" content=\"Supermercati DEM\" /> \t<meta name=\"twitter:card\" conten",
+    "perty=\"og:site_name\" content=\"Supermercati DEM\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 8025916124826 - Supermercati DEM\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\""
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
+  },
+  {
+   "catena": "Sì con Te",
+   "sito": "https://www.siconte.it/",
+   "ricerca": "https://www.siconte.it/",
+   "parametro": "s",
+   "url_ricerca": "https://www.siconte.it/?ct_post_type=post%3Apage&s=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 106219,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8025916124826 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
+    "Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/8025916124826/\" /> ",
+    "tent=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8025916124826 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/8025916124826/\" /> \t<meta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summ",
+    "eta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 8025916124826 - Si con te\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\"
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
+  },
+  {
+   "catena": "Bofrost",
+   "sito": "https://www.bofrost.it/",
+   "ricerca": "https://www.bofrost.it/search/",
+   "parametro": "q",
+   "url_ricerca": "https://www.bofrost.it/search/?lang=it_IT&q=8025916124826",
+   "robots_consente": true,
+   "status": 404,
+   "bloccata": false,
+   "esito": "ricerca_non_riuscita"
+  },
+  {
+   "catena": "Eismann",
+   "sito": "https://www.eismann.it/",
+   "ricerca": "https://www.eismann.it/ricerca",
+   "parametro": "q",
+   "url_ricerca": "https://www.eismann.it/ricerca?q=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 416894,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "                            <div class=\"module-text\">                                     <a class=\"btn btn-secondary btn-lg mx-1 mb-1 mb-xl-0 active\" href=\"?q=8025916124826\">Prodotti</a>                                                                              <a class",
+    "/a>                                                                              <a class=\"btn btn-secondary btn-lg mx-1 mb-1 mb-xl-0\" href=\"?searchType=blog&q=8025916124826\">                                             Blog                                         </a>    ",
+    ">                                                                              <a class=\"btn btn-secondary btn-lg mx-1 mb-1 mb-xl-0\" href=\"?searchType=recipe&q=8025916124826\">                                             Ricette                                         </a> ",
+    "</a>                                                                              <a class=\"btn btn-secondary btn-lg mx-1 mb-1 mb-xl-0\" href=\"?searchType=faq&q=8025916124826\">                                             FAQs                                         </a>    "
+   ],
+   "vicino_al_codice": [],
+   "candidati": [
+    {
+     "url": "https://www.eismann.it/prodotti-novita",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Prodotti Novità",
+     "prezzi": []
+    }
+   ],
+   "esito": "candidati_senza_codice"
+  },
+  {
+   "catena": "Despar",
+   "sito": "https://www.despar.it/",
+   "ricerca": "https://www.despar.it/it/punti-vendita/",
+   "parametro": "searchTerm",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=sx6J6aEOR86z_sWflYBJXCbh7CyN-Mje218YV2LK10SZKTZSnaVVx0yHg5_--A3LyZwu3fFNpkwYP0R5xwggMMMtPXR5G2o8i4NV4nb5Sf4%3D&searchTerm=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 237357,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "e_campo_ricerca_pv mb-3\">                  <input name=\"data[User][localita_puntovendita]\" placeholder=\"Inserisci la provincia\" class=\"campo_ricerca_pv\" value=\"8025916124826\" type=\"text\" id=\"UserLocalitaPuntovendita\"/>                 <div id=\"icona_ricerca_pv\">           "
+   ],
+   "vicino_al_codice": [],
+   "candidati": [
+    {
+     "url": "https://www.despar.it/it/prodotti-a-marchio-despar/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "I prodotti a marchio Despar",
+     "prezzi": []
+    }
+   ],
+   "esito": "candidati_senza_codice"
+  },
+  {
+   "catena": "Coop",
+   "sito": "https://coopacasa.coopetruria.coop.it/",
+   "ricerca": "https://coopacasa.coopetruria.coop.it/search",
+   "parametro": "q",
+   "url_ricerca": "https://coopacasa.coopetruria.coop.it/search?lang=null&q=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 613518,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "p.it/on/demandware.store/Sites-CoopTi-Site/it_IT/Login-OAuthLoggedEvent\"></div>   <div class=\"page\" data-action=\"Search-Show\" data-querystring=\"lang=null&amp;q=8025916124826\" > <header class=\"cc-header\">                      <div class=\"cc-header__fixedContainer\">         ",
+    "section\">                         <div id=\"gtmProducts\" class=\"cc-search gtmSearchListName gtmPageView\" data-listname=\"Tutte le categorie\" data-searchkeywords=\"8025916124826\"     data-pagename=\"Tutte le categorie\" data-pagetype=\"product list page\" data-language=\"it\"     da",
+    "data-customerid=\"null\" data-customermembercard=\"null\"     data-customerregistered=\"false\">                         <h1 class=\"sr-only\">Risultati di ricerca per 8025916124826</h1>   <div class=\"cc-search__results search-results\">     <div class=\"container\">                 ",
+    "enti, ma non &egrave; stato trovato alcun risultato per:                         <span class=\"font-weight-bold cc-search-keywords\">                             8025916124826                         </span>                     </span>                     <div>              "
+   ],
+   "vicino_al_codice": [],
+   "candidati": [
+    {
+     "url": "https://coopacasa.coopetruria.coop.it/alimenti-per-il-tuo-benessere/integratori-vitamine-e-estratti-naturali/prodotti-gastrointestinali/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Prodotti gastrointestinali",
+     "prezzi": [
+      [
+       8.85,
+       "EUR"
+      ],
+      [
+       5.89,
+       "EUR"
+      ]
+     ]
+    },
+    {
+     "url": "https://coopacasa.coopetruria.coop.it/alimenti-per-il-tuo-benessere/prodotti-per-sportivi/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Prodotti per sportivi",
+     "prezzi": [
+      [
+       2.49,
+       "EUR"
+      ],
+      [
+       1.32,
+       "EUR"
+      ]
+     ]
+    },
+    {
+     "url": "https://coopacasa.coopetruria.coop.it/alimenti-per-il-tuo-benessere/prodotti-per-sportivi/barrette-energetiche/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Barrette energetiche",
+     "prezzi": [
+      [
+       1.85,
+       "EUR"
+      ],
+      [
+       1.39,
+       "EUR"
+      ]
+     ]
+    },
+    {
+     "url": "https://coopacasa.coopetruria.coop.it/alimenti-per-il-tuo-benessere/prodotti-per-sportivi/barrette-proteiche/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Barrette proteiche",
+     "prezzi": [
+      [
+       2.49,
+       "EUR"
+      ],
+      [
+       1.32,
+       "EUR"
+      ]
+     ]
+    },
+    {
+     "url": "https://coopacasa.coopetruria.coop.it/alimenti-per-il-tuo-benessere/prodotti-per-sportivi/gel-energetici/",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Gel energetici",
+     "prezzi": [
+      [
+       2.15,
+       "EUR"
+      ],
+      [
+       1.79,
+       "EUR"
+      ]
+     ]
+    }
+   ],
+   "esito": "candidati_senza_codice"
+  },
+  {
+   "catena": "SpesaSicura",
+   "sito": "https://www.spesasicura.com/",
+   "ricerca": "https://www.spesasicura.com/home/search",
+   "parametro": "desc",
+   "url_ricerca": "https://www.spesasicura.com/home/search?setVce=0&desc=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 20854,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "link\" id=\"LoginPopup\" Title=\"login\" href=\"/buy/AuthorizationBroker/StartLogin?returnurl=https%3A%2F%2Fwww.spesasicura.com%2Fhome%2Fsearch%3FsetVce%3D0%26desc%3D8025916124826\">accedi</a>\r                       <!--  <span class=\"sr-only\">(current)</span> -->\r               ",
+    "text/javascript\">\r           var lastProd = 0;\r           lastScollVuoto = false;\r           loading = false;\r           cancellati = 0;\r           filtDesc = \"8025916124826\";\r           CodRepScelto = \"\";\r           BrandScelto = \"\";\r           TagScelto = '';\r           "
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
+  },
+  {
+   "catena": "Zaino Food",
+   "sito": "https://www.zainofood.it/",
+   "ricerca": "https://zainofood.it/search",
+   "parametro": "q",
+   "url_ricerca": "https://zainofood.it/search?type=product&options%5Bunavailable_products%5D=last&options%5Bprefix%5D=last&q=8025916124826",
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 201758,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "eload\" href=\"//zainofood.it/cdn/shop/t/4/assets/theme.js?v=37771504629849232931679588265\" as=\"script\"><link rel=\"canonical\" href=\"https://zainofood.it/search?q=8025916124826&type=product\" /><link rel=\"shortcut icon\" href=\"//zainofood.it/cdn/shop/files/favicon-zaino.png?v=1",
+    " eccellenze culinarie artigianali, i veri sapori d’Italia.\">    <meta name=\"theme-color\" content=\"#dea56b\">    <title>   Ricerca: 0 risultati trovati per &quot;8025916124826&quot; &ndash; Zaino Foodservice   </title>   <script src=\"https://ajax.googleapis.com/ajax/libs/jqu",
+    "y/2.2.4/jquery.min.js\"></script>      <meta property=\"og:site_name\" content=\"Zaino Foodservice\"> <meta property=\"og:url\" content=\"https://zainofood.it/search?q=8025916124826&type=product\"> <meta property=\"og:title\" content=\"Ricerca: 0 risultati trovati per &quot;8025916124",
+    "property=\"og:url\" content=\"https://zainofood.it/search?q=8025916124826&type=product\"> <meta property=\"og:title\" content=\"Ricerca: 0 risultati trovati per &quot;8025916124826&quot;\"> <meta property=\"og:type\" content=\"website\"> <meta property=\"og:description\" content=\"Zaino "
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
+  }
+ ],
+ "C_verifica_del_servizio": {
+  "consultabili": 14,
+  "provate": 14,
+  "confermate": 1,
+  "somiglianze": 0,
+  "incomplete": 0
+ },
+ "C_conferme_salvate": [
+  {
+   "chain": "Todis",
+   "level": 2,
+   "url": "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177",
+   "title": "Noci Sgusciate",
+   "price": 1.99
+  }
+ ],
+ "C_esiti_per_catena": [
+  {
+   "chain": "Prezzemolo & Vitale",
+   "outcome": "bloccato"
+  },
+  {
+   "chain": "Todis",
+   "outcome": "confermato"
+  },
+  {
+   "chain": "Bofrost",
+   "outcome": "errore"
+  },
+  {
+   "chain": "Dem",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "Migross",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "SpesaSicura",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "Sì con Te",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "Zaino Food",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "Carrefour",
+   "outcome": "robots"
+  },
+  {
+   "chain": "Conad",
+   "outcome": "scheda_senza_codice"
+  },
+  {
+   "chain": "Coop",
+   "outcome": "scheda_senza_codice"
+  },
+  {
+   "chain": "Despar",
+   "outcome": "scheda_senza_codice"
+  },
+  {
+   "chain": "Eismann",
+   "outcome": "scheda_senza_codice"
+  },
+  {
+   "chain": "Oasi",
+   "outcome": "scheda_senza_codice"
+  }
+ ],
+ "D_ricerca_web": {
+  "servizio": "serpapi",
+  "statistiche": {
+   "queries": 1,
+   "candidates": 8,
+   "verified": 1,
+   "errors": [],
+   "backend": "serpapi"
+  },
+  "pagine_verificate": [
+   {
+    "chain": "Todis",
+    "level": 2,
+    "url": "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177?srsltid=AY6E963X9aUncYUDDS1rtzPLwkRalUFPBzhuLRSbvgUPQKk1I04VGXdW",
+    "title": "Noci Sgusciate",
+    "price": 1.99,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   }
+  ]
+ },
+ "E_confronto": {
+  "attesi": 1,
+  "trovati_esatti": [
+   "https://todisacasa.it/prodotto/solosano-noci-sgusciate-1248177"
+  ],
+  "stesso_sito_ma_altra_pagina": [],
+  "non_trovati": [],
+  "trovati_in_piu": []
+ }
+}

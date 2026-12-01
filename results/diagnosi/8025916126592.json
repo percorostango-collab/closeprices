@@ -48,7 +48,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 328829,
+   "byte": 323930,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -202,7 +202,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 133421,
+   "byte": 132892,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -277,7 +277,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 106186,
+   "byte": 106219,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -310,7 +310,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 419747,
+   "byte": 416894,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -336,11 +336,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=z-IjQZgbaI3c-AhnVwJmBlndeDXW6GTgE90FER3hlL44PW1YzjAZtgId8qieomZV_SFnpmIx8fVUtZgrXxsphmBREXG6-gIwm99DSeefT_o%3D&searchTerm=8025916126592",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=sx6J6aEOR86z_sWflYBJXCbh7CyN-Mje218YV2LK10SZKTZSnaVVx0yHg5_--A3LyZwu3fFNpkwYP0R5xwggMMMtPXR5G2o8i4NV4nb5Sf4%3D&searchTerm=8025916126592",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 232503,
+   "byte": 237357,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -577,5 +577,25 @@
    "chain": "Oasi",
    "outcome": "scheda_senza_codice"
   }
- ]
+ ],
+ "D_ricerca_web": {
+  "servizio": "serpapi",
+  "statistiche": {
+   "queries": 1,
+   "candidates": 5,
+   "verified": 0,
+   "errors": [],
+   "backend": "serpapi"
+  },
+  "pagine_verificate": []
+ },
+ "E_confronto": {
+  "attesi": 1,
+  "trovati_esatti": [
+   "https://todisacasa.it/prodotto/solo-sano-semi-di-zucca-decorticati-1248013"
+  ],
+  "stesso_sito_ma_altra_pagina": [],
+  "non_trovati": [],
+  "trovati_in_piu": []
+ }
 }

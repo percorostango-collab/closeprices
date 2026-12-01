@@ -47,7 +47,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 187186,
+   "byte": 187577,
    "titolo": "De Cecco Mezzi Rigatoni n°26 500 g",
    "js_shell": false,
    "verdetto": "confirmed_embedded_json",
@@ -66,6 +66,72 @@
     "1,59"
    ],
    "esito": "codice_confermato:confirmed_embedded_json"
+  },
+  {
+   "url": "https://coopacasa.coopetruria.coop.it/pasta-e-riso/pasta-di-semola/classica/6563.html",
+   "robots_consente": true,
+   "status": 200,
+   "errore": null,
+   "finale": null,
+   "bloccata": false,
+   "byte": 672014,
+   "titolo": "Mezzi rigatoni di semola de cecco n26 sacc. g 500",
+   "js_shell": false,
+   "verdetto": "absent",
+   "codice_ovunque_nel_html": false,
+   "gtin_dichiarati": {},
+   "prezzi_strutturati": [
+    [
+     1.59,
+     "EUR"
+    ]
+   ],
+   "prezzi_nel_testo": [
+    "0,00",
+    "1,59",
+    "3,18"
+   ],
+   "esito": "senza_codice"
+  },
+  {
+   "url": "https://dambros.it/online/prodotto/0000186118",
+   "robots_consente": true,
+   "status": 200,
+   "errore": null,
+   "finale": null,
+   "bloccata": false,
+   "byte": 752815,
+   "titolo": "Mezzi rigatoni integrali n° 26 500g De Cecco",
+   "js_shell": false,
+   "verdetto": "absent",
+   "codice_ovunque_nel_html": false,
+   "gtin_dichiarati": {},
+   "prezzi_strutturati": [
+    [
+     1.69,
+     "EUR"
+    ],
+    [
+     1.88,
+     "EUR"
+    ]
+   ],
+   "prezzi_nel_testo": [
+    "3,38",
+    "1,69",
+    "1,88",
+    "15,87",
+    "138,07"
+   ],
+   "esito": "senza_codice"
+  },
+  {
+   "url": "https://www.easycoop.com/de-cecco-de-cecco-mezzi-rigatoni-n-26-500-g-3352450.html",
+   "robots_consente": true,
+   "status": 403,
+   "errore": null,
+   "finale": null,
+   "esito": "non_leggibile"
   }
  ],
  "B_catene_consultabili": [
@@ -78,7 +144,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 328829,
+   "byte": 323935,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -219,7 +285,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 133421,
+   "byte": 132892,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -294,7 +360,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 106186,
+   "byte": 106219,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -327,7 +393,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 419747,
+   "byte": 416894,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -353,11 +419,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=z-IjQZgbaI3c-AhnVwJmBlndeDXW6GTgE90FER3hlL44PW1YzjAZtgId8qieomZV_SFnpmIx8fVUtZgrXxsphmBREXG6-gIwm99DSeefT_o%3D&searchTerm=8001250120267",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=sx6J6aEOR86z_sWflYBJXCbh7CyN-Mje218YV2LK10SZKTZSnaVVx0yHg5_--A3LyZwu3fFNpkwYP0R5xwggMMMtPXR5G2o8i4NV4nb5Sf4%3D&searchTerm=8001250120267",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 232503,
+   "byte": 237357,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -586,5 +652,96 @@
    "chain": "Todis",
    "outcome": "scheda_senza_codice"
   }
- ]
+ ],
+ "D_ricerca_web": {
+  "servizio": "serpapi",
+  "statistiche": {
+   "queries": 1,
+   "candidates": 7,
+   "verified": 6,
+   "errors": [],
+   "backend": "serpapi"
+  },
+  "pagine_verificate": [
+   {
+    "chain": "Carrefour",
+    "level": 2,
+    "url": "https://www.carrefour.it/p/de-cecco-mezzi-rigatoni-n%C2%B026-500-g/8001250120267.html",
+    "title": "De Cecco Mezzi Rigatoni n°26 500 g",
+    "price": 1.59,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   },
+   {
+    "chain": "Mercatò",
+    "level": 2,
+    "url": "https://www.cosicomodo.it/mercato/savigliano/Pasta-di-semola/De-Cecco-Mezzi-Rigatoni-n26-500-g/p/8001250120267",
+    "title": "De Cecco Mezzi Rigatoni n°26 500 g",
+    "price": 1.55,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   },
+   {
+    "chain": "spesalia.com",
+    "level": 2,
+    "url": "https://spesalia.com/pasta-e-riso/20591-de-cecco-26-mezzi-rigatoni-gr-500-8001250120267.html",
+    "title": "De Cecco Mezzi Rigatoni n.26 500 g | Pasta corta",
+    "price": 1.25,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   },
+   {
+    "chain": "omniaworld.it",
+    "level": 2,
+    "url": "https://www.omniaworld.it/pasta-bianca/11851-de-cecco-mezzi-rigatoni-n-26-500-gr-8001250120267",
+    "title": "The request could not be satisfied",
+    "price": null,
+    "currency": null,
+    "via": "omniroute",
+    "llm": false
+   },
+   {
+    "chain": "SpesaSicura",
+    "level": 1,
+    "url": "https://www.spesasicura.com/product/de-cecco-026-mezzi-rigatoni-gr500-id-3577",
+    "title": "mezzi rigatoni n. 26 de cecco lenta essiccazione - 500 gr",
+    "price": 1.15,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   },
+   {
+    "chain": "youdreamitaly.com",
+    "level": 2,
+    "url": "https://www.youdreamitaly.com/de-cecco-mezzi-rigatoni-n-26-500-g-pasta-di-semola-di-grano-duro-a-lenta-essiccazione?srsltid=AY6E962yUpx_hqKpO3hbp03CSqxCd3RpOQd2ln1wWkT91x94qj2BvV54",
+    "title": "De Cecco Mezzi Rigatoni n° 26 500 g | Pasta di Grano Duro Italiana - You Dream Italy",
+    "price": 2.48,
+    "currency": "EUR",
+    "via": "diretto",
+    "llm": false
+   }
+  ]
+ },
+ "E_confronto": {
+  "attesi": 5,
+  "trovati_esatti": [
+   "https://www.spesasicura.com/product/de-cecco-026-mezzi-rigatoni-gr500-id-3577",
+   "https://www.carrefour.it/p/de-cecco-mezzi-rigatoni-n%C2%B026-500-g/8001250120267.html"
+  ],
+  "stesso_sito_ma_altra_pagina": [],
+  "non_trovati": [
+   "https://coopacasa.coopetruria.coop.it/pasta-e-riso/pasta-di-semola/classica/6563.html",
+   "https://dambros.it/online/prodotto/0000186118",
+   "https://www.easycoop.com/de-cecco-de-cecco-mezzi-rigatoni-n-26-500-g-3352450.html"
+  ],
+  "trovati_in_piu": [
+   "https://www.cosicomodo.it/mercato/savigliano/Pasta-di-semola/De-Cecco-Mezzi-Rigatoni-n26-500-g/p/8001250120267",
+   "https://www.omniaworld.it/pasta-bianca/11851-de-cecco-mezzi-rigatoni-n-26-500-gr-8001250120267",
+   "https://spesalia.com/pasta-e-riso/20591-de-cecco-26-mezzi-rigatoni-gr-500-8001250120267.html",
+   "https://www.youdreamitaly.com/de-cecco-mezzi-rigatoni-n-26-500-g-pasta-di-semola-di-grano-duro-a-lenta-essiccazione?srsltid=AY6E962yUpx_hqKpO3hbp03CSqxCd3RpOQd2ln1wWkT91x94qj2BvV54"
+  ]
+ }
 }
