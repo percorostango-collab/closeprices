@@ -1,93 +1,84 @@
-tessera (35.4, 6.5, 37.4, 8.5): ok (totale 147)
-tessera (35.4, 8.5, 37.4, 10.5): ok (totale 560)
-tessera (35.4, 10.5, 37.4, 12.5): ok (totale 794)
-tessera (35.4, 12.5, 37.4, 14.5): ok (totale 1351)
-tessera (35.4, 14.5, 37.4, 16.5): ok (totale 1983)
-tessera (35.4, 16.5, 37.4, 18.5): ok (totale 1983)
-tessera (35.4, 18.5, 37.4, 18.9): ok (totale 1983)
-tessera (37.4, 6.5, 39.4, 8.5): ok (totale 2011)
-tessera (37.4, 8.5, 39.4, 10.5): ok (totale 2299)
-tessera (37.4, 10.5, 39.4, 12.5): ok (totale 2337)
-tessera (37.4, 12.5, 39.4, 14.5): ok (totale 2973)
-tessera (37.4, 14.5, 39.4, 16.5): ok (totale 4043)
-tessera (37.4, 16.5, 39.4, 18.5): ok (totale 4198)
-tessera (37.4, 18.5, 39.4, 18.9): ok (totale 4198)
-tessera (39.4, 6.5, 41.4, 8.5): FALLITA (overpass.private.coffee ReadTimeout)
-tessera (39.4, 8.5, 41.4, 10.5): FALLITA (overpass.private.coffee HTTP 504)
-tessera (39.4, 10.5, 41.4, 12.5): ok (totale 4198)
-tessera (39.4, 12.5, 41.4, 14.5): ok (totale 5386)
-tessera (39.4, 14.5, 41.4, 16.5): ok (totale 6456)
-tessera (39.4, 16.5, 41.4, 18.5): ok (totale 7725)
-tessera (39.4, 18.5, 41.4, 18.9): ok (totale 7725)
-tessera (41.4, 6.5, 43.4, 8.5): ok (totale 7788)
-tessera (41.4, 8.5, 43.4, 10.5): ok (totale 8170)
-tessera (41.4, 10.5, 43.4, 12.5): ok (totale 9751)
-tessera (41.4, 12.5, 43.4, 14.5): ok (totale 12041)
-tessera (41.4, 14.5, 43.4, 16.5): FALLITA (overpass.private.coffee HTTP 504)
-tessera (41.4, 16.5, 43.4, 18.5): ok (totale 12624)
-tessera (41.4, 18.5, 43.4, 18.9): ok (totale 12832)
-tessera (43.4, 6.5, 45.4, 8.5): ok (totale 15595)
-tessera (43.4, 8.5, 45.4, 10.5): ok (totale 17572)
-tessera (43.4, 10.5, 45.4, 12.5): ok (totale 20233)
-tessera (43.4, 12.5, 45.4, 14.5): ok (totale 21208)
-tessera (43.4, 14.5, 45.4, 16.5): ok (totale 22448)
-tessera (43.4, 16.5, 45.4, 18.5): ok (totale 23737)
-tessera (43.4, 18.5, 45.4, 18.9): ok (totale 24024)
-tessera (45.4, 6.5, 47.2, 8.5): FALLITA (overpass.private.coffee ReadTimeout)
-tessera (45.4, 8.5, 47.2, 10.5): ok (totale 28213)
-tessera (45.4, 10.5, 47.2, 12.5): FALLITA (overpass.private.coffee HTTP 504)
-tessera (45.4, 12.5, 47.2, 14.5): ok (totale 30100)
-tessera (45.4, 14.5, 47.2, 16.5): ok (totale 33103)
-tessera (45.4, 16.5, 47.2, 18.5): ok (totale 35178)
-tessera (45.4, 18.5, 47.2, 18.9): ok (totale 35576)
+tessera (35.4, 6.5, 37.4, 8.5): FALLITA (overpass.private.coffee ReadTimeout)
+tessera (35.4, 8.5, 37.4, 10.5): ok (totale 413)
+tessera (35.4, 10.5, 37.4, 12.5): ok (totale 647)
+tessera (35.4, 12.5, 37.4, 14.5): ok (totale 1203)
+tessera (35.4, 14.5, 37.4, 16.5): ok (totale 1835)
+tessera (35.4, 16.5, 37.4, 18.5): ok (totale 1835)
+tessera (35.4, 18.5, 37.4, 18.9): ok (totale 1835)
+tessera (37.4, 6.5, 39.4, 8.5): ok (totale 1863)
+tessera (37.4, 8.5, 39.4, 10.5): ok (totale 2155)
+tessera (37.4, 10.5, 39.4, 12.5): ok (totale 2193)
+tessera (37.4, 12.5, 39.4, 14.5): ok (totale 2850)
+tessera (37.4, 14.5, 39.4, 16.5): ok (totale 3920)
+tessera (37.4, 16.5, 39.4, 18.5): ok (totale 4073)
+tessera (37.4, 18.5, 39.4, 18.9): ok (totale 4073)
+tessera (39.4, 6.5, 41.4, 8.5): ok (totale 4140)
+tessera (39.4, 8.5, 41.4, 10.5): ok (totale 4750)
+tessera (39.4, 10.5, 41.4, 12.5): ok (totale 4750)
+tessera (39.4, 12.5, 41.4, 14.5): ok (totale 5937)
+tessera (39.4, 14.5, 41.4, 16.5): ok (totale 7007)
+tessera (39.4, 16.5, 41.4, 18.5): ok (totale 8280)
+tessera (39.4, 18.5, 41.4, 18.9): ok (totale 8280)
+tessera (41.4, 6.5, 43.4, 8.5): ok (totale 8337)
+tessera (41.4, 8.5, 43.4, 10.5): ok (totale 8719)
+tessera (41.4, 10.5, 43.4, 12.5): ok (totale 10300)
+tessera (41.4, 12.5, 43.4, 14.5): ok (totale 12591)
+tessera (41.4, 14.5, 43.4, 16.5): ok (totale 12858)
+tessera (41.4, 16.5, 43.4, 18.5): ok (totale 13441)
+tessera (41.4, 18.5, 43.4, 18.9): ok (totale 13649)
+tessera (43.4, 6.5, 45.4, 8.5): ok (totale 16412)
+tessera (43.4, 8.5, 45.4, 10.5): ok (totale 18393)
+tessera (43.4, 10.5, 45.4, 12.5): ok (totale 21098)
+tessera (43.4, 12.5, 45.4, 14.5): ok (totale 22075)
+tessera (43.4, 14.5, 45.4, 16.5): ok (totale 23294)
+tessera (43.4, 16.5, 45.4, 18.5): FALLITA (overpass.private.coffee ReadTimeout)
+tessera (43.4, 18.5, 45.4, 18.9): ok (totale 23586)
+tessera (45.4, 6.5, 47.2, 8.5): ok (totale 26879)
+tessera (45.4, 8.5, 47.2, 10.5): ok (totale 31071)
+tessera (45.4, 10.5, 47.2, 12.5): ok (totale 33884)
+tessera (45.4, 12.5, 47.2, 14.5): ok (totale 35772)
+tessera (45.4, 14.5, 47.2, 16.5): FALLITA (overpass.private.coffee ReadTimeout)
+tessera (45.4, 16.5, 47.2, 18.5): FALLITA (overpass.private.coffee ReadTimeout)
+tessera (45.4, 18.5, 47.2, 18.9): ok (totale 36170)
 {
- "negozi": 35576,
+ "negozi": 36170,
  "tessere_fallite": [
   [
    [
-    39.4,
+    35.4,
     6.5,
-    41.4,
+    37.4,
     8.5
    ],
    "overpass.private.coffee ReadTimeout"
   ],
   [
    [
-    39.4,
-    8.5,
-    41.4,
-    10.5
+    43.4,
+    16.5,
+    45.4,
+    18.5
    ],
-   "overpass.private.coffee HTTP 504"
+   "overpass.private.coffee ReadTimeout"
   ],
   [
    [
-    41.4,
+    45.4,
     14.5,
-    43.4,
+    47.2,
     16.5
    ],
-   "overpass.private.coffee HTTP 504"
-  ],
-  [
-   [
-    45.4,
-    6.5,
-    47.2,
-    8.5
-   ],
    "overpass.private.coffee ReadTimeout"
   ],
   [
    [
     45.4,
-    10.5,
+    16.5,
     47.2,
-    12.5
+    18.5
    ],
-   "overpass.private.coffee HTTP 504"
+   "overpass.private.coffee ReadTimeout"
   ]
  ],
- "riconosciuti_dal_wikidata": 782
+ "riconosciuti_dal_wikidata": 509
 }
