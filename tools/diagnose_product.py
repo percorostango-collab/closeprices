@@ -131,6 +131,21 @@ def main():
                                         "pagine_verificate": [{k: v for k, v in e.items()} for e in d["evidence"]]}
             else:
                 res["D_ricerca_web"] = "non configurata (nessuna chiave di ricerca nei segreti di GitHub)"
+            # E) confronto con gli indirizzi che SAPPIAMO essere giusti (quelli forniti)
+            found = [dict(r) for r in conn.execute("SELECT chain, level, url, price FROM evidence WHERE gtin=?", (gtin,))]
+            from pvcore.registry import registrable
+            def norm(u):
+                x = urlparse(u)
+                return (x.hostname or "").removeprefix("www."), x.path.rstrip("/")
+            exp = [u.strip() for u in urls.split(",") if u.strip()]
+            res["E_confronto"] = {
+                "attesi": len(exp),
+                "trovati_esatti": [u for u in exp if any(norm(f["url"]) == norm(u) for f in found)],
+                "stesso_sito_ma_altra_pagina": [u for u in exp if not any(norm(f["url"]) == norm(u) for f in found)
+                                                and any(registrable(urlparse(f["url"]).hostname or "") == registrable(urlparse(u).hostname or "") for f in found)],
+                "non_trovati": [u for u in exp if not any(registrable(urlparse(f["url"]).hostname or "") == registrable(urlparse(u).hostname or "") for f in found)],
+                "trovati_in_piu": [f["url"] for f in found if not any(registrable(urlparse(f["url"]).hostname or "") == registrable(urlparse(u).hostname or "") for u in exp)],
+            }
         (Path(a.out) / f"{gtin or 'non_valido'}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("scritto", gtin)
 
