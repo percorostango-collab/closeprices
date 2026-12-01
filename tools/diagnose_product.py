@@ -121,6 +121,16 @@ def main():
                 "SELECT chain, level, url, title, price FROM evidence WHERE gtin=? ORDER BY level, chain", (gtin,))]
             res["C_esiti_per_catena"] = [dict(r) for r in conn.execute(
                 "SELECT chain, outcome FROM attempts WHERE gtin=? ORDER BY outcome, chain", (gtin,))]
+            # D) la ricerca aperta sul web (solo se è configurato un servizio di ricerca: consuma ricerche della sua quota)
+            if s.discovery_enabled:
+                from server import discovery
+                from server.webtools import WebTools
+                d = discovery.discover(gtin, prod, s, fetcher, robots, WebTools(s))
+                discovery.save(conn, gtin, d)
+                res["D_ricerca_web"] = {"servizio": s.search_backend_name, "statistiche": d["stats"],
+                                        "pagine_verificate": [{k: v for k, v in e.items()} for e in d["evidence"]]}
+            else:
+                res["D_ricerca_web"] = "non configurata (nessuna chiave di ricerca nei segreti di GitHub)"
         (Path(a.out) / f"{gtin or 'non_valido'}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         print("scritto", gtin)
 

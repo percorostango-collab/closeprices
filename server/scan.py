@@ -39,8 +39,11 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
         fut = pool.submit(offers.search, gtin, {k: product.get(k) for k in ("brand", "name", "quantity")}, settings, fetcher)
 
     # Scoperta aperta sul web (OmniRoute): in un thread, con la sua connessione; si aspetta solo un po'.
-    t0, disc_thread = time.time(), None
-    if settings.omni_enabled and discovery.should_run(conn, gtin, settings):
+    t0, disc_thread, d_forced = time.time(), None, None
+    if settings.discovery_enabled and settings.search_backend_name == "serpapi" \
+            and offers.usage(conn) >= settings.shopping_monthly_limit:
+        d_forced = "quota_esaurita"                       # stessa quota dei prezzi: non si sfora
+    elif settings.discovery_enabled and discovery.should_run(conn, gtin, settings):
         discovery.mark_started(conn, gtin)
         disc_thread = threading.Thread(target=discovery.background, daemon=True, name="scoperta",
                                        args=(settings, gtin, {k: product.get(k) for k in ("brand", "name", "quantity")}, fetcher, robots))
@@ -82,9 +85,9 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
     if disc_thread is not None:
         disc_thread.join(timeout=max(0.0, settings.discovery_budget_s - (time.time() - t0)))
     d_state, d_cand, d_ver = "non_configurato", 0, 0
-    if settings.omni_enabled:
+    if settings.discovery_enabled:
         row = discovery.run_state(conn, gtin)
-        d_state = row["state"] if row else "non_avviata"
+        d_state = d_forced or (row["state"] if row else "non_avviata")
         d_cand, d_ver = (row["n_candidates"] or 0, row["n_verified"] or 0) if row else (0, 0)
 
     ev = catalogs.fresh_evidence(conn, gtin, settings.catalog_ttl_days)

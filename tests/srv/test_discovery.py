@@ -133,7 +133,7 @@ def test_unrecognised_search_shape_says_which_keys_it_saw():
 
 
 def test_wrong_omniroute_key_is_reported_and_never_echoed(web):
-    s = Settings(omni_url=web.omni_base, omni_key="CHIAVE-SBAGLIATA-999", llm_model="auto")
+    s = Settings(omni_url=web.omni_base, omni_key="CHIAVE-SBAGLIATA-999", llm_model="auto", allow_private_urls=True)
     res, _ = discovery.discover(G, P, s, Fetcher(min_interval=0, ua="T"), Robots(Fetcher(min_interval=0, ua="T")), OmniRoute(s)), s
     assert "401" in " ".join(res["stats"]["errors"]) and "SBAGLIATA" not in str(res)
 

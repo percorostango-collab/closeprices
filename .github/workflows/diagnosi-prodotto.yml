@@ -26,6 +26,10 @@ jobs:
       PV_TURSO_URL: ${{ secrets.PV_TURSO_URL }}
       PV_TURSO_TOKEN: ${{ secrets.PV_TURSO_TOKEN }}
       PV_CONTACT: ${{ secrets.PV_CONTACT }}
+      PV_SERPAPI_KEY: ${{ secrets.PV_SERPAPI_KEY }}
+      PV_TAVILY_KEY: ${{ secrets.PV_TAVILY_KEY }}
+      PV_SERPER_KEY: ${{ secrets.PV_SERPER_KEY }}
+      PV_JINA_KEY: ${{ secrets.PV_JINA_KEY }}
       CASI: ${{ github.event.inputs.casi }}
     steps:
       - uses: actions/checkout@v4

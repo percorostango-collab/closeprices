@@ -7,7 +7,7 @@ from probe.probe import Robots
 from . import catalogs, products, stores
 from .config import Settings
 from .db import DatabaseError, connect
-from .diag import diagnose, diagnose_omniroute
+from .diag import diagnose, diagnose_omniroute, diagnose_web
 from .scan import run_scan
 
 
@@ -67,6 +67,11 @@ def create_app(settings: Settings | None = None, fetcher=None) -> FastAPI:
     def diag():
         """Stato del servizio in chiaro, senza segreti: serve a capire perché qualcosa non funziona."""
         return diagnose(settings)
+
+    @app.get("/v1/diag/web")
+    def diag_web():
+        """Prova dal vivo di ricerca web, lettura pagine ed LLM. Non mostra mai chiavi né contenuti."""
+        return diagnose_web(settings)
 
     @app.get("/v1/diag/omniroute")
     def diag_omniroute():

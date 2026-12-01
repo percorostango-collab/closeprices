@@ -17,6 +17,14 @@ services:
         sync: false
       - key: PV_SERPAPI_KEY
         sync: false
+      - key: PV_TAVILY_KEY
+        sync: false
+      - key: PV_LLM_URL
+        sync: false
+      - key: PV_LLM_KEY
+        sync: false
+      - key: PV_LLM_MODEL
+        sync: false
       - key: PV_INDEX_BUDGET_S
         value: "8"
       - key: PV_CATALOG_TTL_DAYS

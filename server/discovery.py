@@ -22,7 +22,7 @@ from pvcore.registry import source_for_url
 
 from .db import connect, now_iso, older_than
 from .offers import parse_price
-from .omniroute import OmniRoute
+from .webtools import WebTools, is_public_url
 
 DENY_HOSTS = ("wikipedia.org", "facebook.com", "instagram.com", "youtube.com", "youtu.be", "pinterest.", "tiktok.com",
               "reddit.com", "twitter.com", "x.com", "linkedin.com", "giallozafferano.it", "cookpad.com", "tripadvisor.",
@@ -104,9 +104,15 @@ def judge(omni, product, gtin, url, title, text):
 
 
 # ---------------------------------------------------------------- verifica di una pagina
-def analyse(url, gtin, product, fetcher, robots, omni, llm):
+def _llm_on(tools) -> bool:
+    return bool(getattr(tools, "llm_enabled", getattr(tools, "model", "")))
+
+
+def analyse(url, gtin, product, fetcher, robots, omni, llm, allow_private=False):
     """-> evidenza (dict) oppure None. [llm] = {'left': n, 'lock': Lock} contatore condiviso delle chiamate."""
     html, text, via = None, None, None
+    if not allow_private and not is_public_url(url):
+        return None                                      # indirizzo interno o non web: mai
     if robots.allowed(url):
         r = fetcher.get(url)
         if r.status == 200 and not looks_blocked(r.text, 200):
@@ -134,7 +140,7 @@ def analyse(url, gtin, product, fetcher, robots, omni, llm):
         sp = find_prices(html)
         price = sp[0][0] if sp else None
     else:
-        m = re.search(r"^\s*#\s*(.+)$", text, re.M)
+        m = re.search(r"^\s*(?:#\s*|Title:\s*)(.+)$", text, re.M)
         title = (m.group(1) if m else text.strip().split("\n")[0])[:160]
         if real_match(rx, text) and distinct_valid_gtins(text) < 3:
             level = 2
@@ -143,7 +149,7 @@ def analyse(url, gtin, product, fetcher, robots, omni, llm):
     if level is None and not similar:
         return None
     ans = None
-    if omni.model and (price is None or level is None):
+    if _llm_on(omni) and (price is None or level is None):
         with llm["lock"]:
             ok = llm["left"] > 0
             llm["left"] -= 1 if ok else 0
@@ -160,10 +166,12 @@ def analyse(url, gtin, product, fetcher, robots, omni, llm):
 
 
 def discover(gtin, product, settings, fetcher, robots, omni) -> dict:
-    stats = {"queries": 0, "candidates": 0, "verified": 0, "errors": []}
-    queries = [f'"{gtin}"']
-    if product.get("brand") or product.get("name"):
-        queries.append(" ".join(x for x in (product.get("brand"), product.get("name"), product.get("quantity"), "prezzo") if x))
+    stats = {"queries": 0, "candidates": 0, "verified": 0, "errors": [], "backend": getattr(omni, "backend", "omniroute")}
+    named = " ".join(x for x in (product.get("brand"), product.get("name"), product.get("quantity")) if x)
+    if getattr(omni, "metered", False):                  # quota stretta: UNA ricerca per prodotto, codice + nome insieme
+        queries = [f"{gtin} {named}".strip()]
+    else:
+        queries = [f'"{gtin}"'] + ([f"{named} prezzo"] if named else [])
     results = []
     for q in queries:
         res, err = omni.search(q, max_results=8)
@@ -176,7 +184,8 @@ def discover(gtin, product, settings, fetcher, robots, omni) -> dict:
     llm = {"left": settings.discovery_llm_calls, "lock": threading.Lock()}
     found = []
     with ThreadPoolExecutor(max_workers=4) as ex:
-        futs = [ex.submit(_safe, analyse, it["url"], gtin, product, fetcher, robots, omni, llm) for it in ranked]
+        futs = [ex.submit(_safe, analyse, it["url"], gtin, product, fetcher, robots, omni, llm, settings.allow_private_urls)
+                for it in ranked]
         for f in futs:
             r = f.result()
             if r:
@@ -231,8 +240,12 @@ def background(settings, gtin, product, fetcher, robots):
     """Gira in un thread con la SUA connessione: la scansione aspetta un po', poi risponde; il lavoro continua."""
     conn = connect(settings.db_path, settings)
     try:
-        res = discover(gtin, product, settings, fetcher, robots, OmniRoute(settings))
+        res = discover(gtin, product, settings, fetcher, robots, WebTools(settings))
         save(conn, gtin, res)
+        if res["stats"].get("backend") == "serpapi":        # stessa quota dei prezzi di Google Shopping
+            from . import offers
+            offers.add_usage(conn, res["stats"]["queries"])
+            conn.commit()
     except Exception as e:
         try:
             save(conn, gtin, {}, state="errore", error=f"{type(e).__name__}: {e}")

@@ -33,7 +33,7 @@ OFF_PRODUCT = {G: {"product_name": "Acqua Minerale Naturale", "brands": "Uliveto
 
 @contextlib.contextmanager
 def env(mode="json", delay=0.0, with_profile=True, budget=5.0, stores_on=True, off_products=None, chain="Conad",
-        shopping=None, shopping_limit=200, shopping_status=200, shopping_error=None, by_name=False, web=None, discovery_budget=15.0):
+        shopping=None, shopping_limit=200, shopping_status=200, shopping_error=None, by_name=False, web=None, discovery_budget=15.0, discovery_via_serpapi=False):
     tmp = tempfile.mkdtemp()
     cat_router, cat_hits = catalog_router(mode, G, delay=delay, by_name=by_name)
     off_r, off_hits = off_router(OFF_PRODUCT if off_products is None else off_products)
@@ -47,6 +47,8 @@ def env(mode="json", delay=0.0, with_profile=True, budget=5.0, stores_on=True, o
                  index_budget_s=budget, contact="test@example.org",
                  serpapi_key=KEY if shopping is not None else "", serpapi_base=sh_base.rstrip("/"),
                  shopping_monthly_limit=shopping_limit, discovery_budget_s=discovery_budget,
+                 # senza un servizio di ricerca scelto, la sola chiave SerpApi dei prezzi accenderebbe la ricerca web: nei test dei prezzi si spegne
+                 search_backend="" if (web or discovery_via_serpapi) else "off",
                  **(web.settings_kwargs() if web else {}),
                  turso_url=MODE["turso"].url if MODE.get("turso") else "",
                  turso_token=MODE["turso"].token if MODE.get("turso") else "")

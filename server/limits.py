@@ -70,7 +70,10 @@ def build_limits(*, product_state, has_catalogs, indexing, stores_total, positio
             "Le corrispondenze per nome nei cataloghi non sono verificate col codice a barre: controlla che sia lo stesso prodotto.")
     if discovery_state == "non_configurato":
         add("DISCOVERY_NOT_CONFIGURED", "info",
-            "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping.")
+            "La ricerca aperta sul web non è attiva (manca una chiave di ricerca): si vedono solo i cataloghi noti e i prezzi di Google Shopping.")
+    elif discovery_state == "quota_esaurita":
+        add("DISCOVERY_QUOTA", "warning",
+            "La quota gratuita mensile della ricerca web (stessa chiave dei prezzi) è esaurita: restano i risultati già salvati.")
     elif discovery_state == "in_corso":
         add("DISCOVERY_IN_PROGRESS", "info",
             "Sto cercando altri negozi online sul web: il risultato si aggiorna da solo tra qualche secondo.")

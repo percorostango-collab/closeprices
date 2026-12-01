@@ -90,7 +90,7 @@ class FakeWeb:
         self.listing = []           # [(percorso, titolo)] restituiti dalla ricerca
 
     def settings_kwargs(self):
-        return {"omni_url": self.omni_base, "omni_key": KEY, "llm_model": self.model}
+        return {"omni_url": self.omni_base, "omni_key": KEY, "llm_model": self.model, "allow_private_urls": True}
 
     def close(self):
         self.r_srv.shutdown()

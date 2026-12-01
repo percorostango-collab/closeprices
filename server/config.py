@@ -26,6 +26,15 @@ class Settings:
     discovery_ttl_days: float = field(default_factory=lambda: _f("PV_DISCOVERY_TTL_DAYS", 7.0))
     discovery_max_candidates: int = field(default_factory=lambda: _f("PV_DISCOVERY_MAX_CANDIDATES", 10))
     discovery_llm_calls: int = field(default_factory=lambda: _f("PV_DISCOVERY_LLM_CALLS", 6))
+    search_backend: str = field(default_factory=lambda: os.environ.get("PV_SEARCH_BACKEND", "").strip().lower())
+    tavily_key: str = field(default_factory=lambda: os.environ.get("PV_TAVILY_KEY", "").strip())
+    serper_key: str = field(default_factory=lambda: os.environ.get("PV_SERPER_KEY", "").strip())
+    jina_key: str = field(default_factory=lambda: os.environ.get("PV_JINA_KEY", "").strip())
+    brave_key: str = field(default_factory=lambda: os.environ.get("PV_BRAVE_KEY", "").strip())
+    llm_url: str = field(default_factory=lambda: os.environ.get("PV_LLM_URL", "").strip())
+    llm_key: str = field(default_factory=lambda: os.environ.get("PV_LLM_KEY", "").strip())
+    fetch_fallback: bool = field(default_factory=lambda: os.environ.get("PV_FETCH_FALLBACK", "on").strip().lower() != "off")
+    allow_private_urls: bool = field(default_factory=lambda: os.environ.get("PV_ALLOW_PRIVATE_URLS", "") == "1")   # solo per i test
     turso_pipeline: str = field(default_factory=lambda: os.environ.get("PV_TURSO_PIPELINE", "v2"))
     contact: str = field(default_factory=lambda: os.environ.get("PV_CONTACT", "contatto-non-configurato"))
     off_base: str = field(default_factory=lambda: os.environ.get("OFF_BASE", "https://world.openfoodfacts.org"))
@@ -48,6 +57,27 @@ class Settings:
                     ("Open Pet Food Facts", b.replace("openfoodfacts", "openpetfoodfacts")),
                     ("Open Products Facts", b.replace("openfoodfacts", "openproductsfacts"))]
         return [("Open Food Facts", b)]
+
+    def _has(self, name: str) -> bool:
+        return {"omniroute": bool(self.omni_url and self.omni_key), "tavily": bool(self.tavily_key),
+                "serper": bool(self.serper_key), "jina": bool(self.jina_key), "brave": bool(self.brave_key),
+                "serpapi": bool(self.serpapi_key)}.get(name, False)
+
+    @property
+    def search_backend_name(self) -> str:
+        """Quale servizio fa la ricerca web. Esplicito (PV_SEARCH_BACKEND) oppure il primo con una chiave, in questo ordine:
+        OmniRoute, Tavily, Serper, Jina, Brave, SerpApi. SerpApi per ultimo: ha la quota più stretta (250 al mese,
+        condivisa con i prezzi di Google Shopping)."""
+        if self.search_backend:
+            return self.search_backend if self._has(self.search_backend) else ""
+        for n in ("omniroute", "tavily", "serper", "jina", "brave", "serpapi"):
+            if self._has(n):
+                return n
+        return ""
+
+    @property
+    def discovery_enabled(self) -> bool:
+        return bool(self.search_backend_name)
 
     @property
     def omni_enabled(self) -> bool:

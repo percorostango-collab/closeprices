@@ -66,25 +66,40 @@ Con questi numeri bastano per circa 100-200 prodotti diversi al mese. Se superi 
 
 **Come si leggono i prezzi.** Ogni riga dice come è stata trovata: *"trovato cercando il codice a barre"* oppure *"somiglianza di nome: controlla che sia lo stesso prodotto"*. Non sono verificati sulla pagina del negozio.
 
-## 7. Ricerca aperta sul web con OmniRoute
-Per trovare i negozi online che non sono nel registro (SpesaSicura, Carrefour, grossisti, ecc.) il servizio usa OmniRoute:
-**OmniRoute propone** gli indirizzi (ricerca web) e **il nostro codice li verifica** leggendo la pagina vera. L'LLM non inventa
-indirizzi e non decide da solo che un prodotto "c'è": un prezzo indicato dall'LLM vale solo se la frase che lo contiene esiste
-davvero, parola per parola, nella pagina.
+## 7. Ricerca aperta sul web (gratuita)
+Per trovare i negozi online che non sono nel registro (SpesaSicura, Carrefour, grossisti, ecc.) il servizio fa una ricerca sul web e
+**verifica ogni pagina trovata** leggendola davvero: il codice a barre nella pagina vera (non l'eco di una ricerca) è una prova; un titolo
+con stessa marca, formato e confezione è solo una "possibile corrispondenza", dichiarata come tale. Un prezzo letto dall'LLM vale solo se
+la frase che lo contiene esiste identica nella pagina. Gli indirizzi interni (localhost, reti private) non si leggono mai.
 
-**Su Render → Environment** (serve un OmniRoute raggiungibile da internet: se gira solo sul tuo PC, Render non lo vede):
-| Nome | Valore |
-|---|---|
-| `PV_OMNIROUTE_URL` | l'indirizzo pubblico di OmniRoute (con o senza `/v1` finale) |
-| `PV_OMNIROUTE_KEY` | la chiave API di OmniRoute |
-| `PV_LLM_MODEL` | il nome del modello o della combo per la chat (senza, non si usa l'LLM) |
-| `PV_SEARCH_PROVIDER` | facoltativo: provider di ricerca da usare |
-| `PV_FETCH_PROVIDER` | facoltativo: provider per leggere le pagine che bloccano i nostri server |
+**Non serve ospitare OmniRoute.** Il suo stesso manuale indica come minimo 2 GB di memoria per dashboard e chat leggera, mentre il piano
+gratuito di Render ha 512 MB e un disco che si cancella a ogni riavvio. Le tre funzioni che servono sono separate e si collegano
+direttamente a servizi gratuiti.
 
-Poi apri `https://prezzi-vicini-api.onrender.com/v1/diag/omniroute`: fa una prova dal vivo di ricerca, lettura e chat e dice, per
-ciascuna, se ha funzionato e com'è fatta la risposta (solo le chiavi dei campi, mai i contenuti né la chiave). Se qualcosa non
-torna, incollami quella risposta: le risposte di ricerca di OmniRoute seguono lo schema di ciascun provider e il lettore le
-accetta in più forme, ma l'unica prova vera è quella.
+**Con la chiave che hai già (`PV_SERPAPI_KEY`) la ricerca web parte da sola**: una sola ricerca per prodotto, nello stesso conteggio mensile
+dei prezzi di Google Shopping (`PV_SHOPPING_MONTHLY_LIMIT`, predefinito 200 su 250 gratuite). Con questi numeri bastano per circa 70-100
+prodotti nuovi al mese; i prodotti già visti non costano nulla (cache: 7 giorni la scoperta, 3 i prezzi).
 
-**Tempi.** La scoperta parte insieme al resto della scansione e la scansione aspetta fino a 25 secondi (`PV_DISCOVERY_BUDGET_S`);
-se non ha finito, risponde comunque e l'app si aggiorna da sola ogni 12 secondi. Il risultato resta salvato 7 giorni.
+**Per togliere carico a SerpApi** puoi aggiungere una di queste chiavi gratuite (il servizio sceglie la prima disponibile in quest'ordine):
+| Variabile | Servizio | Note (controlla sul sito: i piani cambiano) |
+|---|---|---|
+| `PV_TAVILY_KEY` | Tavily | piano gratuito con crediti mensili |
+| `PV_SERPER_KEY` | Serper | crediti gratuiti iniziali |
+| `PV_JINA_KEY` | Jina | crediti gratuiti iniziali |
+| `PV_BRAVE_KEY` | Brave Search | |
+| `PV_SEARCH_BACKEND` | per forzare la scelta (`tavily`, `serper`, `jina`, `brave`, `serpapi`, `omniroute`) | |
+
+**Lettura delle pagine che bloccano i nostri server:** automatica con Jina Reader (gratuito senza chiave, circa 20 richieste al minuto).
+Si spegne con `PV_FETCH_FALLBACK=off`.
+
+**LLM (facoltativo):** serve solo a leggere il prezzo da pagine senza dati strutturati e a confermare le somiglianze. Va bene qualunque
+servizio compatibile con OpenAI, anche gratuito: `PV_LLM_URL` (fino a prima di `/chat/completions`, es. `https://api.groq.com/openai/v1`),
+`PV_LLM_KEY`, `PV_LLM_MODEL`. Senza LLM funziona lo stesso, con prezzi solo da dati strutturati.
+
+**OmniRoute resta supportato** se lo ospiti dove c'è memoria (`PV_OMNIROUTE_URL`, `PV_OMNIROUTE_KEY`, `PV_LLM_MODEL`).
+
+**Prova dal vivo:** apri `https://prezzi-vicini-api.onrender.com/v1/diag/web`. Dice quale servizio di ricerca usa, se la ricerca e la lettura
+funzionano, quali domini ha trovato per un prodotto di prova e se l'LLM risponde. Mai chiavi né contenuti.
+
+**Tempi.** La scoperta parte insieme al resto della scansione e la scansione aspetta fino a 25 secondi (`PV_DISCOVERY_BUDGET_S`); se non ha
+finito, risponde comunque e l'app si aggiorna da sola ogni 12 secondi.

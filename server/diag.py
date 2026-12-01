@@ -27,7 +27,8 @@ def diagnose(settings) -> dict:
             "caratteri_tolti_dalla_pulizia": len(settings.turso_token or "") - len(clean_token(settings.turso_token)), "contatto_impostato": settings.contact != "contatto-non-configurato",
             "budget_verifica_s": settings.index_budget_s,
             "serpapi_key_impostata": bool(settings.serpapi_key),
-            "omniroute_configurato": settings.omni_enabled, "omniroute_host": (urlparse(settings.omni_url).hostname if settings.omni_url else None),
+            "ricerca_web_servizio": settings.search_backend_name or None, "omniroute_configurato": settings.omni_enabled,
+            "lettura_pagine_esterna": settings.fetch_fallback, "llm_configurato": bool((settings.llm_url and settings.llm_key and settings.llm_model) or (settings.omni_enabled and settings.llm_model)), "omniroute_host": (urlparse(settings.omni_url).hostname if settings.omni_url else None),
             "llm_modello": settings.llm_model or None, "limite_mensile_ricerche_prezzi": settings.shopping_monthly_limit}
     try:
         conn = connect(settings.db_path, settings)
@@ -65,4 +66,26 @@ def diagnose_omniroute(settings) -> dict:
                              "testo_letto": bool(parse_fetch(j)) if err is None else False}
     ans, err = o.chat_json("Rispondi solo con JSON.", 'Rispondi con {"ok": true}', max_tokens=30)
     out["chat"] = {"errore": err, "json_valido": ans is not None}
+    return out
+
+
+def diagnose_web(settings) -> dict:
+    """Prova dal vivo del servizio di ricerca, della lettura pagine e dell'LLM. Mostra solo esiti e domini, mai chiavi né contenuti."""
+    from urllib.parse import urlparse as _up
+
+    from .webtools import WebTools
+    t = WebTools(settings)
+    out = {"servizio_di_ricerca": t.backend or None, "ricerca_in_una_sola_query": t.metered}
+    if not t.backend:
+        out["come"] = "imposta una chiave: PV_TAVILY_KEY, PV_SERPER_KEY, PV_JINA_KEY, PV_BRAVE_KEY, oppure usa PV_SERPAPI_KEY; o OmniRoute (PV_OMNIROUTE_URL + PV_OMNIROUTE_KEY)"
+    else:
+        res, err = t.search("De Cecco mezzi rigatoni n.26 500 g prezzo", 3)
+        out["ricerca"] = {"errore": err, "risultati": len(res), "domini": sorted({(_up(r["url"]).hostname or "") for r in res})}
+    txt, err = t.fetch_text("https://example.com")
+    out["lettura_pagina"] = {"testo_letto": bool(txt), "errore": err}
+    if t.llm_enabled:
+        ans, err = t.chat_json("Rispondi solo con JSON.", 'Rispondi con {"ok": true}', max_tokens=30)
+        out["llm"] = {"json_valido": ans is not None, "errore": err}
+    else:
+        out["llm"] = {"configurato": False, "nota": "facoltativo: PV_LLM_URL + PV_LLM_KEY + PV_LLM_MODEL (qualunque servizio compatibile con OpenAI)"}
     return out
