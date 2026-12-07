@@ -1,5 +1,5 @@
 {
- "generato": "2026-11-30 06:24 UTC",
+ "generato": "2026-12-07 06:23 UTC",
  "prodotti_provati": [
   "3274080005003",
   "3046920029759",
@@ -172,46 +172,7 @@
  ],
  "osm": {
   "Milano": {
-   "supermercati": 264,
-   "con_brand_wikidata": 201,
-   "con_brand": 204,
-   "solo_nome": 59,
-   "senza_nome": 1,
-   "top_wikidata": [
-    [
-     "Q1059636",
-     34
-    ],
-    [
-     "Q105615038",
-     32
-    ],
-    [
-     "Q2689639",
-     16
-    ],
-    [
-     "Q151954",
-     16
-    ],
-    [
-     "Q60840755",
-     14
-    ],
-    [
-     "Q284688",
-     13
-    ],
-    [
-     "Q3977979",
-     12
-    ],
-    [
-     "Q217599",
-     9
-    ]
-   ],
-   "server": "overpass-api.de"
+   "errore": "overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError"
   },
   "Roma": {
    "supermercati": 309,
@@ -525,55 +486,53 @@
    "sitemap_probe": {
     "sitemap": "https://www.carrefour.it/sitemap_index.xml",
     "sotto_sitemap": "https://www.carrefour.it/sitemap_0-product.xml",
-    "url_prodotto_trovati": 11440,
+    "url_prodotto_trovati": 11433,
     "pagine": [
      {
-      "url": "https://www.carrefour.it/p/actimel-yogurt-da-bere-con-vit-b6-e-d-per-il-sistema-immunitario-gusto-agrumi-6x100g/8001630005429.html",
+      "url": "https://www.carrefour.it/p/allegra-san-benedetto-zero-075-l-pet/8001620012406.html",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        3.49,
+        0.92,
         "EUR"
        ]
       ],
-      "titolo": "ACTIMEL, Yogurt da Bere con Vit B6 e D per il Sistema Immunitario, gusto Agrumi,"
+      "titolo": "Allegra San Benedetto Zero 0,75 L PET"
      },
      {
-      "url": "https://www.carrefour.it/p/cesar-selezioni-dell-orto-cibo-umido-cane-con-manzo-e-verdure-dell-orto-300-g/3065890143197.html",
+      "url": "https://www.carrefour.it/p/cesar-cibo-umido-cane-in-vaschetta-cuore-di-verdure-manzo-150g/3065890114067.html",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        2.39,
+        1.19,
         "EUR"
        ]
       ],
-      "titolo": "Cesar Selezioni dell'Orto Cibo Umido Cane con Manzo e Verdure dell'Orto 300 g"
+      "titolo": "Cesar Cibo Umido Cane in Vaschetta Cuore di Verdure Manzo 150g"
      },
      {
-      "url": "https://www.carrefour.it/p/lego-city-60447-fuoristrada-di-montagna-4x4---jeep-giocattolo-da-costruire-giochi-per-bambini6--con-1-minifigure-e-accessori/5702017812533.html",
+      "url": "https://www.carrefour.it/p/lego-classic-scatola-mattoncini-creativi-media/5702015357180.html",
       "status": 200,
       "bloccata": false,
-      "gtin": {
-       "5702017812533": "text"
-      },
+      "gtin": {},
       "prezzi": [
        [
-        19.9,
+        29.9,
         "EUR"
        ]
       ],
-      "titolo": "LEGO City 60447 Fuoristrada di Montagna 4x4 - Jeep Giocattolo da Costruire, Gioc"
+      "titolo": "LEGO Classic Scatola mattoncini creativi media"
      }
     ],
-    "pagine_con_gtin": 1,
+    "pagine_con_gtin": 0,
     "pagine_lette": 3,
     "pagine_con_prezzo": 3,
-    "pagine_con_codice_e_prezzo": 1,
-    "esito": "codice_e_prezzo"
+    "pagine_con_codice_e_prezzo": 0,
+    "esito": "solo_prezzo"
    },
    "ricerca": {
     "url": "https://www.carrefour.it/search",
@@ -708,10 +667,10 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.coopfirenze.it/sitemap.xml",
-    "url_prodotto_trovati": 978,
+    "url_prodotto_trovati": 986,
     "pagine": [
      {
-      "url": "https://www.coopfirenze.it/eventi-e-progetti/eventi/assaggia-i-nostri-prodotti-e-dacci-la-tua-opinione-e-l-occasione26",
+      "url": "https://www.coopfirenze.it/eventi-e-progetti/eventi/-la-stamperia-d-arte----l-iniziativa--arti---mestieri-lab-2026--",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -719,7 +678,7 @@
       "titolo": "Imposta il tuo negozio preferito"
      },
      {
-      "url": "https://www.coopfirenze.it/negozi-e-promo/offerte-e-volantini/ricetta-os2---caciucco-di-ceci-con-polipetti-e-ghiottina-al-rosm",
+      "url": "https://www.coopfirenze.it/negozi-e-promo/offerte-e-volantini/i-tesori-dell-agricoltura-toscana",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -727,7 +686,7 @@
       "titolo": "Imposta il tuo negozio preferito"
      },
      {
-      "url": "https://www.coopfirenze.it/news-e-media/comunicati-stampa/insieme-per-la-salute-del-territorio2",
+      "url": "https://www.coopfirenze.it/news-e-media/comunicati-stampa/al-coop-fi-di-borgo-san-lorenzo-parte-la-raccolta-di-bottiglie-p",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -946,23 +905,15 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.unes.it/sitemap.xml",
-    "url_prodotto_trovati": 8,
+    "url_prodotto_trovati": 7,
     "pagine": [
      {
-      "url": "https://www.unes.it/it/prodotti/amarsi-e-piacersi",
+      "url": "https://www.unes.it/it/prodotti/il-viaggiator-goloso",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Amarsi è Piacersi: Prodotti per ogni Esigenza | Unes"
-     },
-     {
-      "url": "https://www.unes.it/it/prodotti/compagni-di-viaggio",
-      "status": 200,
-      "bloccata": true,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Compagni di Viaggio: Pet Food Premium per Cani e Gatti | Unes"
+      "titolo": "il Viaggiator Goloso: Prodotti di Eccellenza per tutti | Unes"
      },
      {
       "url": "https://www.unes.it/it/prodotti/u-confronta-e-risparmia",
@@ -971,6 +922,10 @@
       "gtin": {},
       "prezzi": [],
       "titolo": "U!: Prodotti di qualità a prezzi convenienti | Unes"
+     },
+     {
+      "url": "https://www.unes.it/template/dettaglio-punto-vendita",
+      "esito": "robots_vieta"
      }
     ],
     "pagine_con_gtin": 0,
@@ -1320,43 +1275,43 @@
     "url_prodotto_trovati": 1000,
     "pagine": [
      {
-      "url": "https://emigross.it/prodotto/buddy-bocconi-con-manzo-e-verdure-1230-gr/",
+      "url": "https://emigross.it/prodotto/gecchele-treccia-con-crema-e-gocce-di-cioccolato-300-g/",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        1.69,
+        2.95,
         "EUR"
        ]
       ],
-      "titolo": "Buddy Bocconi con Manzo e Verdure 1230 gr - Emigross"
+      "titolo": "Gecchele Treccia con Crema e Gocce di Cioccolato 300 g - Emigross"
      },
      {
-      "url": "https://emigross.it/prodotto/migross-lenticchie-piccole-500-g/",
+      "url": "https://emigross.it/prodotto/parodontax-collutorio-quotidiano-protezione-gengivale-attiva-extra-fresh-500-ml/",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        1.65,
+        5.79,
         "EUR"
        ]
       ],
-      "titolo": "Migross Lenticchie Piccole 500 g - Emigross"
+      "titolo": "Parodontax collutorio Protezione Gengivale Attiva Denti e Gengive Igiene Dentale"
      },
      {
-      "url": "https://emigross.it/prodotto/wuber-wuberini-puro-suino-100-g/",
+      "url": "https://emigross.it/prodotto/san-carlo-grissini-torino-480-g/",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        1.39,
+        2.99,
         "EUR"
        ]
       ],
-      "titolo": "Wüber Wüberini Puro Suino 100 g - Emigross"
+      "titolo": "San Carlo Grissini Torino 480 g - Emigross"
      }
     ],
     "pagine_con_gtin": 0,
@@ -1559,7 +1514,7 @@
         "EUR"
        ],
        [
-        3.99,
+        3.59,
         "EUR"
        ],
        [
@@ -1803,7 +1758,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.ctsspesaonline.it/product/gentilini-biscotti-osvego-g-250",
+      "url": "https://www.ctsspesaonline.it/product/misura-privolat-bisc-g-400",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1811,7 +1766,7 @@
       "titolo": "cts"
      },
      {
-      "url": "https://www.ctsspesaonline.it/product/riomare-filetti-tonno-oo-180-g",
+      "url": "https://www.ctsspesaonline.it/product/morato-spuntinelle-classiche-250-g",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1819,7 +1774,7 @@
       "titolo": "cts"
      },
      {
-      "url": "https://www.ctsspesaonline.it/product/zonin-prosecco-doc-spumante-cl-75",
+      "url": "https://www.ctsspesaonline.it/product/powerade-citrus-50-cl",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1853,7 +1808,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.pimspesaonline.it/product/gentilini-biscotti-osvego-g-250",
+      "url": "https://www.pimspesaonline.it/product/misura-privolat-bisc-g-400",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1861,7 +1816,7 @@
       "titolo": "pim"
      },
      {
-      "url": "https://www.pimspesaonline.it/product/riomare-filetti-tonno-oo-180-g",
+      "url": "https://www.pimspesaonline.it/product/morato-spuntinelle-classiche-250-g",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1869,7 +1824,7 @@
       "titolo": "pim"
      },
      {
-      "url": "https://www.pimspesaonline.it/product/zonin-prosecco-doc-spumante-cl-75",
+      "url": "https://www.pimspesaonline.it/product/powerade-citrus-50-cl",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1922,7 +1877,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/gentilini-biscotti-osvego-g-250",
+      "url": "https://www.ipertriscountspesaonline.it/product/misura-privolat-bisc-g-400",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1930,7 +1885,7 @@
       "titolo": "ipertriscount"
      },
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/riomare-filetti-tonno-oo-180-g",
+      "url": "https://www.ipertriscountspesaonline.it/product/morato-spuntinelle-classiche-250-g",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1938,7 +1893,7 @@
       "titolo": "ipertriscount"
      },
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/zonin-prosecco-doc-spumante-cl-75",
+      "url": "https://www.ipertriscountspesaonline.it/product/powerade-citrus-50-cl",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1972,7 +1927,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.basko.it/product/friskies-nutrisoft-con-manzo-15-kg-100-complete",
+      "url": "https://www.basko.it/product/insalata-songino-80-gr",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1980,7 +1935,7 @@
       "titolo": "basko-spesa-online"
      },
      {
-      "url": "https://www.basko.it/product/misura-fibrextra-biscotti-integrali-330-gr-senza-olio-di-palma",
+      "url": "https://www.basko.it/product/spontex-spugna-doppio-uso-cucina-2-pezzi",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -2778,7 +2733,8 @@
    "sitemap_probe": {
     "sitemap": "https://www.cosicomodo.it/sitemap.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap"
+    "esito": "nessuna_scheda_in_sitemap",
+    "condiviso": true
    },
    "esito": "nessun_form_ricerca",
    "kind": "cosicomodo"
@@ -2846,31 +2802,31 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.supermercatipan.it/sitemap.xml",
-    "url_prodotto_trovati": 1280,
+    "url_prodotto_trovati": 1329,
     "pagine": [
      {
-      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/prendersi-cura-di-se/la-cura-di-se/buongiorno-piccoli-riti-di-benessere",
+      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/altre-ricette/brunch_un_po-_pranzo_un_po-_colazione",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Buongiorno! piccoli riti di benessere"
+      "titolo": "Brunch: un po' pranzo, un po' colazione"
      },
      {
-      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/i-vini/bollicine-in-festa",
+      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/i-vini/campania-bianchi-e-rossi-divini",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Bollicine in festa"
+      "titolo": "Campania, bianchi e rossi divini"
      },
      {
-      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-ricetta/idee-dal-magazine/video-tutorial/la-usi-solo-per-foderare-le-teglie",
+      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-ricetta/ricette/ricette-per-le-feste/pandoro-soft",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "La usi solo per foderare le teglie?"
+      "titolo": "PANDORO SOFT"
      }
     ],
     "pagine_con_gtin": 0,
@@ -2997,7 +2953,8 @@
     "sitemap": "https://it.everli.com/it_everli_com_it_sitemap.xml",
     "sotto_sitemap": "https://it.everli.com/sitemap_it.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap"
+    "esito": "nessuna_scheda_in_sitemap",
+    "condiviso": true
    },
    "esito": "nessun_form_ricerca",
    "kind": "everli"
@@ -3107,23 +3064,10 @@
    "sitemap_probe": {
     "sitemap": "https://www.eataly.it/sitemap_index.xml",
     "sotto_sitemap": "https://www.eataly.it/sitemap_0-product.xml",
-    "url_prodotto_trovati": 1522,
+    "url_prodotto_trovati": 1676,
     "pagine": [
      {
-      "url": "https://www.eataly.it/p/birra-bianca-blanche-EAT1_00638095.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        8.9,
-        "EUR"
-       ]
-      ],
-      "titolo": "Birra Bianca Blanche Birra Viola 750 ml"
-     },
-     {
-      "url": "https://www.eataly.it/p/birra-speciale-ipa-fiera-EAT1_00106941.html",
+      "url": "https://www.eataly.it/p/birra-artigianale-doppio-malto-tripel-fuoco-EAT1_00106940.html",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -3133,20 +3077,33 @@
         "EUR"
        ]
       ],
-      "titolo": "Birra artigianale American IPA Fiera 330ml Birra dell'Eremo"
+      "titolo": "Birra artigianale Tripel Fuoco 330ml Birra dell'Eremo"
      },
      {
-      "url": "https://www.eataly.it/p/quattro-mani-sono-meglio-di-due%3A-il-menu-delle-coppie-2004916731916.html",
+      "url": "https://www.eataly.it/p/birra-rossa-red-ale-EAT1_00638094.html",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [
        [
-        160.0,
+        9.9,
         "EUR"
        ]
       ],
-      "titolo": "QUATTRO MANI SONO MEGLIO DI DUE: IL MENU DELLE COPPIE | Eataly"
+      "titolo": "Rossa Red Ale Birra Viola 750 ml"
+     },
+     {
+      "url": "https://www.eataly.it/p/il-mito-del-riesling%21-2005382772857.html",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [
+       [
+        45.01,
+        "EUR"
+       ]
+      ],
+      "titolo": "IL MITO DEL RIESLING! | Eataly"
      }
     ],
     "pagine_con_gtin": 0,
@@ -3171,31 +3128,31 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.aldi.it/sitemap.xml",
-    "url_prodotto_trovati": 490,
+    "url_prodotto_trovati": 491,
     "pagine": [
      {
-      "url": "https://www.aldi.it/il-mondo-aldi/ricette/antipasti",
+      "url": "https://www.aldi.it/il-mondo-aldi/rubriche/consigli-in-cucina/robot-da-cucina/Blender",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Antipasti"
+      "titolo": "Blender"
      },
      {
-      "url": "https://www.aldi.it/il-mondo-aldi/rubriche/conoscere-i-vini/le-differenze-fra-metodo-classico-e-metodo-charmat",
+      "url": "https://www.aldi.it/il-mondo-aldi/rubriche/cookbook-aldi/gli-abbinamenti-di-dicembre/torta-ai-mandarini-rovesciata",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Le differenze fra metodo classico e metodo charmat"
+      "titolo": "Torta ai mandarini rovesciata"
      },
      {
-      "url": "https://www.aldi.it/le-nostre-marche/pan-del-di",
+      "url": "https://www.aldi.it/servizi-aldi/servizio-clienti",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Pan del dì"
+      "titolo": "Aiuto e Contatti"
      }
     ],
     "pagine_con_gtin": 0,
@@ -3221,27 +3178,14 @@
    "sitemap_probe": {
     "sitemap": "https://www.lidl.it/static/sitemap.xml",
     "sotto_sitemap": "https://www.lidl.it/p/export/IT/it/product_sitemap.xml.gz",
-    "url_prodotto_trovati": 557,
+    "url_prodotto_trovati": 538,
     "pagine": [
      {
-      "url": "https://www.lidl.it/p/deluxe-burro-aromatizzato/p11031212",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        2.49,
-        "EUR"
-       ]
-      ],
-      "titolo": "DELUXE | Burro aromatizzato - Lidl"
-     },
-     {
-      "url": "https://www.lidl.it/p/livarno-lampada-led-da-tavolo-con-cambio-cromatico/p11131995",
+      "url": "https://www.lidl.it/p/composizione-natalizia/p11151427",
       "status": 200,
       "bloccata": false,
       "gtin": {
-       "4054599584386": "structured"
+       "4335619015869": "structured"
       },
       "prezzi": [
        [
@@ -3249,21 +3193,43 @@
         "EUR"
        ]
       ],
-      "titolo": "LIVARNO | Lampada LED da tavolo con cambio cromatico - Lidl"
+      "titolo": "Composizione natalizia - Lidl"
      },
      {
-      "url": "https://www.lidl.it/p/peperoni-misti/p11151119",
+      "url": "https://www.lidl.it/p/falanghina-benevento-igp/p11141223",
       "status": 200,
       "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Peperoni misti - Lidl"
+      "gtin": {
+       "4056489228547": "structured"
+      },
+      "prezzi": [
+       [
+        2.49,
+        "EUR"
+       ]
+      ],
+      "titolo": "Falanghina Benevento IGP - Lidl"
+     },
+     {
+      "url": "https://www.lidl.it/p/set-copripiumino-singolo-inter/p11064831",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {
+       "4250282964477": "structured"
+      },
+      "prezzi": [
+       [
+        24.99,
+        "EUR"
+       ]
+      ],
+      "titolo": "Set copripiumino singolo \"Inter\" - Lidl"
      }
     ],
-    "pagine_con_gtin": 1,
+    "pagine_con_gtin": 3,
     "pagine_lette": 3,
-    "pagine_con_prezzo": 2,
-    "pagine_con_codice_e_prezzo": 1,
+    "pagine_con_prezzo": 3,
+    "pagine_con_codice_e_prezzo": 3,
     "esito": "codice_e_prezzo"
    },
    "esito": "nessun_form_ricerca",
@@ -3325,7 +3291,7 @@
    "sitemap_probe": {
     "sitemap": "https://www.mdspa.it/sitemap_index.xml",
     "sotto_sitemap": "https://www.mdspa.it/post-sitemap.xml",
-    "url_prodotto_trovati": 70,
+    "url_prodotto_trovati": 71,
     "pagine": [
      {
       "url": "https://www.mdspa.it/md-dona-prodotti-ancora-buoni-ma-non-idonei-alla-vendita/",
@@ -3612,5 +3578,5 @@
    "kind": "ecommerce"
   }
  ],
- "richieste": 404
+ "richieste": 400
 }

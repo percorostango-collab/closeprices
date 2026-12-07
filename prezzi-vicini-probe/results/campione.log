@@ -1,4 +1,5 @@
-campione da https://world.openfoodfacts.org/api/v2/search -> 100 prodotti
+fallito https://world.openfoodfacts.org/api/v2/search HTTPError HTTP Error 503: Service Temporarily Unavailable
+campione da https://world.openfoodfacts.org/cgi/search.pl -> 100 prodotti
 3274080005003 | Cristaline | Cristaline | 1500 ml
 3046920029759 | Lindt | Fondente Prodigioso 90% Cacao | 100g
 5449000054227 | Coca-Cola | Coca-Cola Original Taste | 1 L

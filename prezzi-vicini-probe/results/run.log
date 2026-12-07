@@ -1,4 +1,4 @@
-# Esito della sonda — 2026-11-30 06:24 UTC
+# Esito della sonda — 2026-12-07 06:23 UTC
 
 ## Cataloghi
 
@@ -90,13 +90,12 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | nessuna_scheda_in_sitemap | 13 |
 | sitemap_non_provata | 11 |
 | sitemap_non_leggibile | 4 |
-| codice_e_prezzo | 3 |
-| solo_prezzo | 2 |
+| solo_prezzo | 3 |
+| codice_e_prezzo | 2 |
 
 | Catena | Esito | Schede lette | Con codice | Con prezzo | Esempio |
 |---|---|---|---|---|---|
-| Carrefour | codice_e_prezzo | 3 | 1 | 3 | LEGO City 60447 Fuoristrada di Montagna  | 5702017812533 (text) | 19.9 |
-| Lidl | codice_e_prezzo | 3 | 1 | 2 | LIVARNO | Lampada LED da tavolo con camb | 4054599584386 (structured) | 11.99 |
+| Lidl | codice_e_prezzo | 3 | 3 | 3 | Composizione natalizia - Lidl | 4335619015869 (structured) | 11.99 |
 | Prezzemolo & Vitale | codice_e_prezzo | 3 | 3 | 3 | Shampoo - Cura dei capelli - Igiene e pe | 8015700162752 (structured) | 2.69 |
 | ALDI | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Basko | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
@@ -145,6 +144,7 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Oasi / Tigre | sitemap_non_leggibile | - | - | - |  |
 | Pewex | sitemap_non_leggibile | - | - | - |  |
 | Sacoph | sitemap_non_leggibile | - | - | - |  |
+| Carrefour | solo_prezzo | 3 | 0 | 3 |  |
 | Eataly Italia | solo_prezzo | 3 | 0 | 3 |  |
 | Migross — eMigross | solo_prezzo | 3 | 0 | 3 |  |
 | Alì / Alìper — Alìperme | - | - | - | - |  |
@@ -199,9 +199,9 @@ campione automatico insufficiente: uso data/golden.json
 
 | Città | Supermercati | con brand:wikidata | con brand | solo nome | Errore |
 |---|---|---|---|---|---|
-| Milano | 264 | 201 | 204 | 59 |  |
+| Milano | - | - | - | - | overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError |
 | Roma | 309 | 171 | 182 | 117 |  |
 | Napoli | 99 | 44 | 45 | 46 |  |
 
-Richieste totali: 404
+Richieste totali: 400
 
