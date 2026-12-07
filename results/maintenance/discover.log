@@ -20,7 +20,7 @@ Dodecà: senza_ricerca
 Todis a Casa: usabile
 Despar a Casa: senza_ricerca
 Nonna Isa Shop: senza_ricerca
-Migross — eMigross: bloccato
+Migross — eMigross: usabile
 Prezzemolo & Vitale: usabile
 CTS: js_senza_ricerca
 PIM: js_senza_ricerca
@@ -29,14 +29,14 @@ Ipertriscount: js_senza_ricerca
 Basko: js_senza_ricerca
 Oasi / Tigre: usabile
 Alì / Alìper — Alìperme: bloccato
-Dem: senza_ricerca
+Dem: usabile
 Sacoph: senza_ricerca
-Sì con Te: bloccato
+Sì con Te: usabile
 DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: senza_ricerca
+D’Ambros: bloccato
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -61,7 +61,7 @@ Biobottega: bloccato
 Selex — prodotti a marchio: senza_ricerca
 ALDI: senza_ricerca
 Lidl: senza_ricerca
-DPiù: bloccato
+DPiù: senza_ricerca
 MD — sito diretto: senza_ricerca
 Rossetto: senza_ricerca
 Despar Aspiag — offerte: usabile
@@ -72,4 +72,4 @@ ABC Food Service: bloccato
 Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
-{'usabile': 11, 'senza_ricerca': 40, 'bloccato': 16, 'js_senza_ricerca': 6, 'ricerca_post': 1}
+{'usabile': 14, 'senza_ricerca': 39, 'bloccato': 14, 'js_senza_ricerca': 6, 'ricerca_post': 1}
