@@ -36,7 +36,7 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: bloccato
+D’Ambros: senza_ricerca
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -72,4 +72,4 @@ ABC Food Service: bloccato
 Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
-{'usabile': 14, 'senza_ricerca': 39, 'bloccato': 14, 'js_senza_ricerca': 6, 'ricerca_post': 1}
+{'usabile': 14, 'senza_ricerca': 40, 'bloccato': 13, 'js_senza_ricerca': 6, 'ricerca_post': 1}
