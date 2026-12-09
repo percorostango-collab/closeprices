@@ -1,6 +1,6 @@
 Conad: usabile
-Esselunga: senza_ricerca
-Carrefour: usabile
+Esselunga: bloccato
+Carrefour: bloccato
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
 Coop.fi — Unicoop Firenze: senza_ricerca
@@ -34,7 +34,7 @@ Sacoph: senza_ricerca
 Sì con Te: usabile
 DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
-Coop Sardegna: senza_ricerca
+Coop Sardegna: bloccato
 Famila Sicilia / Ciaospesa: senza_ricerca
 D’Ambros: senza_ricerca
 Mercatò: senza_ricerca
@@ -64,7 +64,7 @@ Lidl: senza_ricerca
 DPiù: senza_ricerca
 MD — sito diretto: senza_ricerca
 Rossetto: senza_ricerca
-Despar Aspiag — offerte: usabile
+Despar Aspiag — offerte: errore
 Gelmarket — catalogo: senza_ricerca
 Coop a casa — Unicoop Etruria (negozio online): usabile
 SpesaSicura: usabile
@@ -72,4 +72,4 @@ ABC Food Service: bloccato
 Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
-{'usabile': 14, 'senza_ricerca': 40, 'bloccato': 13, 'js_senza_ricerca': 6, 'ricerca_post': 1}
+{'usabile': 12, 'bloccato': 16, 'js_senza_ricerca': 6, 'senza_ricerca': 38, 'errore': 1, 'ricerca_post': 1}
