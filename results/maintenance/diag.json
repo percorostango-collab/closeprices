@@ -34,6 +34,7 @@
  "omniroute_configurato": false,
  "lettura_pagine_esterna": true,
  "llm_configurato": false,
+ "llm_modelli": null,
  "omniroute_host": null,
  "llm_modello": null,
  "limite_mensile_ricerche_prezzi": 200,
