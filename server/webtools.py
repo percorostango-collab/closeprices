@@ -12,6 +12,7 @@ from urllib.parse import quote, urlparse
 
 import requests
 
+from .llm import LLMChain
 from .omniroute import OmniRoute, _clean, extract_json, parse_search
 
 BASES = {"serper": "https://google.serper.dev", "tavily": "https://api.tavily.com", "jina_search": "https://s.jina.ai",
@@ -41,6 +42,7 @@ class WebTools:
         self.backend = settings.search_backend_name
         self.omni = OmniRoute(settings) if settings.omni_enabled else None
         self.model = settings.llm_model
+        self.llm = LLMChain(settings.llm_specs, self.http) if settings.llm_specs else None
         self.calls = {"search": 0, "fetch": 0, "chat": 0}
 
     @property
@@ -134,8 +136,11 @@ class WebTools:
         return r.text, None
 
     # ---------------------------------------------------------------- LLM (facoltativo)
-    def chat_json(self, system, user, max_tokens=500):
+    def chat_json(self, system, user, max_tokens=500, deadline=None):
         s = self.s
+        if self.llm is not None:
+            self.calls["chat"] += 1
+            return self.llm.chat_json(system, user, max_tokens, deadline)
         if s.llm_url and s.llm_key and s.llm_model:
             self.calls["chat"] += 1
             _, j, err = self._call("POST", f"{s.llm_url.rstrip('/')}/chat/completions", timeout=60,
@@ -156,4 +161,4 @@ class WebTools:
 
     @property
     def llm_enabled(self) -> bool:
-        return bool((self.s.llm_url and self.s.llm_key and self.s.llm_model) or (self.omni and self.model))
+        return bool(self.llm is not None or (self.s.llm_url and self.s.llm_key and self.s.llm_model) or (self.omni and self.model))

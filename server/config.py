@@ -1,6 +1,8 @@
 import os
 from dataclasses import dataclass, field
 
+from .llm import specs_from_env
+
 
 def _f(name, default):
     return type(default)(os.environ.get(name, default))
@@ -35,6 +37,7 @@ class Settings:
     llm_key: str = field(default_factory=lambda: os.environ.get("PV_LLM_KEY", "").strip())
     fetch_fallback: bool = field(default_factory=lambda: os.environ.get("PV_FETCH_FALLBACK", "on").strip().lower() != "off")
     allow_private_urls: bool = field(default_factory=lambda: os.environ.get("PV_ALLOW_PRIVATE_URLS", "") == "1")   # solo per i test
+    llm_specs: list = field(default_factory=specs_from_env)
     turso_pipeline: str = field(default_factory=lambda: os.environ.get("PV_TURSO_PIPELINE", "v2"))
     contact: str = field(default_factory=lambda: os.environ.get("PV_CONTACT", "contatto-non-configurato"))
     off_base: str = field(default_factory=lambda: os.environ.get("OFF_BASE", "https://world.openfoodfacts.org"))

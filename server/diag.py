@@ -28,7 +28,8 @@ def diagnose(settings) -> dict:
             "budget_verifica_s": settings.index_budget_s,
             "serpapi_key_impostata": bool(settings.serpapi_key),
             "ricerca_web_servizio": settings.search_backend_name or None, "omniroute_configurato": settings.omni_enabled,
-            "lettura_pagine_esterna": settings.fetch_fallback, "llm_configurato": bool((settings.llm_url and settings.llm_key and settings.llm_model) or (settings.omni_enabled and settings.llm_model)), "omniroute_host": (urlparse(settings.omni_url).hostname if settings.omni_url else None),
+            "lettura_pagine_esterna": settings.fetch_fallback, "llm_configurato": bool(settings.llm_specs or (settings.llm_url and settings.llm_key and settings.llm_model) or (settings.omni_enabled and settings.llm_model)),
+            "llm_modelli": [x.label for x in settings.llm_specs] or None, "omniroute_host": (urlparse(settings.omni_url).hostname if settings.omni_url else None),
             "llm_modello": settings.llm_model or None, "limite_mensile_ricerche_prezzi": settings.shopping_monthly_limit}
     try:
         conn = connect(settings.db_path, settings)
@@ -85,7 +86,8 @@ def diagnose_web(settings) -> dict:
     out["lettura_pagina"] = {"testo_letto": bool(txt), "errore": err}
     if t.llm_enabled:
         ans, err = t.chat_json("Rispondi solo con JSON.", 'Rispondi con {"ok": true}', max_tokens=30)
-        out["llm"] = {"json_valido": ans is not None, "errore": err}
+        out["llm"] = {"modelli_in_catena": [x.label for x in settings.llm_specs], "json_valido": ans is not None,
+                      "ha_risposto": getattr(t.llm, "last_used", None), "errore": err}
     else:
-        out["llm"] = {"configurato": False, "nota": "facoltativo: PV_LLM_URL + PV_LLM_KEY + PV_LLM_MODEL (qualunque servizio compatibile con OpenAI)"}
+        out["llm"] = {"configurato": False, "nota": "facoltativo: LLM_PROVIDER + LLM_MODEL + LLM_API_KEY (+ LLM_FALLBACK_1_..., fino a 5 ripieghi)"}
     return out
