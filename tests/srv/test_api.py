@@ -129,3 +129,17 @@ def test_corrections_flow_and_coverage():
 def test_health():
     with env() as (c, _):
         assert c.get("/v1/health").json() == {"ok": True}
+
+
+# ---- i risultati tardivi non si perdono: la catena lenta finisce dopo la risposta e compare alla richiesta dopo ----
+def test_a_slow_chain_finishes_after_the_answer_and_shows_up_by_itself():
+    with env(delay=1.2, budget=0.4) as (c, ctx):
+        r = c.get("/v1/scan", params={"code": G, **Q}).json()
+        assert r["indexing"]["state"] == "parziale" and r["catalogs"] == []
+        for _ in range(40):                                   # l'app richiede il risultato ogni pochi secondi
+            time.sleep(0.5)
+            r = c.get("/v1/scan", params={"code": G, **Q}).json()
+            if r["catalogs"]:
+                break
+        assert [x["chain"] for x in r["catalogs"]] == ["Conad"] and r["catalogs"][0]["level"] == 1
+        assert [x["name"] for x in r["stores_with_product_in_catalog"]][:1] == ["Conad City"]      # e sblocca i negozi vicini

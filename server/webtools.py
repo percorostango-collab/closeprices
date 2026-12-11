@@ -76,10 +76,14 @@ class WebTools:
         return r, j, None
 
     # ---------------------------------------------------------------- ricerca
-    def search(self, query, max_results=8, country="IT"):
-        """-> (lista di {url,title,snippet}, errore)"""
+    def search(self, query, max_results=8, country="IT", domains=None):
+        """-> (lista di {url,title,snippet}, errore). [domains]: restringe la ricerca a quei siti (Tavily: include_domains;
+        gli altri: operatore site:)."""
         self.calls["search"] += 1
         b, s = self.backend, self.s
+        site = [d.removeprefix("www.") for d in (domains or [])]
+        if site and b != "tavily":
+            query = f"site:{site[0]} {query}"
         if b == "omniroute":
             return self.omni.search(query, max_results, country)
         if b == "serpapi":
@@ -93,7 +97,8 @@ class WebTools:
             return self._parsed(j, err, ("organic",))
         if b == "tavily":
             _, j, err = self._call("POST", f"{BASES['tavily']}/search", headers={"Authorization": f"Bearer {s.tavily_key}"},
-                                   json={"query": query, "max_results": max_results, "search_depth": "basic"})
+                                   json={"query": query, "max_results": max_results, "search_depth": "basic",
+                                         **({"include_domains": site} if site else {})})
             return self._parsed(j, err, ("results",))
         if b == "jina":
             _, j, err = self._call("GET", f"{BASES['jina_search']}/", params={"q": query},

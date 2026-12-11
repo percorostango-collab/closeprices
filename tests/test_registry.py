@@ -5,9 +5,9 @@ from pvcore.registry import (duplicate_domains, load_registry, registrable,
 KINDS = {"ecommerce", "accesso", "cosicomodo", "everli", "specialista", "informativo"}
 
 
-def test_registry_has_76_entries_and_is_consistent():
+def test_registry_has_78_entries_and_is_consistent():
     reg = load_registry()
-    assert len(reg) == 76
+    assert len(reg) == 78
     for s in reg:
         assert s["kind"] in KINDS, s
         assert s["domain"] or (s["platform"] and s["slug"]), s
@@ -48,7 +48,7 @@ def test_sources_for_chain_only_physical():
 def test_known_duplicate_domains_are_documented():
     # Dominio condiviso da due voci: sourceForUrl restituisce la prima e nasconde la seconda.
     # Se cambia, il test avvisa.
-    assert set(duplicate_domains()) == {"coop.it", "famila.it"}
+    assert set(duplicate_domains()) == {"coop.it", "famila.it", "conad.it", "esselunga.it"}   # conad/esselunga: sito + negozio online, stessa catena
 
 
 @pytest.mark.xfail(strict=True, reason="Lacuna del registro: shop.desparsicilia.it (scheda Despar "

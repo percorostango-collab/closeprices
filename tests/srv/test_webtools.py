@@ -217,3 +217,44 @@ def test_with_only_the_serpapi_key_the_web_search_starts_by_itself_and_shares_th
         n = len(ctx["shopping"])
         c.get("/v1/scan", params={"code": G, "lat": LAT, "lon": LON})
         assert len(ctx["shopping"]) == n                                       # tutto in cache: nessuna ricerca in più
+
+
+# ------------------------------------------------------------------ ricerca mirata sulle catene vicine
+def _discover_with(bk, domains, **kw):
+    s = S(bk, **kw)
+    f = Fetcher(min_interval=0, ua="T")
+    return discovery.discover(G, P, s, f, Robots(f), WebTools(s), target_domains=domains)
+
+
+def test_targeted_search_with_tavily_uses_include_domains_and_strips_www(bk):
+    _discover_with(bk, ["www.spesaonline.conad.it", "todisacasa.it"], tavily_key="T")
+    calls = [c for c in bk.calls if c["kind"] == "tavily"]
+    assert len(calls) == 4                                                  # 2 generali + 2 mirate
+    assert [c["body"].get("include_domains") for c in calls] == [None, None, ["spesaonline.conad.it"], ["todisacasa.it"]]
+
+
+def test_targeted_search_with_serper_uses_the_site_operator(bk):
+    _discover_with(bk, ["spesaonline.conad.it"], serper_key="S")
+    qs = [c["body"]["q"] for c in bk.calls if c["kind"] == "serper"]
+    assert qs[-1].startswith("site:spesaonline.conad.it ") and G in qs[-1] and not any(q.startswith("site:") for q in qs[:-1])
+
+
+def test_targeted_search_is_skipped_for_a_metered_backend(bk):
+    res = _discover_with(bk, ["spesaonline.conad.it", "todisacasa.it"], serpapi_key="K")
+    assert [c["kind"] for c in bk.calls] == ["serpapi"] and res["stats"]["queries"] == 1
+
+
+def test_targeted_search_is_capped(bk):
+    _discover_with(bk, [f"sito{i}.example" for i in range(10)], tavily_key="T", discovery_targeted_chains=2)
+    assert len([c for c in bk.calls if c["kind"] == "tavily"]) == 4         # 2 generali + 2 mirate, non 10
+
+
+@pytest.mark.usefixtures("db_mode")
+def test_scan_targets_the_chains_that_have_stores_nearby_and_no_proof_yet(bk):
+    from server.catalogs import chain_hosts
+    with env(settings_extra=dict(tavily_key="T"), with_profile=False) as (c, ctx):
+        r = c.get("/v1/scan", params={"code": G, "lat": LAT, "lon": LON}).json()
+        assert r["discovery"]["state"] == "completata"
+        asked = [x["body"].get("include_domains") for x in bk.calls if x["kind"] == "tavily"][2:]
+        expected = [[chain_hosts(ch)[0].removeprefix("www.")] for ch in ("Conad", "Lidl", "Eurospin")]
+        assert asked == expected and expected[0] == ["spesaonline.conad.it"]

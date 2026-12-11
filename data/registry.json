@@ -683,5 +683,25 @@
   "slug": null,
   "kind": "ecommerce",
   "physical": false
+ },
+ {
+  "name": "Conad — spesa online",
+  "canonical": "Conad",
+  "domain": "conad.it",
+  "platform": null,
+  "slug": null,
+  "kind": "ecommerce",
+  "physical": true,
+  "base_url": "https://spesaonline.conad.it/"
+ },
+ {
+  "name": "Esselunga — spesa online",
+  "canonical": "Esselunga",
+  "domain": "esselunga.it",
+  "platform": null,
+  "slug": null,
+  "kind": "ecommerce",
+  "physical": true,
+  "base_url": "https://spesaonline.esselunga.it/"
  }
 ]

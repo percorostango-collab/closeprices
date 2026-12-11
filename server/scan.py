@@ -6,7 +6,7 @@ from concurrent.futures import TimeoutError as FutTimeout
 from pvcore.gtin import normalize_gtin
 
 from . import catalogs, discovery, offers, products, stores
-from .db import now_iso
+from .db import connect, now_iso
 from .limits import LEVEL_LABELS, build_limits
 
 SCHEMA = 1
@@ -24,12 +24,26 @@ def _offer_item(o):
             "match": o["match"], "source": o["source"]}
 
 
+def _late_saver(settings, gtin):
+    """Salva con una connessione PROPRIA l'esito di una catena che finisce dopo che la risposta è già partita."""
+    def save(result):
+        c = connect(settings.db_path, settings)
+        try:
+            catalogs.store_result(c, gtin, result)
+        finally:
+            c.close()
+    return save
+
+
 def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> dict:
     gtin = normalize_gtin(raw_code)
     if gtin is None:
         raise ValueError("codice a barre non valido")
     radius_km = max(1.0, min(float(radius_km or settings.default_radius_km), settings.max_radius_km))
     product = products.lookup(conn, gtin, settings, fetcher)
+
+    position_used = lat is not None and lon is not None
+    near = stores.nearby(conn, lat, lon, radius_km) if position_used else []
 
     # Prezzi online: la cache si legge subito; se serve una ricerca parte in parallelo ai cataloghi (solo rete).
     op = offers.plan(conn, gtin, settings)
@@ -45,8 +59,19 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
         d_forced = "quota_esaurita"                       # stessa quota dei prezzi: non si sfora
     elif settings.discovery_enabled and discovery.should_run(conn, gtin, settings):
         discovery.mark_started(conn, gtin)
+        # catene con negozi VICINI e nessuna prova: la ricerca mirata cerca direttamente sul loro sito
+        have = {e["chain"] for e in catalogs.fresh_evidence(conn, gtin, settings.catalog_ttl_days) if e["level"] <= 2}
+        targets, seen_chains = [], set()
+        for st in near:
+            c = st["chain"]
+            if c and c not in seen_chains and c not in have:
+                seen_chains.add(c)
+                hosts = catalogs.chain_hosts(c)
+                if hosts:
+                    targets.append(hosts[0])
         disc_thread = threading.Thread(target=discovery.background, daemon=True, name="scoperta",
-                                       args=(settings, gtin, {k: product.get(k) for k in ("brand", "name", "quantity")}, fetcher, robots))
+                                       args=(settings, gtin, {k: product.get(k) for k in ("brand", "name", "quantity")}, fetcher, robots,
+                                             targets))
         disc_thread.start()
 
     # Verifica sui cataloghi: solo se mai fatta (o scaduta). Il resto è lettura dal database.
@@ -63,7 +88,8 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
             conn.execute("INSERT OR IGNORE INTO index_queue VALUES(?,?)", (gtin, now_iso()))
             conn.commit()
         else:
-            summary = catalogs.index_gtin(conn, gtin, product, fetcher, robots, settings.index_budget_s)
+            summary = catalogs.index_gtin(conn, gtin, product, fetcher, robots, settings.index_budget_s,
+                                          on_late=_late_saver(settings, gtin))
         if summary["incomplete"]:
             state, pending = "parziale", True
             conn.execute("INSERT OR IGNORE INTO index_queue VALUES(?,?)", (gtin, now_iso()))
@@ -100,10 +126,8 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
     own = product.get("own_brand_chain")
     if own and own not in basis:
         basis[own] = {"chain": own, "level": 3, "url": None}
-    near, with_info, without = [], [], []
-    position_used = lat is not None and lon is not None
+    with_info, without = [], []
     if position_used:
-        near = stores.nearby(conn, lat, lon, radius_km)
         per_chain = {}
         for s in near:
             c = s["chain"]

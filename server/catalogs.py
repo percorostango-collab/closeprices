@@ -269,8 +269,31 @@ def usable_profiles(conn) -> list:
     return list(conn.execute("SELECT * FROM site_profiles WHERE status='usabile'"))
 
 
-def index_gtin(conn, gtin, product, fetcher, robots, budget_s=8.0, workers=8) -> dict:
-    """Prova il codice in tutti i cataloghi consultabili, entro il tempo disponibile."""
+def store_result(conn, gtin, r):
+    """Salva l'esito di UNA catena (tentativo + eventuali prove/somiglianze). Usato dal giro normale e dai risultati tardivi."""
+    conn.execute("INSERT OR REPLACE INTO attempts VALUES(?,?,?,?)", (gtin, r["chain"], r["outcome"], now_iso()))
+    for key in ("evidence", "name_evidence"):
+        e = r.get(key)
+        if e:
+            conn.execute("INSERT OR REPLACE INTO evidence VALUES(?,?,?,?,?,?,?,?)",
+                         (gtin, e["chain"], e["level"], e["url"], e["title"], e["price"], e["currency"], now_iso()))
+    conn.commit()
+
+
+def _late(fut, on_late):
+    try:
+        r = fut.result()
+    except Exception:
+        return
+    try:
+        on_late(r)
+    except Exception:
+        pass
+
+
+def index_gtin(conn, gtin, product, fetcher, robots, budget_s=8.0, workers=8, on_late=None) -> dict:
+    """Prova il codice in tutti i cataloghi consultabili. Risponde entro [budget_s]; le catene ancora in corso NON si
+    scartano: quando finiscono, [on_late] salva il loro esito (con una connessione propria) e si vede alla richiesta dopo."""
     profs = usable_profiles(conn)
     out = {"consultabili": len({p["chain"] for p in profs}), "provate": 0, "confermate": 0, "somiglianze": 0, "incomplete": 0}
     if not profs:
@@ -278,30 +301,42 @@ def index_gtin(conn, gtin, product, fetcher, robots, budget_s=8.0, workers=8) ->
     ex = ThreadPoolExecutor(max_workers=workers)
     futs = [ex.submit(check_chain, gtin, product, dict(p), fetcher, robots) for p in profs]
     done, pending = wait(futs, timeout=budget_s)
-    ex.shutdown(wait=False, cancel_futures=True)
+    ex.shutdown(wait=False)                               # senza annullare: le schede già avviate o in coda finiscono da sole
+    if on_late:
+        for f in pending:
+            f.add_done_callback(lambda fut: _late(fut, on_late))
     by_chain = {}
+    rank = {"confermato": 2, "somiglianza_nome": 1}
     for f in done:
         r = f.result()
         prev = by_chain.get(r["chain"])
-        rank = {"confermato": 2, "somiglianza_nome": 1}
         if prev is None or rank.get(r["outcome"], 0) > rank.get(prev["outcome"], 0):
             by_chain[r["chain"]] = r
-    for chain, r in by_chain.items():
-        conn.execute("INSERT OR REPLACE INTO attempts VALUES(?,?,?,?)", (gtin, chain, r["outcome"], now_iso()))
-        if r["evidence"]:
-            e = r["evidence"]
-            conn.execute("INSERT OR REPLACE INTO evidence VALUES(?,?,?,?,?,?,?,?)",
-                         (gtin, e["chain"], e["level"], e["url"], e["title"], e["price"], e["currency"], now_iso()))
-        if r.get("name_evidence"):
-            e = r["name_evidence"]
-            conn.execute("INSERT OR REPLACE INTO evidence VALUES(?,?,?,?,?,?,?,?)",
-                         (gtin, e["chain"], e["level"], e["url"], e["title"], e["price"], e["currency"], now_iso()))
-    conn.commit()
+    for r in by_chain.values():
+        store_result(conn, gtin, r)
     out["provate"] = len(by_chain)
     out["somiglianze"] = sum(1 for r in by_chain.values() if r["outcome"] == "somiglianza_nome")
     out["confermate"] = sum(1 for r in by_chain.values() if r["outcome"] == "confermato")
     out["incomplete"] = len(pending)
     return out
+
+
+def chain_hosts(canonical: str) -> list:
+    """Indirizzi dei siti di una catena nel registro, per la ricerca mirata. Prima i negozi online dedicati (base_url, es.
+    spesaonline.conad.it), poi www.<dominio>."""
+    specific, generic = [], []
+    for e in load_registry():
+        if e["canonical"] != canonical or e.get("platform"):
+            continue
+        if e.get("base_url"):
+            h = urlparse(e["base_url"]).hostname
+            if h and h not in specific:
+                specific.append(h)
+        elif e.get("domain"):
+            h = f"www.{e['domain']}"
+            if h not in generic:
+                generic.append(h)
+    return specific + [h for h in generic if h not in specific]
 
 
 def fresh_evidence(conn, gtin, ttl_days) -> list:

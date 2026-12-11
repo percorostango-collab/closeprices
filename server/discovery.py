@@ -165,7 +165,7 @@ def analyse(url, gtin, product, fetcher, robots, omni, llm, allow_private=False)
             "currency": "EUR" if price else None, "via": via, "llm": ans is not None}
 
 
-def discover(gtin, product, settings, fetcher, robots, omni) -> dict:
+def discover(gtin, product, settings, fetcher, robots, omni, target_domains=()) -> dict:
     stats = {"queries": 0, "candidates": 0, "verified": 0, "errors": [], "backend": getattr(omni, "backend", "omniroute")}
     named = " ".join(x for x in (product.get("brand"), product.get("name"), product.get("quantity")) if x)
     if getattr(omni, "metered", False):                  # quota stretta: UNA ricerca per prodotto, codice + nome insieme
@@ -179,6 +179,15 @@ def discover(gtin, product, settings, fetcher, robots, omni) -> dict:
         if err:
             stats["errors"].append(err)
         results += res
+    # Ricerca MIRATA: per ogni catena che ha negozi vicini ma nessuna prova, si cerca direttamente sul suo sito.
+    # Solo con servizi non "a quota stretta" (SerpApi no): ogni sito è una ricerca in più.
+    if not getattr(omni, "metered", False):
+        for dom in list(target_domains)[:settings.discovery_targeted_chains]:
+            res, err = omni.search(f"{gtin} {named}".strip(), max_results=5, domains=[dom])
+            stats["queries"] += 1
+            if err:
+                stats["errors"].append(err)
+            results += res
     ranked = rank_candidates(results, gtin, product, settings.discovery_max_candidates)
     stats["candidates"] = len(ranked)
     llm = {"left": settings.discovery_llm_calls, "lock": threading.Lock()}
@@ -236,11 +245,11 @@ def save(conn, gtin, res, state="completata", error=None):
     conn.commit()
 
 
-def background(settings, gtin, product, fetcher, robots):
+def background(settings, gtin, product, fetcher, robots, target_domains=()):
     """Gira in un thread con la SUA connessione: la scansione aspetta un po', poi risponde; il lavoro continua."""
     conn = connect(settings.db_path, settings)
     try:
-        res = discover(gtin, product, settings, fetcher, robots, WebTools(settings))
+        res = discover(gtin, product, settings, fetcher, robots, WebTools(settings), target_domains)
         save(conn, gtin, res)
         if res["stats"].get("backend") == "serpapi":        # stessa quota dei prezzi di Google Shopping
             from . import offers
