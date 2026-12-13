@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../api.dart';
@@ -21,6 +23,7 @@ class _ResultScreenState extends State<ResultScreen> {
   String? _locationNote;
   bool _loading = true;
   Timer? _timer;
+  String? _raw;
   int _refreshes = 0;
 
   @override
@@ -74,12 +77,15 @@ class _ResultScreenState extends State<ResultScreen> {
       if (server.isEmpty) throw ApiException('Indirizzo del servizio non impostato.');
       final pos = await _position();
       // La posizione viene arrotondata (circa 1 km): al servizio basta questo.
-      final r = await PvApi(server).scan(
+      final api = PvApi(server);
+      final json = await api.scanJson(
         widget.barcode,
         lat: pos == null ? null : double.parse(pos.latitude.toStringAsFixed(2)),
         lon: pos == null ? null : double.parse(pos.longitude.toStringAsFixed(2)),
         radiusKm: widget.radiusKm,
       );
+      _raw = const JsonEncoder.withIndent('  ').convert(json);
+      final r = api.parse(json);
       if (mounted) {
         setState(() {
           _vm = buildResult(r);
@@ -291,7 +297,7 @@ class _ResultScreenState extends State<ResultScreen> {
           const Card(
             child: ListTile(
               leading: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)),
-              title: Text('Sto cercando altri negozi online sul web…'),
+              title: Text('Sto completando la ricerca sui negozi online…'),
               subtitle: Text('Il risultato si aggiorna da solo.'),
             ),
           ),
@@ -301,6 +307,19 @@ class _ResultScreenState extends State<ResultScreen> {
     }
     return Scaffold(
       appBar: AppBar(title: const Text('Risultato'), actions: [
+        IconButton(
+          icon: const Icon(Icons.content_copy),
+          tooltip: 'Copia dettagli tecnici',
+          onPressed: _raw == null
+              ? null
+              : () async {
+                  await Clipboard.setData(ClipboardData(text: _raw!));
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Dettagli copiati: incollali nella chat.')));
+                  }
+                },
+        ),
         IconButton(icon: const Icon(Icons.refresh), onPressed: _loading ? null : _load),
       ]),
       body: body,

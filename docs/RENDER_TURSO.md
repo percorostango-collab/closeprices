@@ -92,9 +92,28 @@ prodotti nuovi al mese; i prodotti già visti non costano nulla (cache: 7 giorni
 **Lettura delle pagine che bloccano i nostri server:** automatica con Jina Reader (gratuito senza chiave, circa 20 richieste al minuto).
 Si spegne con `PV_FETCH_FALLBACK=off`.
 
-**LLM (facoltativo):** serve solo a leggere il prezzo da pagine senza dati strutturati e a confermare le somiglianze. Va bene qualunque
-servizio compatibile con OpenAI, anche gratuito: `PV_LLM_URL` (fino a prima di `/chat/completions`, es. `https://api.groq.com/openai/v1`),
-`PV_LLM_KEY`, `PV_LLM_MODEL`. Senza LLM funziona lo stesso, con prezzi solo da dati strutturati.
+**LLM (consigliato, gratuito):** serve a leggere il prezzo da pagine senza dati strutturati e a confermare le somiglianze di nome.
+Un modello principale e fino a 5 ripieghi, con questi nomi (solo su Render, mai nel codice):
+```
+LLM_PROVIDER=gemini
+LLM_MODEL=<modello gratuito di Gemini>
+LLM_API_KEY=<chiave>
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta
+LLM_TIMEOUT_SECONDS=120
+
+LLM_FALLBACK_1_PROVIDER=openrouter
+LLM_FALLBACK_1_MODEL=<modello gratuito con suffisso :free>
+LLM_FALLBACK_1_API_KEY=<chiave>
+LLM_FALLBACK_1_BASE_URL=https://openrouter.ai/api/v1
+
+LLM_FALLBACK_2_PROVIDER=groq
+LLM_FALLBACK_2_MODEL=<modello gratuito>
+LLM_FALLBACK_2_API_KEY=<chiave>
+LLM_FALLBACK_2_BASE_URL=https://api.groq.com/openai/v1
+```
+`gemini` usa l'API nativa di Google; ogni altro provider l'API compatibile con OpenAI. Se un modello dà errore, esaurisce la quota o non
+risponde in tempo, il servizio passa al successivo e lo mette in pausa per 90 secondi, così le scansioni dopo non aspettano. L'LLM non ha
+mai l'ultima parola: ciò che dice viene sempre verificato dal nostro codice sulla pagina.
 
 **OmniRoute resta supportato** se lo ospiti dove c'è memoria (`PV_OMNIROUTE_URL`, `PV_OMNIROUTE_KEY`, `PV_LLM_MODEL`).
 
@@ -103,3 +122,22 @@ funzionano, quali domini ha trovato per un prodotto di prova e se l'LLM risponde
 
 **Tempi.** La scoperta parte insieme al resto della scansione e la scansione aspetta fino a 25 secondi (`PV_DISCOVERY_BUDGET_S`); se non ha
 finito, risponde comunque e l'app si aggiorna da sola ogni 12 secondi.
+
+## 8. Le chiavi che servono davvero (e perché)
+Nessuna chiave si può creare al posto tuo: ogni servizio chiede la tua email e l'accettazione dei suoi termini. Sono pochi minuti ciascuna.
+| Per cosa | Dove | Variabile su Render |
+|---|---|---|
+| Ricerca web (la più importante) | Tavily o Serper (crediti gratuiti) | `PV_TAVILY_KEY` oppure `PV_SERPER_KEY` |
+| Lettura pagine che bloccano i nostri server | Jina (la lettura **senza chiave dà 403 da Render**, verificato con `/v1/diag/web`) | `PV_JINA_KEY` |
+| Giudizio e prezzi (LLM) | Google AI Studio (Gemini), poi OpenRouter e Groq come ripieghi | `LLM_*` come sopra |
+
+**Proteggi la chiave SerpApi.** Se è già molto usata, limita il servizio con `PV_SHOPPING_MONTHLY_LIMIT` (per esempio `15`): il servizio non
+supera quel numero di ricerche per conto suo e lo dice nell'app. Il conteggio è del servizio, non di SerpApi: considera anche ciò che la tua
+chiave ha già consumato altrove. Con una chiave Tavily o Serper la ricerca web non usa più SerpApi.
+
+**Tempi.** Una risposta arriva entro circa 6-8 secondi (`PV_INDEX_BUDGET_S`, `PV_DISCOVERY_BUDGET_S`); ciò che non ha finito **continua in
+secondo piano e si salva da solo**, e l'app si aggiorna ogni 12 secondi. Per ogni catena con negozi vicini e nessuna prova, la ricerca mirata
+cerca direttamente sul suo sito (`PV_DISCOVERY_TARGETED_CHAINS`, predefinito 3).
+
+**Per segnalarmi un problema:** nella schermata del risultato c'è il pulsante *Copia dettagli tecnici*: incolla qui il testo e vedo tutto
+quello che il servizio ha fatto per quel prodotto.

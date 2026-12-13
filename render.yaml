@@ -25,8 +25,18 @@ services:
         sync: false
       - key: PV_LLM_MODEL
         sync: false
+      - key: PV_JINA_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
       - key: PV_INDEX_BUDGET_S
-        value: "8"
+        value: "6"
       - key: PV_CATALOG_TTL_DAYS
         value: "30"
       - key: PV_PRODUCT_TTL_DAYS

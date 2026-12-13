@@ -183,5 +183,5 @@ ResultVm buildResult(ScanResponse r) {
   final limits = [...r.limits.where((l) => l.isWarning), ...r.limits.where((l) => !l.isWarning)];
   return ResultVm(headline, subline, p.imageUrl, p.recognized, p.state == 'non_riconosciuto',
       [offers, catalogs, if (r.catalogNameMatches.isNotEmpty) nameMatches, withProduct, others], limits,
-      refreshing: r.discovery.inProgress);
+      refreshing: r.discovery.inProgress || r.indexing.state == 'parziale');
 }

@@ -208,7 +208,11 @@ def test_slow_discovery_answers_in_progress_then_completes_by_itself():
                 if r["discovery"]["state"] == "completata":
                     break
             assert r["discovery"]["state"] == "completata" and "a" in {x["chain"] for x in r["catalogs"]}
-            assert len(w.calls["search"]) == 2                      # una sola scoperta, non una per richiesta
+            n = len(w.calls["search"])
+            qs = w.calls["search"]
+            assert qs[0] == f'"{G}"' and all(q.startswith("site:") for q in qs[2:])      # 2 generali, poi le mirate sulle catene vicine
+            c.get("/v1/scan", params={"code": G, **Q})
+            assert len(w.calls["search"]) == n                      # una sola scoperta, non una per richiesta
     finally:
         w.close()
 

@@ -60,19 +60,26 @@ class PvApi {
     }
   }
 
-  Future<ScanResponse> scan(String code, {double? lat, double? lon, double? radiusKm}) async {
+  /// Risposta completa del servizio (serve anche al pulsante "Copia dettagli tecnici").
+  Future<Map<String, dynamic>> scanJson(String code, {double? lat, double? lon, double? radiusKm}) {
     final q = <String, String>{
       'code': code,
       if (lat != null && lon != null) ...{'lat': '$lat', 'lon': '$lon'},
       if (radiusKm != null) 'radius_km': '$radiusKm',
     };
-    final j = await _json('GET', _uri('/v1/scan', q));
+    return _json('GET', _uri('/v1/scan', q));
+  }
+
+  ScanResponse parse(Map<String, dynamic> j) {
     try {
       return ScanResponse.fromJson(j);
     } on FormatException catch (e) {
       throw ApiException(e.message);
     }
   }
+
+  Future<ScanResponse> scan(String code, {double? lat, double? lon, double? radiusKm}) async =>
+      parse(await scanJson(code, lat: lat, lon: lon, radiusKm: radiusKm));
 
   /// Propone una correzione (nome, marca o formato). Si applica solo quando 3 utenti diversi concordano.
   Future<String> sendCorrection(String code, String field, String value, String userId) async {
