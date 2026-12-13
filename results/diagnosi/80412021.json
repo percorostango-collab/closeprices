@@ -16,7 +16,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 173098,
+   "byte": 195461,
    "titolo": "Acqua Lete",
    "js_shell": false,
    "verdetto": "confirmed_text",
@@ -32,8 +32,8 @@
     "0,31",
     "0,46",
     "0,46",
-    "94,99",
-    "5.90"
+    "0,17",
+    "0,25"
    ],
    "esito": "codice_confermato:confirmed_text"
   },
@@ -44,7 +44,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 343459,
+   "byte": 342633,
    "titolo": "Bottiglia Acqua Effervescente Lete 1.5L Conad online",
    "js_shell": false,
    "verdetto": "confirmed_structured",
@@ -71,7 +71,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 323935,
+   "byte": 334660,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -133,7 +133,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 166258,
+   "byte": 165832,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -192,11 +192,11 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 298554,
+   "byte": 299751,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
-    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
+    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
     " Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/80412021/\" /> \t<meta pr",
     "type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/80412021/\" /> \t<meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summa",
     "meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/"
@@ -225,7 +225,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 132892,
+   "byte": 129297,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -236,13 +236,6 @@
      "status": 200,
      "verdetto": "absent",
      "titolo": "Consilia Saper Scegliere Pane Bianco a Fette 400 g (senza olio di palma)",
-     "prezzi": []
-    },
-    {
-     "url": "https://www.oasitigre.it/prodotti/surgelatipesce/pescenaturalenew/consiliasapersceglierecuoridifilettodimerluzzosudafricanosurgelati4x100g-125684.html",
-     "status": 200,
-     "verdetto": "absent",
-     "titolo": "Consilia Saper Scegliere Cuori di Filetto di Merluzzo Sudafricano Surgelati 4 x 100 g",
      "prezzi": []
     },
     {
@@ -265,6 +258,13 @@
      "verdetto": "absent",
      "titolo": "Selezione Qualità",
      "prezzi": []
+    },
+    {
+     "url": "https://www.oasitigre.it/content/ot/it/it/prodotti-a-marchio/fatti-buoni/natale.html",
+     "status": 200,
+     "verdetto": "absent",
+     "titolo": "Natale Fatti Buoni",
+     "prezzi": []
     }
    ],
    "esito": "candidati_senza_codice"
@@ -278,7 +278,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 410766,
+   "byte": 411451,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -300,11 +300,11 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 106154,
+   "byte": 110784,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
-    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
+    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
     "Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/80412021/\" /> \t<met",
     "\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/80412021/\" /> \t<meta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summ",
     "eta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\"
@@ -333,7 +333,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 416869,
+   "byte": 420577,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -359,11 +359,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=sx6J6aEOR86z_sWflYBJXCbh7CyN-Mje218YV2LK10SZKTZSnaVVx0yHg5_--A3LyZwu3fFNpkwYP0R5xwggMMMtPXR5G2o8i4NV4nb5Sf4%3D&searchTerm=80412021",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=J6S5FTt0_jKTYRPvQ3Fw6QvOTDLehPf3PK8II_F1dy2S-0HgkHUt1MkJk2FHTkIeJhe82AV_EeS2_c7hkG0KDad4LHzTkzaGssnGrSRjOsY%3D&searchTerm=80412021",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 237352,
+   "byte": 238044,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -390,7 +390,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 613498,
+   "byte": 613477,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -428,7 +428,7 @@
        "EUR"
       ],
       [
-       1.32,
+       2.59,
        "EUR"
       ]
      ]
@@ -460,7 +460,7 @@
        "EUR"
       ],
       [
-       1.32,
+       2.59,
        "EUR"
       ]
      ]
@@ -473,10 +473,6 @@
      "prezzi": [
       [
        2.15,
-       "EUR"
-      ],
-      [
-       1.79,
        "EUR"
       ]
      ]
@@ -513,7 +509,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 201693,
+   "byte": 202514,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -530,27 +526,15 @@
  "C_verifica_del_servizio": {
   "consultabili": 14,
   "provate": 14,
-  "confermate": 1,
+  "confermate": 0,
   "somiglianze": 0,
   "incomplete": 0
  },
- "C_conferme_salvate": [
-  {
-   "chain": "Todis",
-   "level": 2,
-   "url": "https://todisacasa.it/prodotto/lete-acqua-lete-1248422",
-   "title": "Acqua Lete",
-   "price": 0.46
-  }
- ],
+ "C_conferme_salvate": [],
  "C_esiti_per_catena": [
   {
    "chain": "Prezzemolo & Vitale",
    "outcome": "bloccato"
-  },
-  {
-   "chain": "Todis",
-   "outcome": "confermato"
   },
   {
    "chain": "Bofrost",
@@ -599,43 +583,27 @@
   {
    "chain": "Oasi",
    "outcome": "scheda_senza_codice"
+  },
+  {
+   "chain": "Todis",
+   "outcome": "scheda_senza_codice"
   }
  ],
  "D_ricerca_web": {
   "servizio": "serpapi",
   "statistiche": {
    "queries": 1,
-   "candidates": 7,
-   "verified": 3,
+   "candidates": 8,
+   "verified": 1,
    "errors": [],
    "backend": "serpapi"
   },
   "pagine_verificate": [
    {
-    "chain": "spesalia.com",
-    "level": 2,
-    "url": "https://spesalia.com/acqua-bibite-e-bevande/340-acqua-lete-15-lt-x-6-80412021.html",
-    "title": "Acqua Lete Frizzante 1,5 lt – Spesalia.com",
-    "price": 3.95,
-    "currency": "EUR",
-    "via": "diretto",
-    "llm": false
-   },
-   {
     "chain": "primo-prezzo.it",
     "level": 2,
-    "url": "https://www.primo-prezzo.it/food/acqua/acqua-efferv-naturale/lete-acqua-minerale-effervescente-naturale-lt-15.html",
+    "url": "https://www.primo-prezzo.it/bevande/acqua/acqua-efferv-naturalelievent-gassata/lete-acqua-minerale-effervescente-naturale-lt-15.html",
     "title": "LETE ACQUA MINERALE EFFERVESCENTE NATURALE LT 1,5 | Primo-Prezzo - La spesa lampo a casa tua",
-    "price": null,
-    "currency": null,
-    "via": "diretto",
-    "llm": false
-   },
-   {
-    "chain": "acqualete.it",
-    "level": 2,
-    "url": "https://acqualete.it/acqua-150-cl/",
-    "title": "Acqua minerale 150 cl | Acqua Lete",
     "price": null,
     "currency": null,
     "via": "diretto",
@@ -645,17 +613,14 @@
  },
  "E_confronto": {
   "attesi": 2,
-  "trovati_esatti": [
-   "https://todisacasa.it/prodotto/lete-acqua-lete-1248422"
-  ],
+  "trovati_esatti": [],
   "stesso_sito_ma_altra_pagina": [],
   "non_trovati": [
+   "https://todisacasa.it/prodotto/lete-acqua-lete-1248422",
    "https://spesaonline.conad.it/p/lete-acqua-minerale-effervescente-naturale-15-l--10767810"
   ],
   "trovati_in_piu": [
-   "https://acqualete.it/acqua-150-cl/",
-   "https://www.primo-prezzo.it/food/acqua/acqua-efferv-naturale/lete-acqua-minerale-effervescente-naturale-lt-15.html",
-   "https://spesalia.com/acqua-bibite-e-bevande/340-acqua-lete-15-lt-x-6-80412021.html"
+   "https://www.primo-prezzo.it/bevande/acqua/acqua-efferv-naturalelievent-gassata/lete-acqua-minerale-effervescente-naturale-lt-15.html"
   ]
  }
 }

@@ -16,7 +16,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 101040,
+   "byte": 100968,
    "titolo": "mezzi rigatoni n. 26 de cecco lenta essiccazione - 500 gr",
    "js_shell": false,
    "verdetto": "confirmed_structured",
@@ -47,7 +47,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 187577,
+   "byte": 188654,
    "titolo": "De Cecco Mezzi Rigatoni n°26 500 g",
    "js_shell": false,
    "verdetto": "confirmed_embedded_json",
@@ -74,7 +74,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 672014,
+   "byte": 673100,
    "titolo": "Mezzi rigatoni di semola de cecco n26 sacc. g 500",
    "js_shell": false,
    "verdetto": "absent",
@@ -82,48 +82,26 @@
    "gtin_dichiarati": {},
    "prezzi_strutturati": [
     [
-     1.59,
+     1.39,
      "EUR"
     ]
    ],
    "prezzi_nel_testo": [
     "0,00",
-    "1,59",
-    "3,18"
+    "0,79",
+    "1,58",
+    "1,39",
+    "2,78"
    ],
    "esito": "senza_codice"
   },
   {
    "url": "https://dambros.it/online/prodotto/0000186118",
-   "robots_consente": true,
-   "status": 200,
+   "robots_consente": false,
+   "status": 403,
    "errore": null,
    "finale": null,
-   "bloccata": false,
-   "byte": 752815,
-   "titolo": "Mezzi rigatoni integrali n° 26 500g De Cecco",
-   "js_shell": false,
-   "verdetto": "absent",
-   "codice_ovunque_nel_html": false,
-   "gtin_dichiarati": {},
-   "prezzi_strutturati": [
-    [
-     1.69,
-     "EUR"
-    ],
-    [
-     1.88,
-     "EUR"
-    ]
-   ],
-   "prezzi_nel_testo": [
-    "3,38",
-    "1,69",
-    "1,88",
-    "15,87",
-    "138,07"
-   ],
-   "esito": "senza_codice"
+   "esito": "non_leggibile"
   },
   {
    "url": "https://www.easycoop.com/de-cecco-de-cecco-mezzi-rigatoni-n-26-500-g-3352450.html",
@@ -144,7 +122,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 323935,
+   "byte": 334660,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -206,7 +184,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 160378,
+   "byte": 159918,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -252,11 +230,11 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 298634,
+   "byte": 299831,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
-    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8001250120267 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
+    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8001250120267 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
     " Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8001250120267 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/8001250120267/\" /> \t<me",
     " content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8001250120267 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/8001250120267/\" /> \t<meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summa",
     "meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 8001250120267 - Emigross\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/"
@@ -285,7 +263,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 132892,
+   "byte": 129297,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -320,10 +298,10 @@
      "prezzi": []
     },
     {
-     "url": "https://www.oasitigre.it/prodotti/pastarisocibietniciepronti/pastaeriso/consiliasapersceglierepastaalluovofantasiequadruccin49250g-73957.html",
+     "url": "https://www.oasitigre.it/content/ot/it/it/prodotti-a-marchio/selezione-qualita/legumi.html",
      "status": 200,
      "verdetto": "absent",
-     "titolo": "Consilia Saper Scegliere Pasta all'Uovo Fantasie Quadrucci N.49 250 g",
+     "titolo": "I Legumi Selezione Qualità si vestono a festa",
      "prezzi": []
     }
    ],
@@ -338,7 +316,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 410826,
+   "byte": 411511,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -360,11 +338,11 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 106219,
+   "byte": 110849,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
-    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8001250120267 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
+    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 8001250120267 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
     "Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8001250120267 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/8001250120267/\" /> ",
     "tent=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 8001250120267 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/8001250120267/\" /> \t<meta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summ",
     "eta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 8001250120267 - Si con te\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\"
@@ -393,7 +371,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 416894,
+   "byte": 420602,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -419,11 +397,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=sx6J6aEOR86z_sWflYBJXCbh7CyN-Mje218YV2LK10SZKTZSnaVVx0yHg5_--A3LyZwu3fFNpkwYP0R5xwggMMMtPXR5G2o8i4NV4nb5Sf4%3D&searchTerm=8001250120267",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=J6S5FTt0_jKTYRPvQ3Fw6QvOTDLehPf3PK8II_F1dy2S-0HgkHUt1MkJk2FHTkIeJhe82AV_EeS2_c7hkG0KDad4LHzTkzaGssnGrSRjOsY%3D&searchTerm=8001250120267",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 237357,
+   "byte": 238049,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -450,7 +428,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 613518,
+   "byte": 613497,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -488,7 +466,7 @@
        "EUR"
       ],
       [
-       1.32,
+       2.59,
        "EUR"
       ]
      ]
@@ -520,7 +498,7 @@
        "EUR"
       ],
       [
-       1.32,
+       2.59,
        "EUR"
       ]
      ]
@@ -533,10 +511,6 @@
      "prezzi": [
       [
        2.15,
-       "EUR"
-      ],
-      [
-       1.79,
        "EUR"
       ]
      ]
@@ -573,7 +547,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 201758,
+   "byte": 202579,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -657,8 +631,8 @@
   "servizio": "serpapi",
   "statistiche": {
    "queries": 1,
-   "candidates": 7,
-   "verified": 6,
+   "candidates": 8,
+   "verified": 3,
    "errors": [],
    "backend": "serpapi"
   },
@@ -669,26 +643,6 @@
     "url": "https://www.carrefour.it/p/de-cecco-mezzi-rigatoni-n%C2%B026-500-g/8001250120267.html",
     "title": "De Cecco Mezzi Rigatoni n°26 500 g",
     "price": 1.59,
-    "currency": "EUR",
-    "via": "diretto",
-    "llm": false
-   },
-   {
-    "chain": "Mercatò",
-    "level": 2,
-    "url": "https://www.cosicomodo.it/mercato/savigliano/Pasta-di-semola/De-Cecco-Mezzi-Rigatoni-n26-500-g/p/8001250120267",
-    "title": "De Cecco Mezzi Rigatoni n°26 500 g",
-    "price": 1.55,
-    "currency": "EUR",
-    "via": "diretto",
-    "llm": false
-   },
-   {
-    "chain": "spesalia.com",
-    "level": 2,
-    "url": "https://spesalia.com/pasta-e-riso/20591-de-cecco-26-mezzi-rigatoni-gr-500-8001250120267.html",
-    "title": "De Cecco Mezzi Rigatoni n.26 500 g | Pasta corta",
-    "price": 1.25,
     "currency": "EUR",
     "via": "diretto",
     "llm": false
@@ -712,16 +666,6 @@
     "currency": "EUR",
     "via": "diretto",
     "llm": false
-   },
-   {
-    "chain": "youdreamitaly.com",
-    "level": 2,
-    "url": "https://www.youdreamitaly.com/de-cecco-mezzi-rigatoni-n-26-500-g-pasta-di-semola-di-grano-duro-a-lenta-essiccazione?srsltid=AY6E962yUpx_hqKpO3hbp03CSqxCd3RpOQd2ln1wWkT91x94qj2BvV54",
-    "title": "De Cecco Mezzi Rigatoni n° 26 500 g | Pasta di Grano Duro Italiana - You Dream Italy",
-    "price": 2.48,
-    "currency": "EUR",
-    "via": "diretto",
-    "llm": false
    }
   ]
  },
@@ -738,10 +682,7 @@
    "https://www.easycoop.com/de-cecco-de-cecco-mezzi-rigatoni-n-26-500-g-3352450.html"
   ],
   "trovati_in_piu": [
-   "https://www.cosicomodo.it/mercato/savigliano/Pasta-di-semola/De-Cecco-Mezzi-Rigatoni-n26-500-g/p/8001250120267",
-   "https://www.omniaworld.it/pasta-bianca/11851-de-cecco-mezzi-rigatoni-n-26-500-gr-8001250120267",
-   "https://spesalia.com/pasta-e-riso/20591-de-cecco-26-mezzi-rigatoni-gr-500-8001250120267.html",
-   "https://www.youdreamitaly.com/de-cecco-mezzi-rigatoni-n-26-500-g-pasta-di-semola-di-grano-duro-a-lenta-essiccazione?srsltid=AY6E962yUpx_hqKpO3hbp03CSqxCd3RpOQd2ln1wWkT91x94qj2BvV54"
+   "https://www.omniaworld.it/pasta-bianca/11851-de-cecco-mezzi-rigatoni-n-26-500-gr-8001250120267"
   ]
  }
 }
