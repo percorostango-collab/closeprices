@@ -149,3 +149,10 @@ def test_crowded_page_with_a_coherent_title_is_still_a_proof():
 def test_crowded_page_of_another_product_that_lists_our_code_is_not():
     out, ev, att, _ = run("crowded_wrong", product=PU)
     assert ev == [] and att["Conad"] != "confermato"
+
+
+def test_crowded_page_with_a_short_title_is_still_a_proof():
+    # caso reale (Acqua Lete su Todis): il nome in Open Food Facts è lungo, il titolo del negozio è solo "Acqua <marca>"
+    long_name = {"brand": "Uliveto", "name": "Acqua minerale naturale effervescente", "quantity": "1,5 l"}
+    out, ev, att, _ = run("crowded_short", product=long_name)
+    assert att == {"Conad": "confermato"} and ev[0]["level"] == 2

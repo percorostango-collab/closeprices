@@ -121,6 +121,11 @@ from pvcore.identity import title_supports  # noqa: E402
     ("De Cecco", "Mezzi Rigatoni", "De Cecco Mezzi Rigatoni n.26 500 g", True),
     ("De Cecco", "Mezzi Rigatoni", "Penne Rigate Barilla", False),
     ("", "", "Qualsiasi cosa", False),
+    ("Lete", "Acqua minerale naturale effervescente", "Acqua Lete", True),             # titolo breve del Todis reale
+    ("Uliveto", "Acqua minerale naturale", "Acqua Uliveto Zero 1,5 L", False),         # variante in più
+    ("Uliveto", "Acqua minerale naturale", "Acqua Uliveto frizzante 1,5 L", False),    # variante in conflitto
+    ("Uliveto", "Acqua minerale naturale", "Acqua Uliveto 1,5 L x 6", False),          # confezione diversa
+    ("Solosano", "Noci sgusciate", "Solosano Noci sgusciate", True),
 ])
 def test_title_supports(brand, name, title, ok):
     assert title_supports(brand, name, title) is ok
