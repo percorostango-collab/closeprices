@@ -1,25 +1,27 @@
-# Esito della sonda — 2026-12-07 06:23 UTC
+# Esito della sonda — 2026-12-14 22:27 UTC
 
 ## Cataloghi
 
-Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
+Siti provati: **63**. Con il codice a barre confermato nella scheda: **1**.
 
 | Esito | Siti |
 |---|---|
-| nessun_form_ricerca | 37 |
-| bloccato_waf_o_robots_illeggibile | 7 |
+| nessun_form_ricerca | 36 |
+| bloccato_waf_o_robots_illeggibile | 8 |
 | js_senza_form_ricerca | 6 |
+| nessun_candidato | 5 |
 | bloccato | 5 |
-| nessun_candidato | 4 |
-| scheda_senza_codice | 3 |
 | robots_vieta_ricerca | 1 |
+| codice_text | 1 |
+| scheda_senza_codice | 1 |
 
 | Sito | Esito | Ricerca | Dettaglio |
 |---|---|---|---|
+| Todis a Casa | codice_text | https://todisacasa.it/ricerca | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: codice_text; San Pellegrino: nessun_candidato; Ferrero |
 | EasyCoop | bloccato | - |  |
 | Iper Tosano — La Tua Spesa | bloccato | - |  |
 | Iperal | bloccato | - |  |
-| Prezzemolo & Vitale | bloccato | https://www.prezzemoloevitale.it/it/catalogsearch/result/ | Cristaline: bloccato; Lindt: bloccato; Coca-Cola: bloccato; Quaker: bloccato; Lindt: bloccato; Nutella: bloccato;  |
+| Prezzemolo & Vitale | bloccato | https://www.prezzemoloevitale.it/it/catalogsearch/result/ | Barilla: bloccato; Ferrero: bloccato; Ferrero Technical Services Srl: bloccato; San Pellegrino: bloccato; Ferrero: bloccato; Barilla: blocca |
 | Tigros | bloccato | - |  |
 | Alì / Alìper — Alìperme | bloccato_waf_o_robots_illeggibile | - |  |
 | Bennet | bloccato_waf_o_robots_illeggibile | - |  |
@@ -27,6 +29,7 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Coop a casa — Unicoop Etruria | bloccato_waf_o_robots_illeggibile | - |  |
 | Decò a Casa — Multicedi | bloccato_waf_o_robots_illeggibile | - |  |
 | Despar Sicilia (shop regionale) (fuori registro) | bloccato_waf_o_robots_illeggibile | - |  |
+| D’Ambros | bloccato_waf_o_robots_illeggibile | - |  |
 | Sigma Online | bloccato_waf_o_robots_illeggibile | - |  |
 | Basko | js_senza_form_ricerca | - |  |
 | CTS | js_senza_form_ricerca | - |  |
@@ -34,10 +37,11 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Ipertriscount | js_senza_form_ricerca | - |  |
 | NaturaSì | js_senza_form_ricerca | - |  |
 | PIM | js_senza_form_ricerca | - |  |
-| Conad | nessun_candidato | https://www.conad.it/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
-| Dem | nessun_candidato | https://www.supermercatidem.com/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
-| Despar Aspiag — offerte | nessun_candidato | https://www.despar.it/it/punti-vendita/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
-| Sì con Te | nessun_candidato | https://www.siconte.it/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
+| Conad | nessun_candidato | https://www.conad.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
+| Dem | nessun_candidato | https://www.supermercatidem.com/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
+| Despar Aspiag — offerte | nessun_candidato | https://www.despar.it/it/punti-vendita/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
+| Oasi / Tigre | nessun_candidato | https://www.oasitigre.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
+| Sì con Te | nessun_candidato | https://www.siconte.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
 | ALDI | nessun_form_ricerca | - |  |
 | Coop Sardegna | nessun_form_ricerca | - |  |
 | Coop.fi — Unicoop Firenze | nessun_form_ricerca | - |  |
@@ -47,7 +51,6 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Despar Centro Sud | nessun_form_ricerca | - |  |
 | Despar a Casa | nessun_form_ricerca | - |  |
 | Dodecà | nessun_form_ricerca | - |  |
-| D’Ambros | nessun_form_ricerca | - |  |
 | Eataly Italia | nessun_form_ricerca | - |  |
 | Elite / Super Elite | nessun_form_ricerca | - |  |
 | Emisfero | nessun_form_ricerca | - |  |
@@ -75,10 +78,8 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Sapore di Mare | nessun_form_ricerca | - |  |
 | Sole365 | nessun_form_ricerca | - |  |
 | Unes / U2 / il Viaggiator Goloso | nessun_form_ricerca | - |  |
-| Carrefour | robots_vieta_ricerca | https://www.carrefour.it/search | Cristaline: robots_vieta_ricerca; Lindt: robots_vieta_ricerca; Coca-Cola: robots_vieta_ricerca; Quaker: robots_vieta_ricerca; Lindt: robots_ |
-| Migross — eMigross | scheda_senza_codice | https://emigross.it/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
-| Oasi / Tigre | scheda_senza_codice | https://www.oasitigre.it/ | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: scheda_senza_codice; Quaker: nessun_candidato; Lindt: nessun_candidato; Nu |
-| Todis a Casa | scheda_senza_codice | https://todisacasa.it/ricerca | Cristaline: nessun_candidato; Lindt: nessun_candidato; Coca-Cola: nessun_candidato; Quaker: nessun_candidato; Lindt: nessun_candidato; Nutel |
+| Carrefour | robots_vieta_ricerca | https://www.carrefour.it/search | Barilla: robots_vieta_ricerca; Ferrero: robots_vieta_ricerca; Ferrero Technical Services Srl: robots_vieta_ricerca; San Pellegrino: robots_v |
+| Migross — eMigross | scheda_senza_codice | https://emigross.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Fe |
 
 ## Le schede prodotto espongono codice a barre e prezzo? (misura decisiva)
 
@@ -86,16 +87,17 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 
 | Esito | Catene |
 |---|---|
-| ne_codice_ne_prezzo | 30 |
+| ne_codice_ne_prezzo | 29 |
 | nessuna_scheda_in_sitemap | 13 |
-| sitemap_non_provata | 11 |
+| sitemap_non_provata | 12 |
 | sitemap_non_leggibile | 4 |
-| solo_prezzo | 3 |
-| codice_e_prezzo | 2 |
+| codice_e_prezzo | 3 |
+| solo_prezzo | 2 |
 
 | Catena | Esito | Schede lette | Con codice | Con prezzo | Esempio |
 |---|---|---|---|---|---|
-| Lidl | codice_e_prezzo | 3 | 3 | 3 | Composizione natalizia - Lidl | 4335619015869 (structured) | 11.99 |
+| Carrefour | codice_e_prezzo | 3 | 1 | 2 | LEGO City 60400 Go-Kart e Piloti, Modell | 5702017566733 (text) | 9.9 |
+| Lidl | codice_e_prezzo | 3 | 1 | 1 | Parkside | Sollevatore a ventosa ricaric | 4054599423715 (structured) | 24.99 |
 | Prezzemolo & Vitale | codice_e_prezzo | 3 | 3 | 3 | Shampoo - Cura dei capelli - Igiene e pe | 8015700162752 (structured) | 2.69 |
 | ALDI | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Basko | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
@@ -111,7 +113,6 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Despar Centro Sud | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Despar a Casa | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Dodecà | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
-| D’Ambros | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Esselunga | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Eurospin Online | ne_codice_ne_prezzo | 1 | 0 | 0 |  |
 | Gelmarket — catalogo | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
@@ -144,7 +145,6 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Oasi / Tigre | sitemap_non_leggibile | - | - | - |  |
 | Pewex | sitemap_non_leggibile | - | - | - |  |
 | Sacoph | sitemap_non_leggibile | - | - | - |  |
-| Carrefour | solo_prezzo | 3 | 0 | 3 |  |
 | Eataly Italia | solo_prezzo | 3 | 0 | 3 |  |
 | Migross — eMigross | solo_prezzo | 3 | 0 | 3 |  |
 | Alì / Alìper — Alìperme | - | - | - | - |  |
@@ -153,6 +153,7 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Coop a casa — Unicoop Etruria | - | - | - | - |  |
 | Decò a Casa — Multicedi | - | - | - | - |  |
 | Despar Sicilia (shop regionale) | - | - | - | - |  |
+| D’Ambros | - | - | - | - |  |
 | EasyCoop | - | - | - | - |  |
 | Iper Tosano — La Tua Spesa | - | - | - | - |  |
 | Iperal | - | - | - | - |  |
@@ -163,44 +164,44 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 
 | Codice | Trovato | Nome | Marca coincide | Prezzi segnalati | HTTP Open Prices |
 |---|---|---|---|---|---|
-| 3274080005003 | True | Cristaline | True | 18 | 200  |
-| 3046920029759 | True | Fondente Prodigioso 90% Cacao | True | 37 | 200  |
-| 5449000054227 | True | Coca-Cola Original Taste | True | 21 | 200  |
-| 3168930010265 | True | cruesly mélange de noix | True | 27 | 200  |
-| 3046920022651 | True | Noir Intense | True | 55 | 200  |
-| 3017620425035 | True | Nutella | True | 103 | 200  |
-| 42104964 | True | Ciel | True | 0 | 200  |
-| 7300400481595 | True | AUTHENTIQUE | True | 17 | 200  |
-| 7300400481588 | True | Fibres | True | 77 | 200  |
-| 5449000214799 | True | Coca-Cola Zero | True | 14 | 200  |
 | 8076809523547 | True | Pesto Rosso | True | 68 | 200  |
-| 3229820129488 | True | muesli raisin,datte,figue | True | 21 | 200  |
+| 8000500426494 | True | Nutella senza lattosio e senza glutine | True | 101 | 200  |
+| 8000500310427 | True | Nutella B-ready | True | 49 | 200  |
+| 8002270014901 | True | Acqua San Pellegrino | True | 5 | 200  |
+| 8000500179864 | True | Nutella | True | 17 | 200  |
+| 8076809513722 | True | Basilico | True | 22 | 200  |
+| 8000500435731 | True | Barretta Protein arachidi, mandorle e caramello salato | True | 11 | 200  |
+| 8000500435670 | True | Protein arachidi e cioccolato fondente extra | True | 10 | 200  |
+| 8076809517706 | True | BAIOCCHI NOCCIOLA &CACAO SNACK 336g | True | 44 | 200  |
+| 8005510001525 | True | Gran fruttato 100% italienne | True | 14 | 200  |
+| 8000500269169 | True | Kinder Cards Confezione da 5 | True | 45 | 200  |
+| 8000500037560 | True | bueno | True | 3 | 200  |
 
 ## Campione di prodotti
 
 ```
-pagina 1: HTTP 503, 0 prodotti, scelti 0 (totale 0)
-campione automatico insufficiente: uso data/golden.json
-3274080005003 | Cristaline | Cristaline | 1500 ml
-3046920029759 | Lindt | Fondente Prodigioso 90% Cacao | 100g
-5449000054227 | Coca-Cola | Coca-Cola Original Taste | 1 L
-3168930010265 | Quaker | cruesly mélange de noix | 450 g
-3046920022651 | Lindt | Noir Intense | 100 g
-3017620425035 | Nutella | Nutella | 1 kg
-42104964 | Ciel | Ciel | 33cl
-7300400481595 | wasa | AUTHENTIQUE | 275 g
-7300400481588 | wasa | Fibres | 230 g
-5449000214799 | Coca-Cola | Coca-Cola Zero | 330 mL
+pagina 1: HTTP 200, 100 prodotti, scelti 10 (totale 10)
+pagina 2: HTTP 200, 100 prodotti, scelti 2 (totale 12)
 8076809523547 | Barilla | Pesto Rosso | 200 g
-3229820129488 | Bjorg | muesli raisin,datte,figue | 375 g
+8000500426494 | Ferrero | Nutella senza lattosio e senza glutine | 350 g
+8000500310427 | Ferrero Technical Services Srl | Nutella B-ready | 304 g
+8002270014901 | San Pellegrino | Acqua San Pellegrino | 1 L
+8000500179864 | Ferrero | Nutella | 600g
+8076809513722 | Barilla | Basilico | 400 g
+8000500435731 | Eat Natural | Barretta Protein arachidi, mandorle e caramello salato | 3 x 40 g
+8000500435670 | Eat Natural | Protein arachidi e cioccolato fondente extra | 3 x 40 g
+8076809517706 | Mulino Bianco | BAIOCCHI NOCCIOLA &CACAO SNACK 336g | 336 g
+8005510001525 | Monini | Gran fruttato 100% italienne | 75 cl
+8000500269169 | Kinder | Kinder Cards Confezione da 5 | 128 g
+8000500037560 | Kinder | bueno | 43g
 ```
 
 ## OpenStreetMap: supermercati entro 5 km dal centro
 
 | Città | Supermercati | con brand:wikidata | con brand | solo nome | Errore |
 |---|---|---|---|---|---|
-| Milano | - | - | - | - | overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de HTTP 502; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError |
+| Milano | 267 | 195 | 198 | 68 |  |
 | Roma | 309 | 171 | 182 | 117 |  |
 | Napoli | 99 | 44 | 45 | 46 |  |
 
-Richieste totali: 400
+Richieste totali: 388
