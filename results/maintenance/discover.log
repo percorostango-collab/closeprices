@@ -26,7 +26,7 @@ CTS: js_senza_ricerca
 PIM: js_senza_ricerca
 Pewex: senza_ricerca
 Ipertriscount: js_senza_ricerca
-Basko: js_senza_ricerca
+Basko: bloccato
 Oasi / Tigre: usabile
 Alì / Alìper — Alìperme: bloccato
 Dem: usabile
@@ -36,7 +36,7 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: senza_ricerca
+D’Ambros: bloccato
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -74,4 +74,4 @@ Zaino Food: usabile
 IMA SpA: ricerca_post
 Conad — spesa online: senza_ricerca
 Esselunga — spesa online: senza_ricerca
-{'usabile': 14, 'senza_ricerca': 42, 'bloccato': 13, 'js_senza_ricerca': 6, 'ricerca_post': 1}
+{'usabile': 14, 'senza_ricerca': 41, 'bloccato': 15, 'js_senza_ricerca': 5, 'ricerca_post': 1}
