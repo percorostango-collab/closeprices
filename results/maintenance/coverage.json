@@ -4,7 +4,8 @@
   "cataloghi_totali": 62,
   "catene_consultabili": 14,
   "stato_siti": {
-   "bloccato": 14,
+   "bloccato": 13,
+   "errore": 1,
    "js_senza_ricerca": 5,
    "ricerca_post": 1,
    "senza_ricerca": 34,

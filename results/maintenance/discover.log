@@ -36,9 +36,9 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: bloccato
+D’Ambros: senza_ricerca
 Mercatò: senza_ricerca
-Il Gigante: senza_ricerca
+Il Gigante: errore
 Emisfero: senza_ricerca
 Galassia: senza_ricerca
 Italmark: senza_ricerca
@@ -74,4 +74,4 @@ Zaino Food: usabile
 IMA SpA: ricerca_post
 Conad — spesa online: senza_ricerca
 Esselunga — spesa online: senza_ricerca
-{'usabile': 14, 'senza_ricerca': 41, 'bloccato': 15, 'js_senza_ricerca': 5, 'ricerca_post': 1}
+{'usabile': 14, 'senza_ricerca': 41, 'bloccato': 14, 'js_senza_ricerca': 5, 'errore': 1, 'ricerca_post': 1}
