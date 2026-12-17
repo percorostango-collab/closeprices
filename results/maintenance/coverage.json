@@ -2,14 +2,13 @@
  "cataloghi": {
   "catene_con_negozi_fisici": 51,
   "cataloghi_totali": 62,
-  "catene_consultabili": 14,
+  "catene_consultabili": 13,
   "stato_siti": {
-   "bloccato": 13,
-   "errore": 1,
-   "js_senza_ricerca": 5,
+   "bloccato": 16,
+   "js_senza_ricerca": 4,
    "ricerca_post": 1,
    "senza_ricerca": 34,
-   "usabile": 14
+   "usabile": 13
   },
   "prodotti_con_conferma": 7,
   "prodotti_provati": 11

@@ -1,6 +1,6 @@
 Conad: usabile
-Esselunga: senza_ricerca
-Carrefour: usabile
+Esselunga: bloccato
+Carrefour: bloccato
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
 Coop.fi — Unicoop Firenze: senza_ricerca
@@ -38,7 +38,7 @@ Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
 D’Ambros: senza_ricerca
 Mercatò: senza_ricerca
-Il Gigante: errore
+Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
 Galassia: senza_ricerca
 Italmark: senza_ricerca
@@ -53,7 +53,7 @@ Pewex: senza_ricerca
 Oasi: senza_ricerca
 Cicalia: senza_ricerca
 Cortilia: senza_ricerca
-NaturaSì: js_senza_ricerca
+NaturaSì: bloccato
 Eataly Italia: senza_ricerca
 Bofrost: usabile
 Eismann: usabile
@@ -73,5 +73,5 @@ Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
 Conad — spesa online: senza_ricerca
-Esselunga — spesa online: senza_ricerca
-{'usabile': 14, 'senza_ricerca': 41, 'bloccato': 14, 'js_senza_ricerca': 5, 'errore': 1, 'ricerca_post': 1}
+Esselunga — spesa online: bloccato
+{'usabile': 13, 'bloccato': 18, 'js_senza_ricerca': 4, 'senza_ricerca': 40, 'ricerca_post': 1}
