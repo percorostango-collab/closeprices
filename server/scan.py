@@ -101,6 +101,8 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
         try:
             res = fut.result(timeout=settings.offers_timeout_s)
             offers.save(conn, gtin, res)
+            if res["state"] == "quota_esaurita":
+                offers.mark_exhausted(conn, settings.shopping_monthly_limit)
             o_state, o_list, o_hint, o_error = res["state"], res["offers"], res["name_hint"], res["error"]
         except FutTimeout:
             o_state, o_error = "errore", "tempo scaduto"
@@ -117,6 +119,18 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
         d_cand, d_ver = (row["n_candidates"] or 0, row["n_verified"] or 0) if row else (0, 0)
 
     ev = catalogs.fresh_evidence(conn, gtin, settings.catalog_ttl_days)
+    # Prezzi dalle PAGINE che il servizio ha letto: la fonte che non dipende da nessun servizio a pagamento.
+    page_offers = [{"store": e["chain"], "title": e["title"] or e["chain"], "price": e["price"], "currency": e["currency"] or "EUR",
+                    "url": e["url"], "match": "verificato" if e["level"] <= 2 else "nome", "source": "Pagina letta dal servizio"}
+                   for e in ev if e["price"]]
+    merged = {}
+    for o in page_offers + list(o_list):             # a parità di negozio vince la pagina verificata, poi il prezzo più basso
+        k = o["store"].lower()
+        cur = merged.get(k)
+        rank = lambda x: (0 if x["match"] == "verificato" else 1, x["price"])  # noqa: E731
+        if cur is None or rank(o) < rank(cur):
+            merged[k] = o
+    o_list = sorted(merged.values(), key=lambda x: x["price"])
     certain = [e for e in ev if e["level"] <= 2]
     certain_chains = {e["chain"] for e in certain}
     name_matches = [e for e in ev if e["level"] == 5 and e["chain"] not in certain_chains]
@@ -156,7 +170,7 @@ def run_scan(conn, raw_code, lat, lon, radius_km, settings, fetcher, robots) -> 
                           stores_total=len(near), position_used=position_used,
                           source_error=product.get("source_error"), pending=pending,
                           chains_total=catalogs.catalog_count(),
-                          offers_state=o_state, offers_error=o_error, offers_count=len(o_list),
+                          offers_state=o_state, offers_error=o_error, offers_count=len(o_list), offers_from_pages=len(page_offers),
                           offers_by_name=sum(1 for o in o_list if o["match"] == "nome"),
                           offers_usage=used, offers_limit=settings.shopping_monthly_limit,
                           name_matches=len(name_matches), discovery_state=d_state)

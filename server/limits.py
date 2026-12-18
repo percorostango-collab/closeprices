@@ -15,7 +15,7 @@ AVAILABILITY = ("Un catalogo che contiene il prodotto non garantisce che il nego
 
 def build_limits(*, product_state, has_catalogs, indexing, stores_total, position_used, source_error=None,
                  pending=False, chains_total=0, offers_state="non_configurato", offers_error=None, offers_count=0,
-                 offers_by_name=0, offers_usage=0, offers_limit=0, name_matches=0, discovery_state="non_configurato"):
+                 offers_by_name=0, offers_usage=0, offers_limit=0, name_matches=0, discovery_state="non_configurato", offers_from_pages=0):
     L = []
 
     def add(code, severity, text):
@@ -48,7 +48,11 @@ def build_limits(*, product_state, has_catalogs, indexing, stores_total, positio
     elif stores_total == 0:
         add("STORES_EMPTY", "warning",
             "Nessun punto vendita nei dati di questa zona (o i negozi non sono ancora stati caricati).")
-    if offers_state == "non_configurato":
+    if offers_from_pages and offers_state in ("non_configurato", "quota_esaurita", "errore"):
+        add("OFFERS_PAGES_ONLY", "info",
+            "I prezzi online vengono dalle pagine dei negozi lette dal servizio (il confronto con Google Shopping non è disponibile): "
+            "sono prezzi del sito online, non dello scaffale.")
+    elif offers_state == "non_configurato":
         add("OFFERS_NOT_CONFIGURED", "warning",
             "I prezzi online di riferimento non sono attivi: manca la chiave del servizio di ricerca (PV_SERPAPI_KEY).")
     elif offers_state == "quota_esaurita":

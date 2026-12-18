@@ -38,11 +38,11 @@
    "chain": "Conad",
    "level": 5,
    "level_label": "Possibile corrispondenza: titolo simile, NON verificata col codice a barre",
-   "url": "http://127.0.0.1:46773/prodotto/acqua-1",
+   "url": "http://127.0.0.1:38751/prodotto/acqua-1",
    "title": "Acqua Uliveto 1,5 L",
    "price": null,
    "currency": null,
-   "verified_at": "2026-11-29T02:25:55Z"
+   "verified_at": "2026-12-17T07:34:23Z"
   }
  ],
  "discovery": {
@@ -123,7 +123,7 @@
   {
    "code": "DISCOVERY_NOT_CONFIGURED",
    "severity": "info",
-   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
+   "text": "La ricerca aperta sul web non è attiva (manca una chiave di ricerca): si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",

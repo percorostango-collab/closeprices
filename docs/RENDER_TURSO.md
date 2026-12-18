@@ -76,11 +76,18 @@ la frase che lo contiene esiste identica nella pagina. Gli indirizzi interni (lo
 gratuito di Render ha 512 MB e un disco che si cancella a ogni riavvio. Le tre funzioni che servono sono separate e si collegano
 direttamente a servizi gratuiti.
 
-**Con la chiave che hai già (`PV_SERPAPI_KEY`) la ricerca web parte da sola**: una sola ricerca per prodotto, nello stesso conteggio mensile
-dei prezzi di Google Shopping (`PV_SHOPPING_MONTHLY_LIMIT`, predefinito 200 su 250 gratuite). Con questi numeri bastano per circa 70-100
-prodotti nuovi al mese; i prodotti già visti non costano nulla (cache: 7 giorni la scoperta, 3 i prezzi).
+**SerpApi non viene mai usato in automatico** (il piano gratuito è di sole 250 ricerche al mese e si esaurisce): è attivo soltanto se imposti
+tu `PV_SEARCH_BACKEND=serpapi`. Se SerpApi risponde "ricerche esaurite" il servizio lo ricorda per tutto il mese e non ritenta.
 
-**Per togliere carico a SerpApi** puoi aggiungere una di queste chiavi gratuite (il servizio sceglie la prima disponibile in quest'ordine):
+**Senza nessuna chiave la ricerca web funziona lo stesso**, con DuckDuckGo (versione HTML, gratuita, non ufficiale): è il ripiego quando non c'è
+altro servizio configurato. Può bloccare le richieste dei server in cloud: in quel caso `/v1/diag/web` lo dice, e basta aggiungere una chiave
+gratuita qui sotto. Si spegne con `PV_SEARCH_BACKEND=off`.
+
+**I prezzi online** vengono prima di tutto dalle **pagine dei negozi che il servizio ha letto e verificato** (etichetta "codice a barre
+verificato nella pagina"): non costano nulla e non dipendono da nessuno. Google Shopping (SerpApi) si aggiunge solo se la chiave c'è e ha ancora
+ricerche.
+
+**Per una ricerca più affidabile** aggiungi una di queste chiavi gratuite (il servizio sceglie la prima disponibile in quest'ordine, prima del ripiego senza chiave):
 | Variabile | Servizio | Note (controlla sul sito: i piani cambiano) |
 |---|---|---|
 | `PV_TAVILY_KEY` | Tavily | piano gratuito con crediti mensili |
@@ -131,9 +138,8 @@ Nessuna chiave si può creare al posto tuo: ogni servizio chiede la tua email e 
 | Lettura pagine che bloccano i nostri server | Jina (la lettura **senza chiave dà 403 da Render**, verificato con `/v1/diag/web`) | `PV_JINA_KEY` |
 | Giudizio e prezzi (LLM) | Google AI Studio (Gemini), poi OpenRouter e Groq come ripieghi | `LLM_*` come sopra |
 
-**Proteggi la chiave SerpApi.** Se è già molto usata, limita il servizio con `PV_SHOPPING_MONTHLY_LIMIT` (per esempio `15`): il servizio non
-supera quel numero di ricerche per conto suo e lo dice nell'app. Il conteggio è del servizio, non di SerpApi: considera anche ciò che la tua
-chiave ha già consumato altrove. Con una chiave Tavily o Serper la ricerca web non usa più SerpApi.
+**SerpApi.** Se è esaurita (250 su 250 al mese) non serve fare nulla: il servizio lo rileva, lo ricorda fino a fine mese e mostra i prezzi delle pagine
+verificate. Puoi anche toglierne la variabile `PV_SERPAPI_KEY` da Render.
 
 **Tempi.** Una risposta arriva entro circa 6-8 secondi (`PV_INDEX_BUDGET_S`, `PV_DISCOVERY_BUDGET_S`); ciò che non ha finito **continua in
 secondo piano e si salva da solo**, e l'app si aggiorna ogni 12 secondi. Per ogni catena con negozi vicini e nessuna prova, la ricerca mirata

@@ -65,19 +65,24 @@ class Settings:
     def _has(self, name: str) -> bool:
         return {"omniroute": bool(self.omni_url and self.omni_key), "tavily": bool(self.tavily_key),
                 "serper": bool(self.serper_key), "jina": bool(self.jina_key), "brave": bool(self.brave_key),
-                "serpapi": bool(self.serpapi_key)}.get(name, False)
+                "serpapi": bool(self.serpapi_key), "duckduckgo": True}.get(name, False)
 
     @property
     def search_backend_name(self) -> str:
-        """Quale servizio fa la ricerca web. Esplicito (PV_SEARCH_BACKEND) oppure il primo con una chiave, in questo ordine:
-        OmniRoute, Tavily, Serper, Jina, Brave, SerpApi. SerpApi per ultimo: ha la quota più stretta (250 al mese,
-        condivisa con i prezzi di Google Shopping)."""
-        if self.search_backend:
-            return self.search_backend if self._has(self.search_backend) else ""
-        for n in ("omniroute", "tavily", "serper", "jina", "brave", "serpapi"):
+        """Quale servizio fa la ricerca web.
+          - PV_SEARCH_BACKEND=off  -> nessuna ricerca web
+          - PV_SEARCH_BACKEND=<nome> -> quel servizio (se ha la chiave); SerpApi SOLO così, mai in automatico
+          - altrimenti il primo con una chiave: OmniRoute, Tavily, Serper, Jina, Brave
+          - senza nessuna chiave: DuckDuckGo (gratuito, senza chiave, di ripiego)"""
+        b = self.search_backend
+        if b == "off":
+            return ""
+        if b:
+            return b if self._has(b) else ""
+        for n in ("omniroute", "tavily", "serper", "jina", "brave"):
             if self._has(n):
                 return n
-        return ""
+        return "duckduckgo"
 
     @property
     def discovery_enabled(self) -> bool:

@@ -32,24 +32,27 @@ def bk(monkeypatch):
 
 
 def S(bk, **kw):
+    kw.setdefault("search_backend", "")                  # automatico, salvo scelta esplicita
     return Settings(serpapi_base=bk.base + "/serpapi", request_interval_s=0, **kw)
 
 
 # ------------------------------------------------------------------ scelta del servizio
 def test_backend_is_chosen_by_available_key_in_a_fixed_order():
-    assert Settings().search_backend_name == "" and not Settings().discovery_enabled
-    assert Settings(serpapi_key="a").search_backend_name == "serpapi"
-    assert Settings(serpapi_key="a", brave_key="b").search_backend_name == "brave"
-    assert Settings(serpapi_key="a", brave_key="b", jina_key="j").search_backend_name == "jina"
-    assert Settings(serpapi_key="a", serper_key="s", jina_key="j").search_backend_name == "serper"
-    assert Settings(serpapi_key="a", tavily_key="t", serper_key="s").search_backend_name == "tavily"
-    assert Settings(serpapi_key="a", tavily_key="t", omni_url="http://x", omni_key="k").search_backend_name == "omniroute"
+    assert Settings().search_backend_name == "" and not Settings().discovery_enabled          # nei test: spenta da PV_SEARCH_BACKEND=off
+    assert Settings(search_backend="").search_backend_name == "duckduckgo"                    # senza chiavi: ripiego gratuito
+    assert Settings(serpapi_key="a", search_backend="").search_backend_name == "duckduckgo"   # SerpApi MAI in automatico
+    assert Settings(serpapi_key="a", brave_key="b", search_backend="").search_backend_name == "brave"
+    assert Settings(serpapi_key="a", brave_key="b", jina_key="j", search_backend="").search_backend_name == "jina"
+    assert Settings(serpapi_key="a", serper_key="s", jina_key="j", search_backend="").search_backend_name == "serper"
+    assert Settings(serpapi_key="a", tavily_key="t", serper_key="s", search_backend="").search_backend_name == "tavily"
+    assert Settings(tavily_key="t", omni_url="http://x", omni_key="k", search_backend="").search_backend_name == "omniroute"
 
 
 def test_explicit_backend_wins_but_needs_its_key():
-    assert Settings(serpapi_key="a", tavily_key="t", search_backend="serpapi").search_backend_name == "serpapi"
-    assert Settings(serpapi_key="a", search_backend="tavily").search_backend_name == ""        # scelto ma senza chiave
-    assert not Settings(serpapi_key="a", search_backend="tavily").discovery_enabled
+    assert Settings(serpapi_key="a", tavily_key="t", search_backend="serpapi").search_backend_name == "serpapi"   # solo se lo scegli tu
+    assert Settings(serpapi_key="a", search_backend="tavily").search_backend_name == ""                           # scelto ma senza chiave
+    assert Settings(tavily_key="t", search_backend="off").search_backend_name == ""                                # spento
+    assert Settings(search_backend="duckduckgo").search_backend_name == "duckduckgo"
 
 
 # ------------------------------------------------------------------ una prova per ogni servizio: forma della richiesta e lettura
@@ -61,7 +64,7 @@ def test_explicit_backend_wins_but_needs_its_key():
     ("brave", dict(brave_key="K-BRAVE"), lambda c: c["x_token"] == "K-BRAVE" and c["query"]["country"] == ["IT"]),
 ])
 def test_each_search_backend_sends_the_right_request_and_parses_the_answer(bk, name, kw, check):
-    t = WebTools(S(bk, **kw))
+    t = WebTools(S(bk, search_backend=name, **kw))
     assert t.backend == name
     res, err = t.search("De Cecco mezzi rigatoni", 8)
     assert err is None and [r["url"] for r in res] == ["https://shop.example/p/acqua-uliveto", "https://altro.example/x"]
@@ -75,7 +78,7 @@ def test_each_search_backend_sends_the_right_request_and_parses_the_answer(bk, n
                                            ("brave", dict(brave_key="CHIAVE-SEGRETA-1"), "brave")])
 def test_errors_never_contain_the_key_even_if_the_server_echoes_it(bk, name, kw, kind):
     bk.fail[kind] = (401, "Invalid key CHIAVE-SEGRETA-1 for api_key=CHIAVE-SEGRETA-1")
-    res, err = WebTools(S(bk, **kw)).search("x")
+    res, err = WebTools(S(bk, search_backend=name, **kw)).search("x")
     assert res == [] and "401" in err and "CHIAVE-SEGRETA-1" not in err
 
 
@@ -132,7 +135,7 @@ def test_private_candidates_are_skipped_without_any_request():
     w = FakeWeb(pages={"/a": (200, f"<html><body>{LD}</body></html>")})
     w.listing = [("/a", "Acqua Uliveto")]
     try:
-        s = Settings(omni_url=w.omni_base, omni_key="OMNI-CHIAVE-SEGRETA-777", llm_model="auto")       # allow_private_urls = False
+        s = Settings(omni_url=w.omni_base, omni_key="OMNI-CHIAVE-SEGRETA-777", llm_model="auto", search_backend="")       # allow_private_urls = False
         f = Fetcher(min_interval=0, ua="T")
         res = discovery.discover(G, P, s, f, Robots(f), WebTools(s))
         assert res["evidence"] == [] and w.calls["pages"] == []
@@ -148,7 +151,7 @@ def test_discovery_with_serpapi_uses_one_query_and_the_free_reader_for_blocked_p
     try:
         bk.listing = [(w.base + "/a", "Acqua Uliveto"), (w.base + "/blocked", "Acqua Uliveto")]
         bk.reader_pages = {w.base + "/blocked": f"Title: Acqua Uliveto 1,5 L\n\nMarkdown Content:\nEAN {G}\nPrezzo 1,05 €"}
-        s = S(bk, serpapi_key="K", allow_private_urls=True)
+        s = S(bk, serpapi_key="K", search_backend="serpapi", allow_private_urls=True)
         f = Fetcher(min_interval=0, ua="T")
         res = discovery.discover(G, P, s, f, Robots(f), WebTools(s))
         assert [c["kind"] for c in bk.calls if c["kind"] == "serpapi"] == ["serpapi"]                # UNA sola ricerca
@@ -240,7 +243,7 @@ def test_targeted_search_with_serper_uses_the_site_operator(bk):
 
 
 def test_targeted_search_is_skipped_for_a_metered_backend(bk):
-    res = _discover_with(bk, ["spesaonline.conad.it", "todisacasa.it"], serpapi_key="K")
+    res = _discover_with(bk, ["spesaonline.conad.it", "todisacasa.it"], serpapi_key="K", search_backend="serpapi")
     assert [c["kind"] for c in bk.calls] == ["serpapi"] and res["stats"]["queries"] == 1
 
 
@@ -258,3 +261,102 @@ def test_scan_targets_the_chains_that_have_stores_nearby_and_no_proof_yet(bk):
         asked = [x["body"].get("include_domains") for x in bk.calls if x["kind"] == "tavily"][2:]
         expected = [[chain_hosts(ch)[0].removeprefix("www.")] for ch in ("Conad", "Lidl", "Eurospin")]
         assert asked == expected and expected[0] == ["spesaonline.conad.it"]
+
+
+# ------------------------------------------------------------------ ricerca gratuita senza chiave (DuckDuckGo) e SerpApi esaurita
+DDG_HTML = ('<html><body><div class="result results_links"><h2><a class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fwww.spesasicura.com%2Fproduct%2Fde-cecco-26&amp;rut=abc">'
+            'De Cecco Mezzi Rigatoni n.26 500 g</a></h2><a class="result__snippet">Pasta di semola</a></div>'
+            '<div class="result"><h2><a class="result__a" href="https://www.carrefour.it/p/de-cecco/8001250120267.html">Carrefour</a></h2></div>'
+            '<div class="result"><h2><a class="result__a" href="//duckduckgo.com/y.js?ad=1">Annuncio</a></h2></div></body></html>')
+
+
+class DdgServer:
+    def __init__(self, status=200, body=DDG_HTML):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        outer = self
+        self.status, self.body, self.calls = status, body, []
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                n = int(self.headers.get("Content-Length", 0))
+                outer.calls.append({"form": self.rfile.read(n).decode(), "ua": self.headers.get("User-Agent")})
+                data = outer.body.encode()
+                self.send_response(outer.status)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def log_message(self, *a):
+                pass
+        self.srv = ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=self.srv.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.srv.server_address[1]}/html/"
+
+    def close(self):
+        self.srv.shutdown()
+
+
+@pytest.fixture
+def ddg(monkeypatch):
+    d = DdgServer()
+    monkeypatch.setitem(webtools.BASES, "duckduckgo", d.url)
+    yield d
+    d.close()
+
+
+def test_duckduckgo_needs_no_key_and_unwraps_redirects_and_skips_ads(ddg):
+    t = WebTools(Settings(search_backend="", contact="me@example.org"))
+    assert t.backend == "duckduckgo" and t.metered is False
+    res, err = t.search("De Cecco mezzi rigatoni", 8)
+    assert err is None
+    assert [r["url"] for r in res] == ["https://www.spesasicura.com/product/de-cecco-26", "https://www.carrefour.it/p/de-cecco/8001250120267.html"]
+    assert res[0]["title"].startswith("De Cecco Mezzi") and res[0]["snippet"] == "Pasta di semola"
+    assert "q=De+Cecco" in ddg.calls[0]["form"] and "kl=it-it" in ddg.calls[0]["form"] and "me@example.org" in ddg.calls[0]["ua"]
+
+
+def test_duckduckgo_site_operator_for_targeted_search(ddg):
+    WebTools(Settings(search_backend="")).search("8001250120267", 5, domains=["www.spesaonline.conad.it"])
+    assert "site%3Aspesaonline.conad.it" in ddg.calls[0]["form"]
+
+
+@pytest.mark.parametrize("status,body", [(202, "<html>ok</html>"), (403, "x"), (200, "<html>Unfortunately, bots use DuckDuckGo too: anomaly</html>")])
+def test_duckduckgo_blocking_is_reported_with_what_to_do(ddg, status, body):
+    ddg.status, ddg.body = status, body
+    res, err = WebTools(Settings(search_backend="")).search("x")
+    assert res == [] and "bloccato" in err and "Tavily" in err
+
+
+def test_duckduckgo_unknown_page_and_no_results(ddg):
+    ddg.body = "<html><body><p>altro</p></body></html>"
+    assert WebTools(Settings(search_backend="")).search("x") == ([], "risposta di DuckDuckGo non riconosciuta")
+    ddg.body = '<html><body><div class="no-results">No results.</div></body></html>'
+    assert WebTools(Settings(search_backend="")).search("x") == ([], None)
+
+
+def test_serpapi_exhaustion_is_remembered_and_stops_all_further_calls(tmp_path, bk):
+    from server import offers
+    bk.fail["serpapi"] = (429, "Your account has run out of searches.")
+    s = S(bk, serpapi_key="K", search_backend="serpapi")
+    res, err = WebTools(s).search("x")
+    assert res == [] and err == "quota SerpApi esaurita"
+    conn = connect(str(tmp_path / "e.db"))
+    assert offers.usage(conn) == 0 and offers.plan(conn, G, Settings(serpapi_key="K", shopping_monthly_limit=200))["action"] == "search"
+    offers.mark_exhausted(conn, 200)                                    # ricordato per tutto il mese
+    assert offers.usage(conn) == 200
+    assert offers.plan(conn, G, Settings(serpapi_key="K", shopping_monthly_limit=200))["state"] == "quota_esaurita"
+    offers.mark_exhausted(conn, 50)                                     # non abbassa mai il contatore
+    assert offers.usage(conn) == 200
+
+
+@pytest.mark.usefixtures("db_mode")
+def test_scan_remembers_that_serpapi_is_exhausted_and_does_not_retry(bk):
+    from helpers import shop_item
+    with env(shopping={G: [shop_item("Conad", 0.89)]}, shopping_status=429, shopping_error="Your account has run out of searches.") as (c, ctx):
+        r = c.get("/v1/scan", params={"code": G, "lat": LAT, "lon": LON}).json()
+        assert r["online_offers_state"]["state"] == "quota_esaurita"
+        n = len(ctx["shopping"])
+        r2 = c.get("/v1/scan", params={"code": G, "lat": LAT, "lon": LON}).json()
+        assert len(ctx["shopping"]) == n                                # niente nuovi tentativi: lo ricorda
+        assert r2["online_offers_state"]["state"] == "quota_esaurita"

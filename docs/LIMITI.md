@@ -60,3 +60,12 @@ Un nome simile **non** vale come prova.
 - **Schede che citano altri codici** (prodotti correlati): valgono se la pagina dichiara un solo prodotto e il titolo è coerente col prodotto cercato.
 - **Ricerca aperta sul web (OmniRoute)**: vedi `docs/RENDER_TURSO.md`, sezione 7. Limiti: dipende da ciò che i provider di ricerca restituiscono; un sito che blocca
   sia i nostri server sia quelli di OmniRoute resta invisibile; un prezzo letto dall'LLM è sempre un riferimento, non un prezzo certificato.
+
+## Aggiunte del 15/12/2026
+- **Indipendenza da SerpApi:** mai usato in automatico; se risponde "ricerche esaurite" il servizio lo ricorda fino a fine mese. La ricerca web gira con
+  una chiave gratuita a scelta (Tavily, Serper, Jina, Brave) oppure, senza chiavi, con DuckDuckGo (non ufficiale, può bloccare i server in cloud).
+- **Prezzi online dalle pagine lette dal servizio** (etichetta "codice a barre verificato nella pagina"): sono prezzi del sito online del negozio,
+  non dello scaffale. Google Shopping, se disponibile, si aggiunge.
+- **Risultati tardivi:** le catene che non finiscono entro 6-8 secondi continuano in secondo piano e si salvano da sole; l'app si aggiorna ogni 12 secondi.
+- **Ricerca mirata:** per le catene con negozi vicini e nessuna prova, si cerca direttamente sul loro sito. Serve una ricerca web non a quota stretta;
+  i negozi online di Conad ed Esselunga non hanno una ricerca leggibile dal servizio, quindi si trovano solo così.

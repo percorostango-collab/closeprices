@@ -80,6 +80,7 @@ class OfferItem {
     this.currency,
   });
   bool get byName => match == 'nome';
+  bool get verified => match == 'verificato'; // il codice a barre è nella pagina letta dal servizio
   factory OfferItem.fromJson(Map<String, dynamic> j) => OfferItem(
         store: _str(j['store']) ?? '',
         title: _str(j['title']) ?? '',

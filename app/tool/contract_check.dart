@@ -57,11 +57,13 @@ void main(List<String> args) {
 
   // --- prezzi online di riferimento (Google Shopping)
   check(full.onlineOffers.length == 2 && full.onlineOffers.first.store == 'Conad' && full.onlineOffers.first.price == 0.89, 'prezzi online ordinati');
-  check(full.onlineOffers.every((o) => o.match == 'codice' && !o.byName && o.url.startsWith('http')), 'prezzi trovati col codice');
+  check(full.onlineOffers.first.verified && full.onlineOffers.first.source == 'Pagina letta dal servizio', 'il primo prezzo viene da una pagina verificata');
+  check(full.onlineOffers.last.match == 'codice' && !full.onlineOffers.last.byName && full.onlineOffers.every((o) => o.url.startsWith('http')), 'gli altri trovati col codice');
   check(full.offersState.state == 'ok' && full.offersState.searchesUsedMonth == 1 && full.offersState.monthlyLimit == 200, 'stato prezzi online');
   check(vm.sections.first.id == 'offers', 'i prezzi online sono la prima sezione');
   check(sec(vm, 'offers').rows.first.trailing == '0,89 €' && sec(vm, 'offers').rows.first.title == 'Conad', 'riga prezzo online');
-  check(sec(vm, 'offers').rows.first.badge == 'trovato cercando il codice a barre', 'etichetta: trovato col codice');
+  check(sec(vm, 'offers').rows.first.badge == 'codice a barre verificato nella pagina' && sec(vm, 'offers').rows.first.tone == Tone.certain, 'etichetta: verificato nella pagina');
+  check(sec(vm, 'offers').rows.last.badge == 'trovato cercando il codice a barre', 'etichetta: trovato col codice');
   check(full.limits.any((l) => l.code == 'OFFERS_INFO'), 'avviso sui prezzi online');
   check(full.catalogNameMatches.isEmpty && !vm.sections.any((x) => x.id == 'namematches'), 'nessuna sezione somiglianze se vuota');
 
@@ -103,8 +105,9 @@ void main(List<String> args) {
   final np = buildResult(load(dir, 'scan_no_position'));
   check(sec(np, 'stores').rows.isEmpty && sec(np, 'stores').emptyText!.contains('Posizione non indicata'), 'senza posizione');
   // --- prezzi online non attivi: lo dice
-  check(np.sections.first.id == 'offers' && sec(np, 'offers').rows.isEmpty && sec(np, 'offers').emptyText!.contains('non attivi'), 'prezzi online non attivi: dichiarato');
+  check(np.sections.first.id == 'offers' && sec(np, 'offers').rows.first.badge == 'codice a barre verificato nella pagina', 'senza chiavi i prezzi vengono dalle pagine verificate');
   final nc = load(dir, 'scan_no_catalogs');
+  check(sec(buildResult(nc), 'offers').rows.isEmpty && sec(buildResult(nc), 'offers').emptyText!.contains('non attivi'), 'senza pagine e senza chiavi: prezzi non attivi, dichiarato');
   check(nc.indexing.state == 'non_disponibile' && nc.limits.any((l) => l.code == 'NO_CATALOGS_QUERYABLE'), 'nessun catalogo consultabile');
 
   // --- versione non compatibile

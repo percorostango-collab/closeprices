@@ -8,15 +8,17 @@ Tutto ciò che arriva da qui è una PROPOSTA: la verifica la fa sempre il nostro
 import ipaddress
 import re
 import socket
-from urllib.parse import quote, urlparse
+from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import requests
+from bs4 import BeautifulSoup
 
 from .llm import LLMChain
 from .omniroute import OmniRoute, _clean, extract_json, parse_search
 
 BASES = {"serper": "https://google.serper.dev", "tavily": "https://api.tavily.com", "jina_search": "https://s.jina.ai",
-         "jina_reader": "https://r.jina.ai", "brave": "https://api.search.brave.com"}
+         "jina_reader": "https://r.jina.ai", "brave": "https://api.search.brave.com",
+         "duckduckgo": "https://html.duckduckgo.com/html/"}
 METERED = {"serpapi"}           # quota stretta: si fa UNA sola ricerca per prodotto
 
 
@@ -34,6 +36,16 @@ def is_public_url(url: str) -> bool:
         if not ip.is_global:
             return False
     return True
+
+
+def _ddg_target(href: str):
+    """DuckDuckGo mette i risultati dietro un reindirizzamento (//duckduckgo.com/l/?uddg=<indirizzo>)."""
+    if href.startswith("//"):
+        href = "https:" + href
+    u = urlparse(href)
+    if u.path.startswith("/l/") and "uddg" in parse_qs(u.query):
+        return unquote(parse_qs(u.query)["uddg"][0])
+    return href if href.startswith("http") and "duckduckgo.com" not in (u.hostname or "") else None
 
 
 class WebTools:
@@ -90,6 +102,8 @@ class WebTools:
             _, j, err = self._call("GET", f"{s.serpapi_base.rstrip('/')}/search.json",
                                    params={"engine": "google", "q": query, "gl": "it", "hl": "it", "num": max_results,
                                            "api_key": s.serpapi_key})
+            if err and ("429" in err or "run out of searches" in err.lower()):
+                err = "quota SerpApi esaurita"
             return self._parsed(j, err, ("organic_results",))
         if b == "serper":
             _, j, err = self._call("POST", f"{BASES['serper']}/search", headers={"X-API-KEY": s.serper_key},
@@ -105,11 +119,41 @@ class WebTools:
                                    headers={"Authorization": f"Bearer {s.jina_key}", "Accept": "application/json",
                                             "X-Respond-With": "no-content"})
             return self._parsed(j, err, ("data",))
+        if b == "duckduckgo":
+            return self._duckduckgo(query, max_results)
         if b == "brave":
             _, j, err = self._call("GET", f"{BASES['brave']}/res/v1/web/search", params={"q": query, "country": "IT", "count": max_results},
                                    headers={"X-Subscription-Token": s.brave_key, "Accept": "application/json"})
             return self._parsed(j, err, ("web",))
         return [], "nessun servizio di ricerca configurato"
+
+    def _duckduckgo(self, query, n):
+        """Ricerca gratuita SENZA chiave (versione HTML di DuckDuckGo). Non ufficiale: se ci blocca lo dice e basta."""
+        try:
+            r = self.http.post(BASES["duckduckgo"], data={"q": query, "kl": "it-it"}, timeout=25, headers={
+                "User-Agent": f"Mozilla/5.0 (compatible; PrezziVicini/1.0; +{self.s.contact})",
+                "Accept-Language": "it-IT,it;q=0.9", "Referer": "https://duckduckgo.com/"})
+        except requests.RequestException as e:
+            return [], self._err(f"{type(e).__name__}: {e}")
+        head = r.text[:6000].lower()
+        if r.status_code in (202, 403, 429) or "anomaly" in head or "unusual traffic" in head:
+            return [], f"DuckDuckGo ha bloccato la richiesta (HTTP {r.status_code}): servono una chiave Tavily, Serper o Jina"
+        if r.status_code != 200:
+            return [], f"HTTP {r.status_code}"
+        soup = BeautifulSoup(r.text, "html.parser")
+        out = []
+        for res in soup.select("div.result, div.web-result"):
+            a = res.select_one("a.result__a")
+            if not a or not a.get("href"):
+                continue
+            url = _ddg_target(a["href"])
+            if url:
+                sn = res.select_one(".result__snippet")
+                out.append({"url": url, "title": a.get_text(" ", strip=True)[:200],
+                            "snippet": sn.get_text(" ", strip=True)[:400] if sn else ""})
+        if not out and "no-results" not in head and "no results" not in head and "nessun risultato" not in head:
+            return [], "risposta di DuckDuckGo non riconosciuta"
+        return out[:n], None
 
     def _parsed(self, j, err, keys):
         if err:

@@ -21,9 +21,9 @@
    "title": "Acqua Uliveto 1,5 L",
    "price": 0.89,
    "currency": "EUR",
-   "url": "https://conad.example/p/uliveto",
-   "match": "codice",
-   "source": "Google Shopping"
+   "url": "http://127.0.0.1:36891/prodotto/acqua-1",
+   "match": "verificato",
+   "source": "Pagina letta dal servizio"
   },
   {
    "store": "Esselunga",
@@ -46,11 +46,11 @@
    "chain": "Conad",
    "level": 1,
    "level_label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-   "url": "http://127.0.0.1:44521/prodotto/acqua-1",
+   "url": "http://127.0.0.1:36891/prodotto/acqua-1",
    "title": "Acqua Uliveto 1,5 L",
    "price": 0.89,
    "currency": "EUR",
-   "verified_at": "2026-11-29T02:25:50Z"
+   "verified_at": "2026-12-17T07:34:18Z"
   }
  ],
  "catalog_name_matches": [],
@@ -71,7 +71,7 @@
    "basis": {
     "level": 1,
     "label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-    "url": "http://127.0.0.1:44521/prodotto/acqua-1",
+    "url": "http://127.0.0.1:36891/prodotto/acqua-1",
     "price": 0.89,
     "currency": "EUR"
    }
@@ -87,7 +87,7 @@
    "basis": {
     "level": 1,
     "label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-    "url": "http://127.0.0.1:44521/prodotto/acqua-1",
+    "url": "http://127.0.0.1:36891/prodotto/acqua-1",
     "price": 0.89,
     "currency": "EUR"
    }
@@ -147,7 +147,7 @@
   {
    "code": "DISCOVERY_NOT_CONFIGURED",
    "severity": "info",
-   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
+   "text": "La ricerca aperta sul web non è attiva (manca una chiave di ricerca): si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",

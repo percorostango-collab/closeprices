@@ -48,7 +48,7 @@ def env(mode="json", delay=0.0, with_profile=True, budget=5.0, stores_on=True, o
                  serpapi_key=KEY if shopping is not None else "", serpapi_base=sh_base.rstrip("/"),
                  shopping_monthly_limit=shopping_limit, discovery_budget_s=discovery_budget,
                  # senza un servizio di ricerca scelto, la sola chiave SerpApi dei prezzi accenderebbe la ricerca web: nei test dei prezzi si spegne
-                 search_backend="" if (web or discovery_via_serpapi or settings_extra) else "off",
+                 search_backend=("" if (web or settings_extra) else ("serpapi" if discovery_via_serpapi else "off")),
                  **(web.settings_kwargs() if web else {}), **(settings_extra or {}),
                  turso_url=MODE["turso"].url if MODE.get("turso") else "",
                  turso_token=MODE["turso"].token if MODE.get("turso") else "")

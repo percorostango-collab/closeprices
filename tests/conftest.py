@@ -1,3 +1,6 @@
+import os
+
+os.environ["PV_SEARCH_BACKEND"] = "off"          # nei test la ricerca web è spenta salvo scelta esplicita
 import sys
 from pathlib import Path
 

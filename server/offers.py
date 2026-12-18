@@ -127,6 +127,14 @@ def add_usage(conn, n):
                  (SOURCE, month_key(), n, n))
 
 
+def mark_exhausted(conn, limit):
+    """Il servizio ha detto "ricerche esaurite": lo si ricorda per tutto il mese, così non si ritenta a ogni scansione
+    (il contatore interno conta solo le nostre chiamate e non sa cosa è stato speso altrove con la stessa chiave)."""
+    conn.execute("INSERT INTO api_usage VALUES(?,?,?) ON CONFLICT(source, month) DO UPDATE SET count = MAX(count, ?)",
+                 (SOURCE, month_key(), limit, limit))
+    conn.commit()
+
+
 def plan(conn, gtin, settings) -> dict:
     """Cosa fare: usare la cache, non poter cercare, oppure cercare. Lettura sola."""
     if not settings.serpapi_key:

@@ -97,7 +97,7 @@
   {
    "code": "DISCOVERY_NOT_CONFIGURED",
    "severity": "info",
-   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
+   "text": "La ricerca aperta sul web non è attiva (manca una chiave di ricerca): si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",

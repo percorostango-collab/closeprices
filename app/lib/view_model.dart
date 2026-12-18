@@ -93,11 +93,11 @@ ResultVm buildResult(ScanResponse r) {
           o.store,
           subtitle: o.title,
           trailing: formatPrice(o.price, o.currency),
-          badge: o.byName
-              ? 'somiglianza di nome: controlla che sia lo stesso prodotto'
-              : 'trovato cercando il codice a barre',
+          badge: o.verified
+              ? 'codice a barre verificato nella pagina'
+              : (o.byName ? 'somiglianza di nome: controlla che sia lo stesso prodotto' : 'trovato cercando il codice a barre'),
           url: o.url,
-          tone: o.byName ? Tone.probable : Tone.info,
+          tone: o.verified ? Tone.certain : (o.byName ? Tone.probable : Tone.info),
         ),
     ],
     emptyText: offersEmpty,

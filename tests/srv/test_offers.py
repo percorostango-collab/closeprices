@@ -112,7 +112,7 @@ def test_plan_cache_quota_and_failed_searches_are_not_cached(tmp_path):
 
 # ------------------------------------------------------------------ scenari completi attraverso l'API
 def test_scan_shows_online_prices_sorted_and_cached():
-    with env(shopping={G: [shop_item("Esselunga", 0.99), shop_item("Conad", 0.89), shop_item("Amazon", 1.20)]}) as (c, ctx):
+    with env(mode="nocode", shopping={G: [shop_item("Esselunga", 0.99), shop_item("Conad", 0.89), shop_item("Amazon", 1.20)]}) as (c, ctx):
         r = c.get("/v1/scan", params={"code": G, **Q}).json()
         assert [(o["store"], o["price"], o["match"]) for o in r["online_offers"]] == [
             ("Conad", 0.89, "codice"), ("Esselunga", 0.99, "codice"), ("Amazon", 1.2, "codice")]
@@ -125,28 +125,28 @@ def test_scan_shows_online_prices_sorted_and_cached():
 
 
 def test_scan_name_match_is_declared():
-    with env(shopping={"Uliveto Acqua Minerale Naturale 1,5 L": [shop_item("Esselunga", 0.99)]}) as (c, _):
+    with env(mode="nocode", shopping={"Uliveto Acqua Minerale Naturale 1,5 L": [shop_item("Esselunga", 0.99)]}) as (c, _):
         r = c.get("/v1/scan", params={"code": G, **Q}).json()
         assert r["online_offers"][0]["match"] == "nome" and r["online_offers_state"]["searches_used_month"] == 2
         assert "per somiglianza di nome" in next(x["text"] for x in r["limits"] if x["code"] == "OFFERS_INFO")
 
 
 def test_scan_without_key_says_prices_are_off():
-    with env() as (c, ctx):
+    with env(mode="nocode") as (c, ctx):
         r = c.get("/v1/scan", params={"code": G, **Q}).json()
         assert r["online_offers"] == [] and r["online_offers_state"]["state"] == "non_configurato"
         assert "OFFERS_NOT_CONFIGURED" in codes(r) and ctx["shopping"] == []
 
 
 def test_scan_quota_exhausted_makes_no_call():
-    with env(shopping={G: [shop_item("Conad", 0.89)]}, shopping_limit=0) as (c, ctx):
+    with env(mode="nocode", shopping={G: [shop_item("Conad", 0.89)]}, shopping_limit=0) as (c, ctx):
         r = c.get("/v1/scan", params={"code": G, **Q}).json()
         assert r["online_offers_state"]["state"] == "quota_esaurita" and ctx["shopping"] == []
         assert "OFFERS_QUOTA" in codes(r)
 
 
 def test_scan_survives_a_failing_price_service_and_hides_the_key():
-    with env(shopping={}, shopping_status=500, shopping_error="boom") as (c, _):
+    with env(mode="nocode", shopping={}, shopping_status=500, shopping_error="boom") as (c, _):
         resp = c.get("/v1/scan", params={"code": G, **Q})
         assert resp.status_code == 200
         r = resp.json()
@@ -188,3 +188,20 @@ def test_barcode_proof_wins_over_name_match():
     with env(mode="json", by_name=True) as (c, _):
         r = c.get("/v1/scan", params={"code": G, **Q}).json()
         assert [x["level"] for x in r["catalogs"]] == [1] and r["catalog_name_matches"] == []
+
+
+# ---- i prezzi vengono dalle PAGINE lette e verificate: nessun servizio a pagamento necessario ----
+def test_prices_come_from_verified_pages_with_no_paid_service():
+    with env() as (c, ctx):                                                # catalogo con codice nei dati e prezzo 0,89; niente chiavi
+        r = c.get("/v1/scan", params={"code": G, **Q}).json()
+        assert [(o["store"], o["price"], o["match"], o["source"]) for o in r["online_offers"]] == \
+            [("Conad", 0.89, "verificato", "Pagina letta dal servizio")]
+        assert "OFFERS_PAGES_ONLY" in codes(r) and "OFFERS_NOT_CONFIGURED" not in codes(r)
+        assert ctx["shopping"] == []
+
+
+def test_a_verified_page_wins_over_a_cheaper_shopping_price_for_the_same_store():
+    with env(shopping={G: [shop_item("Conad", 0.50), shop_item("Esselunga", 0.99)]}) as (c, _):
+        r = c.get("/v1/scan", params={"code": G, **Q}).json()
+        assert [(o["store"], o["price"], o["match"]) for o in r["online_offers"]] == [("Conad", 0.89, "verificato"), ("Esselunga", 0.99, "codice")]
+        assert "OFFERS_PAGES_ONLY" not in codes(r) and "OFFERS_INFO" in codes(r)

@@ -255,6 +255,8 @@ def background(settings, gtin, product, fetcher, robots, target_domains=()):
             from . import offers
             offers.add_usage(conn, res["stats"]["queries"])
             conn.commit()
+            if any("quota" in e for e in res["stats"]["errors"]):
+                offers.mark_exhausted(conn, settings.shopping_monthly_limit)
     except Exception as e:
         try:
             save(conn, gtin, {}, state="errore", error=f"{type(e).__name__}: {e}")

@@ -15,7 +15,17 @@
   "name_hint": null,
   "name_hint_source": null
  },
- "online_offers": [],
+ "online_offers": [
+  {
+   "store": "Conad",
+   "title": "Acqua Uliveto 1,5 L",
+   "price": 0.89,
+   "currency": "EUR",
+   "url": "http://127.0.0.1:43941/prodotto/acqua-1",
+   "match": "verificato",
+   "source": "Pagina letta dal servizio"
+  }
+ ],
  "online_offers_state": {
   "state": "non_configurato",
   "searches_used_month": 0,
@@ -27,11 +37,11 @@
    "chain": "Conad",
    "level": 1,
    "level_label": "Verificato: il codice a barre è nei dati della scheda del catalogo",
-   "url": "http://127.0.0.1:33629/prodotto/acqua-1",
+   "url": "http://127.0.0.1:43941/prodotto/acqua-1",
    "title": "Acqua Uliveto 1,5 L",
    "price": 0.89,
    "currency": "EUR",
-   "verified_at": "2026-11-29T02:25:54Z"
+   "verified_at": "2026-12-17T07:34:21Z"
   }
  ],
  "catalog_name_matches": [],
@@ -60,14 +70,14 @@
    "text": "Posizione non indicata: non possiamo mostrare i negozi vicini."
   },
   {
-   "code": "OFFERS_NOT_CONFIGURED",
-   "severity": "warning",
-   "text": "I prezzi online di riferimento non sono attivi: manca la chiave del servizio di ricerca (PV_SERPAPI_KEY)."
+   "code": "OFFERS_PAGES_ONLY",
+   "severity": "info",
+   "text": "I prezzi online vengono dalle pagine dei negozi lette dal servizio (il confronto con Google Shopping non è disponibile): sono prezzi del sito online, non dello scaffale."
   },
   {
    "code": "DISCOVERY_NOT_CONFIGURED",
    "severity": "info",
-   "text": "La ricerca aperta sul web (OmniRoute) non è attiva: si vedono solo i cataloghi noti e i prezzi di Google Shopping."
+   "text": "La ricerca aperta sul web non è attiva (manca una chiave di ricerca): si vedono solo i cataloghi noti e i prezzi di Google Shopping."
   },
   {
    "code": "STORE_AVAILABILITY",
