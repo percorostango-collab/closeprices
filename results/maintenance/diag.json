@@ -30,7 +30,7 @@
  "contatto_impostato": true,
  "budget_verifica_s": 6.0,
  "serpapi_key_impostata": false,
- "ricerca_web_servizio": null,
+ "ricerca_web_servizio": "duckduckgo",
  "omniroute_configurato": false,
  "lettura_pagine_esterna": true,
  "llm_configurato": false,
@@ -57,7 +57,7 @@
   "stores": 42849,
   "site_profiles": 76,
   "products": 11,
-  "evidence": 21,
+  "evidence": 16,
   "index_queue": 0
  }
 }
