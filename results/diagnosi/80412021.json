@@ -16,7 +16,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 195461,
+   "byte": 199179,
    "titolo": "Acqua Lete",
    "js_shell": false,
    "verdetto": "confirmed_text",
@@ -44,7 +44,7 @@
    "errore": null,
    "finale": null,
    "bloccata": false,
-   "byte": 342641,
+   "byte": 342653,
    "titolo": "Bottiglia Acqua Effervescente Lete 1.5L Conad online",
    "js_shell": false,
    "verdetto": "confirmed_structured",
@@ -71,7 +71,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 336001,
+   "byte": 336081,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -116,15 +116,6 @@
    "esito": "candidati_senza_codice"
   },
   {
-   "catena": "Carrefour",
-   "sito": "https://www.carrefour.it/",
-   "ricerca": "https://www.carrefour.it/search",
-   "parametro": "q",
-   "url_ricerca": "https://www.carrefour.it/search?q=80412021",
-   "robots_consente": false,
-   "esito": "robots_vieta"
-  },
-  {
    "catena": "Todis",
    "sito": "https://www.todisacasa.it/",
    "ricerca": "https://todisacasa.it/ricerca",
@@ -133,7 +124,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 165832,
+   "byte": 169550,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -189,8 +180,21 @@
    "ricerca": "https://emigross.it/",
    "parametro": "s",
    "url_ricerca": "https://emigross.it/?post_type=product&dgwt_wcas=1&s=80412021",
-   "robots_consente": false,
-   "esito": "robots_vieta"
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 300724,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "rdPress by gtm4wp.com --> \t<!-- This site is optimized with the Yoast SEO plugin v29.1 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content",
+    " Emigross</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/80412021/\" /> \t<meta pr",
+    "type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<meta property=\"og:url\" content=\"https://emigross.it/search/80412021/\" /> \t<meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summa",
+    "meta property=\"og:site_name\" content=\"Emigross\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 80412021 - Emigross\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/"
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
   },
   {
    "catena": "Prezzemolo & Vitale",
@@ -212,7 +216,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 129345,
+   "byte": 128873,
    "js_shell": false,
    "codice_nei_risultati": false,
    "occorrenze_del_codice": [],
@@ -265,7 +269,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 411451,
+   "byte": 411316,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -284,8 +288,21 @@
    "ricerca": "https://www.siconte.it/",
    "parametro": "s",
    "url_ricerca": "https://www.siconte.it/?ct_post_type=post%3Apage&s=80412021",
-   "robots_consente": false,
-   "esito": "robots_vieta"
+   "robots_consente": true,
+   "status": 200,
+   "bloccata": false,
+   "byte": 110784,
+   "js_shell": false,
+   "codice_nei_risultati": true,
+   "occorrenze_del_codice": [
+    "ent='noindex, follow' />  \t<!-- This site is optimized with the Yoast SEO plugin v29.0 - https://yoast.com/product/yoast-seo-wordpress/ --> \t<title>Hai cercato 80412021 - Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" conten",
+    "Si con te</title> \t<meta property=\"og:locale\" content=\"it_IT\" /> \t<meta property=\"og:type\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/80412021/\" /> \t<met",
+    "\" content=\"article\" /> \t<meta property=\"og:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<meta property=\"og:url\" content=\"https://www.siconte.it/search/80412021/\" /> \t<meta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summ",
+    "eta property=\"og:site_name\" content=\"Si con te\" /> \t<meta name=\"twitter:card\" content=\"summary_large_image\" /> \t<meta name=\"twitter:title\" content=\"Hai cercato 80412021 - Si con te\" /> \t<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\"
+   ],
+   "vicino_al_codice": [],
+   "candidati": [],
+   "esito": "nessun_candidato"
   },
   {
    "catena": "Bofrost",
@@ -322,7 +339,7 @@
      "url": "https://www.eismann.it/prodotti-novita",
      "status": 200,
      "verdetto": "absent",
-     "titolo": "Nuovi prodotti eismann",
+     "titolo": "Nuovi prodotti eismann: ultimi arrivi",
      "prezzi": []
     }
    ],
@@ -333,11 +350,11 @@
    "sito": "https://www.despar.it/",
    "ricerca": "https://www.despar.it/it/punti-vendita/",
    "parametro": "searchTerm",
-   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=po3ypeKbifcrxLWbf0R-xd7D7vRd9yByRwsaNQHjhpDz4Un0Q60sWSVxdJ4b274I6o5wQqOEQjl-YWlDmwA2MbmP99G7R-0oT2UXSnIMhAGlaKWLRi9QBQ%3D%3D&searchTerm=80412021",
+   "url_ricerca": "https://www.despar.it/it/punti-vendita/?__ncforminfo=CsOIoU2ONyUx8o1Ws0_91l2okpaXtYaqf3mJ49_wlT6wEY36TIrRQCyws-4pPPs1GsAuMHYgvhzh9Kk2spFpZ6EKPOnuEHIah85VLnBGDEA%3D&searchTerm=80412021",
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 238044,
+   "byte": 238231,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -402,7 +419,7 @@
        "EUR"
       ],
       [
-       2.59,
+       1.65,
        "EUR"
       ]
      ]
@@ -434,7 +451,7 @@
        "EUR"
       ],
       [
-       2.59,
+       1.65,
        "EUR"
       ]
      ]
@@ -483,7 +500,7 @@
    "robots_consente": true,
    "status": 200,
    "bloccata": false,
-   "byte": 202536,
+   "byte": 203311,
    "js_shell": false,
    "codice_nei_risultati": true,
    "occorrenze_del_codice": [
@@ -498,8 +515,8 @@
   }
  ],
  "C_verifica_del_servizio": {
-  "consultabili": 14,
-  "provate": 14,
+  "consultabili": 13,
+  "provate": 13,
   "confermate": 1,
   "somiglianze": 0,
   "incomplete": 0
@@ -531,24 +548,20 @@
    "outcome": "nessun_risultato"
   },
   {
+   "chain": "Migross",
+   "outcome": "nessun_risultato"
+  },
+  {
    "chain": "SpesaSicura",
+   "outcome": "nessun_risultato"
+  },
+  {
+   "chain": "Sì con Te",
    "outcome": "nessun_risultato"
   },
   {
    "chain": "Zaino Food",
    "outcome": "nessun_risultato"
-  },
-  {
-   "chain": "Carrefour",
-   "outcome": "robots"
-  },
-  {
-   "chain": "Migross",
-   "outcome": "robots"
-  },
-  {
-   "chain": "Sì con Te",
-   "outcome": "robots"
   },
   {
    "chain": "Conad",
@@ -572,26 +585,18 @@
   }
  ],
  "D_ricerca_web": {
-  "servizio": "serpapi",
+  "servizio": "duckduckgo",
   "statistiche": {
-   "queries": 1,
-   "candidates": 7,
-   "verified": 1,
-   "errors": [],
-   "backend": "serpapi"
+   "queries": 2,
+   "candidates": 0,
+   "verified": 0,
+   "errors": [
+    "DuckDuckGo ha bloccato la richiesta (HTTP 202): servono una chiave Tavily, Serper o Jina",
+    "DuckDuckGo ha bloccato la richiesta (HTTP 202): servono una chiave Tavily, Serper o Jina"
+   ],
+   "backend": "duckduckgo"
   },
-  "pagine_verificate": [
-   {
-    "chain": "Il Gigante",
-    "level": 2,
-    "url": "https://www.cosicomodo.it/ilgigante/bresso/Acqua-effervescente-naturale/Lete-Acqua-Minerale-Effervescente-Naturale-1-5-l/p/80412021",
-    "title": "Lete Acqua Minerale Effervescente Naturale 1,5 l",
-    "price": 0.55,
-    "currency": "EUR",
-    "via": "diretto",
-    "llm": false
-   }
-  ]
+  "pagine_verificate": []
  },
  "E_confronto": {
   "attesi": 2,
@@ -602,8 +607,6 @@
   "non_trovati": [
    "https://spesaonline.conad.it/p/lete-acqua-minerale-effervescente-naturale-15-l--10767810"
   ],
-  "trovati_in_piu": [
-   "https://www.cosicomodo.it/ilgigante/bresso/Acqua-effervescente-naturale/Lete-Acqua-Minerale-Effervescente-Naturale-1-5-l/p/80412021"
-  ]
+  "trovati_in_piu": []
  }
 }
