@@ -4,10 +4,10 @@
   "cataloghi_totali": 62,
   "catene_consultabili": 13,
   "stato_siti": {
-   "bloccato": 16,
+   "bloccato": 15,
    "js_senza_ricerca": 4,
    "ricerca_post": 1,
-   "senza_ricerca": 34,
+   "senza_ricerca": 35,
    "usabile": 13
   },
   "prodotti_con_conferma": 7,
