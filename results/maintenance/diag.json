@@ -56,8 +56,8 @@
  "conteggi": {
   "stores": 42849,
   "site_profiles": 76,
-  "products": 11,
+  "products": 12,
   "evidence": 16,
-  "index_queue": 0
+  "index_queue": 1
  }
 }
