@@ -1,5 +1,5 @@
 Conad: usabile
-Esselunga: senza_ricerca
+Esselunga: bloccato
 Carrefour: bloccato
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
@@ -29,14 +29,14 @@ Ipertriscount: js_senza_ricerca
 Basko: bloccato
 Oasi / Tigre: usabile
 Alì / Alìper — Alìperme: bloccato
-Dem: usabile
+Dem: senza_ricerca
 Sacoph: senza_ricerca
 Sì con Te: bloccato
 DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: senza_ricerca
+D’Ambros: bloccato
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -69,9 +69,9 @@ Gelmarket — catalogo: senza_ricerca
 Coop a casa — Unicoop Etruria (negozio online): usabile
 SpesaSicura: usabile
 ABC Food Service: bloccato
-Rossofine Food: usabile
+Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
-Conad — spesa online: senza_ricerca
-Esselunga — spesa online: senza_ricerca
-{'usabile': 13, 'senza_ricerca': 42, 'bloccato': 16, 'js_senza_ricerca': 4, 'ricerca_post': 1}
+Conad — spesa online: errore
+Esselunga — spesa online: bloccato
+{'usabile': 11, 'bloccato': 20, 'js_senza_ricerca': 4, 'senza_ricerca': 39, 'ricerca_post': 1, 'errore': 1}
