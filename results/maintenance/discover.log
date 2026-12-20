@@ -1,5 +1,5 @@
 Conad: usabile
-Esselunga: bloccato
+Esselunga: senza_ricerca
 Carrefour: bloccato
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
@@ -20,7 +20,7 @@ Dodecà: senza_ricerca
 Todis a Casa: usabile
 Despar a Casa: senza_ricerca
 Nonna Isa Shop: senza_ricerca
-Migross — eMigross: bloccato
+Migross — eMigross: usabile
 Prezzemolo & Vitale: usabile
 CTS: js_senza_ricerca
 PIM: js_senza_ricerca
@@ -29,14 +29,14 @@ Ipertriscount: js_senza_ricerca
 Basko: bloccato
 Oasi / Tigre: usabile
 Alì / Alìper — Alìperme: bloccato
-Dem: senza_ricerca
+Dem: usabile
 Sacoph: senza_ricerca
-Sì con Te: bloccato
+Sì con Te: usabile
 DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: bloccato
+D’Ambros: senza_ricerca
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -61,7 +61,7 @@ Biobottega: usabile
 Selex — prodotti a marchio: senza_ricerca
 ALDI: senza_ricerca
 Lidl: senza_ricerca
-DPiù: bloccato
+DPiù: senza_ricerca
 MD — sito diretto: senza_ricerca
 Rossetto: senza_ricerca
 Despar Aspiag — offerte: usabile
@@ -72,6 +72,6 @@ ABC Food Service: bloccato
 Rossofine Food: bloccato
 Zaino Food: usabile
 IMA SpA: ricerca_post
-Conad — spesa online: errore
-Esselunga — spesa online: bloccato
-{'usabile': 11, 'bloccato': 20, 'js_senza_ricerca': 4, 'senza_ricerca': 39, 'ricerca_post': 1, 'errore': 1}
+Conad — spesa online: senza_ricerca
+Esselunga — spesa online: senza_ricerca
+{'usabile': 14, 'senza_ricerca': 43, 'bloccato': 14, 'js_senza_ricerca': 4, 'ricerca_post': 1}
