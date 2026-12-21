@@ -1,301 +1,147 @@
 {
- "generato": "2026-12-14 22:27 UTC",
+ "generato": "2026-12-21 12:55 UTC",
  "prodotti_provati": [
-  "8076809523547",
-  "8000500426494",
-  "8000500310427",
-  "8002270014901",
-  "8000500179864",
-  "8076809513722"
+  "8008490000021",
+  "8020141800002",
+  "3017620422003"
  ],
  "campione_log": [
-  "pagina 1: HTTP 200, 100 prodotti, scelti 10 (totale 10)",
-  "pagina 2: HTTP 200, 100 prodotti, scelti 2 (totale 12)",
-  "8076809523547 | Barilla | Pesto Rosso | 200 g",
-  "8000500426494 | Ferrero | Nutella senza lattosio e senza glutine | 350 g",
-  "8000500310427 | Ferrero Technical Services Srl | Nutella B-ready | 304 g",
-  "8002270014901 | San Pellegrino | Acqua San Pellegrino | 1 L",
-  "8000500179864 | Ferrero | Nutella | 600g",
-  "8076809513722 | Barilla | Basilico | 400 g",
-  "8000500435731 | Eat Natural | Barretta Protein arachidi, mandorle e caramello salato | 3 x 40 g",
-  "8000500435670 | Eat Natural | Protein arachidi e cioccolato fondente extra | 3 x 40 g",
-  "8076809517706 | Mulino Bianco | BAIOCCHI NOCCIOLA &CACAO SNACK 336g | 336 g",
-  "8005510001525 | Monini | Gran fruttato 100% italienne | 75 cl",
-  "8000500269169 | Kinder | Kinder Cards Confezione da 5 | 128 g",
-  "8000500037560 | Kinder | bueno | 43g"
+  "pagina 1: HTTP 503, 0 prodotti, scelti 0 (totale 0)",
+  "campione automatico insufficiente: uso data/golden.json",
+  "8008490000021 | Uliveto | Acqua Minerale Naturale Uliveto | 1500ml",
+  "8020141800002 | Sant'Anna | Acqua minerale naturale | 1,5 l",
+  "8001620014172 | San Benedetto | Acqua Minerale Naturale | 1,5 L",
+  "80134091 | Ferrarelle | Acqua Minerale | 1,5 l",
+  "80412021 | Lete | Acqua minerale naturale frizzante | 1,5 l",
+  "80331926 | Santagata | Acqua Minerale Effervescence Naturale | 1,5 l",
+  "8017596003126 | Dolciando |  | None",
+  "3017620422003 | Nutella | Nutella | 750 g",
+  "5449000000996 | Coca-Cola | Coca-Cola | 330 ml"
  ],
  "off": [
   {
-   "gtin": "8076809523547",
+   "gtin": "8008490000021",
    "status": 200,
    "trovato": true,
-   "nome": "Pesto Rosso",
-   "marche": "Barilla",
-   "quantita": "200 g",
-   "negozi": "Jumbo",
+   "nome": "Acqua minerale naturale",
+   "marche": "Uliveto",
+   "quantita": "1,5 l",
+   "negozi": "Despar, Sigma",
    "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 68
+   "open_prices_status": null,
+   "open_prices_totale": null,
+   "open_prices_errore": "ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15)"
   },
   {
-   "gtin": "8000500426494",
+   "gtin": "8020141800002",
    "status": 200,
    "trovato": true,
-   "nome": "Nutella senza lattosio e senza glutine",
-   "marche": "Ferrero",
-   "quantita": "350 g",
-   "negozi": "Aldi, Carrefour, Conad, E.Leclerc, Edeka, Kaufland, Lidl, Magasins U, Netto MD, Rewe, Tesco, rohlik.cz",
+   "nome": "Acqua minerale naturale Sant'Anna",
+   "marche": "Acqua Sant'Anna SpA, Sant'Anna",
+   "quantita": "1,5 l",
+   "negozi": "Conad, Decò",
    "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 101
+   "open_prices_status": null,
+   "open_prices_totale": null,
+   "open_prices_errore": "ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15)"
   },
   {
-   "gtin": "8000500310427",
+   "gtin": "8001620014172",
    "status": 200,
    "trovato": true,
-   "nome": "Nutella B-ready",
-   "marche": "Ferrero Technical Services Srl, Nutella biscuits",
-   "quantita": "304 g",
+   "nome": "Acqua naturale",
+   "marche": "San Benedetto",
+   "quantita": "1,5 L",
+   "negozi": "Aldi, Lidl",
+   "marca_coincide": true,
+   "open_prices_status": 200,
+   "open_prices_totale": 0
+  },
+  {
+   "gtin": "80134091",
+   "status": 200,
+   "trovato": true,
+   "nome": "Acqua minerale effervescente naturale",
+   "marche": "Ferrarelle",
+   "quantita": "1,5 l",
+   "negozi": "Crai, auchan, carrefour, esseluga, ipercoop",
+   "marca_coincide": true,
+   "open_prices_status": 200,
+   "open_prices_totale": 0
+  },
+  {
+   "gtin": "80412021",
+   "status": 200,
+   "trovato": true,
+   "nome": "Acqua minerale naturale frizzante",
+   "marche": "Lete",
+   "quantita": "1,5 l",
    "negozi": "Esselunga",
    "marca_coincide": true,
    "open_prices_status": 200,
-   "open_prices_totale": 49
+   "open_prices_totale": 0
   },
   {
-   "gtin": "8002270014901",
+   "gtin": "80331926",
    "status": 200,
    "trovato": true,
-   "nome": "Acqua San Pellegrino",
-   "marche": "San Pellegrino",
-   "quantita": "1 L",
-   "negozi": "Auchan, Carrefour, E.Leclerc, Intermarché, Système U, carrefour.fr",
+   "nome": "Acqua Minerale Effervescence Naturale",
+   "marche": "Santagata",
+   "quantita": "1,5 l",
+   "negozi": "Decò",
    "marca_coincide": true,
    "open_prices_status": 200,
-   "open_prices_totale": 5
+   "open_prices_totale": 0
   },
   {
-   "gtin": "8000500179864",
+   "gtin": "8017596003126",
+   "status": 200,
+   "trovato": true,
+   "nome": "Frollini con gocce di cioccolato",
+   "marche": "Dolciando, Eurospin",
+   "quantita": "700g",
+   "negozi": "Eurospin, Eurospin Italia",
+   "marca_coincide": true,
+   "open_prices_status": null,
+   "open_prices_totale": null,
+   "open_prices_errore": "ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15)"
+  },
+  {
+   "gtin": "3017620422003",
    "status": 200,
    "trovato": true,
    "nome": "Nutella",
-   "marche": "Ferrero",
-   "quantita": "600g",
-   "negozi": "Ah",
+   "marche": "Ferrero, Nutella",
+   "quantita": "400 g e",
+   "negozi": "Aldi, Auchan, Carrefour, Casino, Intermarché, Leclerc, Lidl, Super U",
    "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 17
+   "open_prices_status": null,
+   "open_prices_totale": null,
+   "open_prices_errore": "ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15)"
   },
   {
-   "gtin": "8076809513722",
+   "gtin": "5449000000996",
    "status": 200,
    "trovato": true,
-   "nome": "Basilico",
-   "marche": "Barilla, Barilla G. e R. Fratelli SpA",
-   "quantita": "400 g",
-   "negozi": "NETTO, aldi, auchan, carrefour, carrefour-fr, coop, cora, franprix, lidl, magasins-u",
+   "nome": "Coca-Cola",
+   "marche": "COCA-COLA SERVICES SA/NV",
+   "quantita": "330 ml",
+   "negozi": "Michus Supermercados, ahorramas, carrefour, greggs, maxima, mercadona",
    "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 22
-  },
-  {
-   "gtin": "8000500435731",
-   "status": 200,
-   "trovato": true,
-   "nome": "Barretta Protein arachidi, mandorle e caramello salato",
-   "marche": "Eat Natural",
-   "quantita": "3 x 40 g",
-   "negozi": "Carrefour Market",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 11
-  },
-  {
-   "gtin": "8000500435670",
-   "status": 200,
-   "trovato": true,
-   "nome": "Protein arachidi e cioccolato fondente extra",
-   "marche": "Eat Natural",
-   "quantita": "3 x 40 g",
-   "negozi": "",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 10
-  },
-  {
-   "gtin": "8076809517706",
-   "status": 200,
-   "trovato": true,
-   "nome": "BAIOCCHI NOCCIOLA &CACAO SNACK 336g",
-   "marche": "Mulino Bianco",
-   "quantita": "336 g",
-   "negozi": "carrefour-fr, carrefour-market, conad, coop, e-leclerc, franprix, leclerc, magasins-u",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 44
-  },
-  {
-   "gtin": "8005510001525",
-   "status": 200,
-   "trovato": true,
-   "nome": "Gran fruttato 100% italienne",
-   "marche": "Monini",
-   "quantita": "75 cl",
-   "negozi": "Intermarché, Magasins U, carrefour.fr, u express",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 14
-  },
-  {
-   "gtin": "8000500269169",
-   "status": 200,
-   "trovato": true,
-   "nome": "Kinder Cards Confezione da 5",
-   "marche": "Kinder",
-   "quantita": "128 g",
-   "negozi": "Jumbo",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 45
-  },
-  {
-   "gtin": "8000500037560",
-   "status": 200,
-   "trovato": true,
-   "nome": "bueno",
-   "marche": "Kinder",
-   "quantita": "43g",
-   "negozi": "Cora",
-   "marca_coincide": true,
-   "open_prices_status": 200,
-   "open_prices_totale": 3
+   "open_prices_status": null,
+   "open_prices_totale": null,
+   "open_prices_errore": "ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15)"
   }
  ],
  "osm": {
   "Milano": {
-   "supermercati": 267,
-   "con_brand_wikidata": 195,
-   "con_brand": 198,
-   "solo_nome": 68,
-   "senza_nome": 1,
-   "top_wikidata": [
-    [
-     "Q1059636",
-     34
-    ],
-    [
-     "Q105615038",
-     32
-    ],
-    [
-     "Q151954",
-     16
-    ],
-    [
-     "Q60840755",
-     14
-    ],
-    [
-     "Q2689639",
-     13
-    ],
-    [
-     "Q284688",
-     13
-    ],
-    [
-     "Q3977979",
-     12
-    ],
-    [
-     "Q131740233",
-     8
-    ]
-   ],
-   "server": "overpass-api.de"
+   "errore": "overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError"
   },
   "Roma": {
-   "supermercati": 309,
-   "con_brand_wikidata": 171,
-   "con_brand": 182,
-   "solo_nome": 117,
-   "senza_nome": 11,
-   "top_wikidata": [
-    [
-     "Q3992174",
-     25
-    ],
-    [
-     "Q639075",
-     22
-    ],
-    [
-     "Q114567803",
-     18
-    ],
-    [
-     "Q105615038",
-     17
-    ],
-    [
-     "Q284688",
-     10
-    ],
-    [
-     "Q2689639",
-     8
-    ],
-    [
-     "Q57543102",
-     8
-    ],
-    [
-     "Q217599",
-     8
-    ]
-   ],
-   "server": "overpass-api.de"
+   "errore": "overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError"
   },
   "Napoli": {
-   "supermercati": 99,
-   "con_brand_wikidata": 44,
-   "con_brand": 45,
-   "solo_nome": 46,
-   "senza_nome": 8,
-   "top_wikidata": [
-    [
-     "Q639075",
-     11
-    ],
-    [
-     "Q65127915",
-     10
-    ],
-    [
-     "Q3992174",
-     4
-    ],
-    [
-     "Q57543102",
-     3
-    ],
-    [
-     "Q3696429",
-     2
-    ],
-    [
-     "Q3841263",
-     2
-    ],
-    [
-     "Q3977979",
-     2
-    ],
-    [
-     "Q60840755",
-     2
-    ]
-   ],
-   "server": "overpass-api.de"
+   "errore": "overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError"
   }
  },
  "siti": [
@@ -351,8 +197,8 @@
    },
    "prodotti": [
     {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
+     "gtin": "8008490000021",
+     "brand": "Uliveto",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -369,8 +215,8 @@
      }
     },
     {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
+     "gtin": "8020141800002",
+     "brand": "Sant'Anna",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -387,62 +233,8 @@
      }
     },
     {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
+     "gtin": "3017620422003",
+     "brand": "Nutella",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -516,115 +308,11 @@
    "base": "https://www.carrefour.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 1
+    "status": 403,
+    "nota": "HTTP 403: tutto vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": false,
-   "sitemap_probe": {
-    "sitemap": "https://www.carrefour.it/sitemap_index.xml",
-    "sotto_sitemap": "https://www.carrefour.it/sitemap_0-product.xml",
-    "url_prodotto_trovati": 11431,
-    "pagine": [
-     {
-      "url": "https://www.carrefour.it/p/acqua-minerale-alpe-guizza-naturale-6-x-2l/8001620004555.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Acqua naturale online con consegna a domicilio | Carrefour"
-     },
-     {
-      "url": "https://www.carrefour.it/p/lego-city-60400-go-kart-e-piloti-modellini-da-costruire-di-mini-go-kart-da-corsa-veicoli-giocattolo-per-bambini-di-5--anni/5702017566733.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {
-       "5702017566733": "text"
-      },
-      "prezzi": [
-       [
-        9.9,
-        "EUR"
-       ]
-      ],
-      "titolo": "LEGO City 60400 Go-Kart e Piloti, Modellini da Costruire di Mini Go Kart da Cors"
-     },
-     {
-      "url": "https://www.carrefour.it/p/veuve-clicquot-champagne-brut-astuccio-1500ml/3049614230783.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        120.0,
-        "EUR"
-       ]
-      ],
-      "titolo": "Veuve Clicquot Champagne Brut Astuccio 1500ml"
-     }
-    ],
-    "pagine_con_gtin": 1,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 2,
-    "pagine_con_codice_e_prezzo": 1,
-    "esito": "codice_e_prezzo"
-   },
-   "ricerca": {
-    "url": "https://www.carrefour.it/search",
-    "parametro": "q"
-   },
-   "prodotti": [
-    {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    },
-    {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    },
-    {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "outcome": "robots_vieta_ricerca"
-     }
-    }
-   ],
-   "esito": "robots_vieta_ricerca",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "ecommerce"
   },
   {
@@ -703,10 +391,10 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.coopfirenze.it/sitemap.xml",
-    "url_prodotto_trovati": 987,
+    "url_prodotto_trovati": 998,
     "pagine": [
      {
-      "url": "https://www.coopfirenze.it/eventi-e-progetti/eventi/-la-stamperia-d-arte----l-iniziativa--arti---mestieri-lab-2026--",
+      "url": "https://www.coopfirenze.it/eventi-e-progetti/eventi/assaggia-i-nostri-prodotti-e-dacci-la-tua-opinione-e-l-occasione27",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -714,7 +402,7 @@
       "titolo": "Imposta il tuo negozio preferito"
      },
      {
-      "url": "https://www.coopfirenze.it/negozi-e-promo/offerte-e-volantini/i-tesori-dell-agricoltura-toscana",
+      "url": "https://www.coopfirenze.it/negozi-e-promo/offerte-e-volantini/tortelli-di-baccala",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -722,7 +410,7 @@
       "titolo": "Imposta il tuo negozio preferito"
      },
      {
-      "url": "https://www.coopfirenze.it/news-e-media/comunicati-stampa/al-coop-fi-di-borgo-san-lorenzo-parte-la-raccolta-di-bottiglie-p",
+      "url": "https://www.coopfirenze.it/news-e-media/comunicati-stampa/insieme-per-la-salute-del-territorio2",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -768,12 +456,11 @@
    "base": "https://www.tigros.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 1
+    "status": 403,
+    "nota": "HTTP 403: tutto vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "esito": "bloccato",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "ecommerce"
   },
   {
@@ -944,6 +631,14 @@
     "url_prodotto_trovati": 7,
     "pagine": [
      {
+      "url": "https://www.unes.it/it/prodotti/amarsi-e-piacersi",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [],
+      "titolo": "Amarsi è Piacersi: Prodotti per ogni Esigenza | Unes"
+     },
+     {
       "url": "https://www.unes.it/it/prodotti/il-viaggiator-goloso",
       "status": 200,
       "bloccata": false,
@@ -958,14 +653,10 @@
       "gtin": {},
       "prezzi": [],
       "titolo": "U!: Prodotti di qualità a prezzi convenienti | Unes"
-     },
-     {
-      "url": "https://www.unes.it/template/dettaglio-punto-vendita",
-      "esito": "robots_vieta"
      }
     ],
     "pagine_con_gtin": 0,
-    "pagine_lette": 1,
+    "pagine_lette": 2,
     "pagine_con_prezzo": 0,
     "pagine_con_codice_e_prezzo": 0,
     "esito": "ne_codice_ne_prezzo"
@@ -978,11 +669,18 @@
    "base": "https://www.multicedi.it/",
    "in_registro": true,
    "robots": {
-    "status": null,
-    "nota": "non leggibile (SSLError: HTTPSConnectionPool(host='www.multicedi.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VER): per prudenza vietato",
+    "status": 200,
+    "nota": "ok",
     "sitemap_dichiarate": 0
    },
-   "esito": "bloccato_waf_o_robots_illeggibile",
+   "home_status": 200,
+   "js_shell": false,
+   "sitemap_probe": {
+    "sitemap": "https://www.multicedi.it/sitemap.xml",
+    "esito": "sitemap_non_leggibile",
+    "status": 200
+   },
+   "esito": "nessun_form_ricerca",
    "kind": "ecommerce"
   },
   {
@@ -1078,8 +776,8 @@
    },
    "prodotti": [
     {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
+     "gtin": "8008490000021",
+     "brand": "Uliveto",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -1096,8 +794,8 @@
      }
     },
     {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
+     "gtin": "8020141800002",
+     "brand": "Sant'Anna",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -1114,43 +812,8 @@
      }
     },
     {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 1,
-      "scheda_url": "https://todisacasa.it/prodotto/ferrero-nutella-biscuits-1320177",
-      "scheda_status": 200,
-      "scheda_esito": "confirmed_text",
-      "scheda_elenco": true,
-      "scheda_titolo": "Nutella Biscuits",
-      "identita_titolo_ok": false,
-      "outcome": "codice_text"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
+     "gtin": "3017620422003",
+     "brand": "Nutella",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -1163,35 +826,17 @@
       "status": 200,
       "codice_nei_risultati": "absent",
       "candidati": 2,
-      "scheda_url": "https://todisacasa.it/prodotto/ferrero-nutella-biscuits-1320177",
+      "scheda_url": "https://todisacasa.it/prodotto/nutella-nutella-plant-based-1918046",
       "scheda_status": 200,
       "scheda_esito": "absent",
       "scheda_elenco": false,
-      "scheda_titolo": "Nutella Biscuits",
+      "scheda_titolo": "Nutella plant-based",
       "identita_titolo_ok": true,
       "outcome": "scheda_senza_codice"
      }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
     }
    ],
-   "esito": "codice_text",
+   "esito": "scheda_senza_codice",
    "kind": "ecommerce"
   },
   {
@@ -1298,184 +943,11 @@
    "base": "https://www.emigross.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 1
+    "status": 202,
+    "nota": "non leggibile (202): per prudenza vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": false,
-   "sitemap_probe": {
-    "sitemap": "https://emigross.it/sitemap_index.xml",
-    "sotto_sitemap": "https://emigross.it/product-sitemap.xml",
-    "url_prodotto_trovati": 1000,
-    "pagine": [
-     {
-      "url": "https://emigross.it/prodotto/casa-della-piada-la-sogliata-olio-extravergine-di-oliva-4-piadine-100-g/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        0.99,
-        "EUR"
-       ]
-      ],
-      "titolo": "Casa della Piada la Sogliata Olio Extravergine di Oliva 4 Piadine 100 g - Emigro"
-     },
-     {
-      "url": "https://emigross.it/prodotto/lemonsoda-x-6-12-l/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        3.29,
-        "EUR"
-       ]
-      ],
-      "titolo": "Lemonsoda x 6 - 1,2 L - Emigross"
-     },
-     {
-      "url": "https://emigross.it/prodotto/mellin-nasello-e-verdure-100-naturale-omogeneizzato-2-x-80-g/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        2.09,
-        "EUR"
-       ]
-      ],
-      "titolo": "Mellin Nasello e Verdure 100% Naturale Omogeneizzato 2 x 80 g - Emigross"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 3,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "solo_prezzo"
-   },
-   "ricerca": {
-    "url": "https://emigross.it/",
-    "parametro": "s"
-   },
-   "prodotti": [
-    {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 2,
-      "scheda_url": "https://emigross.it/prodotto/barilla-sugo-basilico-100-pomodoro-e-basilico-italiani-condimento-per-pasta-400g/",
-      "scheda_status": 200,
-      "scheda_esito": "absent",
-      "scheda_elenco": false,
-      "scheda_titolo": "Barilla Sugo Basilico 100% Pomodoro e Basilico Italiani 400 g - Emigross",
-      "identita_titolo_ok": true,
-      "outcome": "scheda_senza_codice"
-     }
-    }
-   ],
-   "esito": "scheda_senza_codice",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "ecommerce"
   },
   {
@@ -1483,283 +955,11 @@
    "base": "https://www.prezzemoloevitale.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 3
+    "status": 403,
+    "nota": "HTTP 403: tutto vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": false,
-   "sitemap_probe": {
-    "sitemap": "https://www.prezzemoloevitale.it/media/sitemap/stemap_www_it_category.xml",
-    "url_prodotto_trovati": 430,
-    "pagine": [
-     {
-      "url": "https://www.prezzemoloevitale.it/it/prodotti/casa-persona-animali/igiene-cura-persona/cura-dei-capelli/shampoo.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {
-       "8015700162752": "structured",
-       "8015700162851": "structured",
-       "8720181781094": "structured",
-       "3600524194543": "structured",
-       "8720181781100": "structured",
-       "8720181781063": "structured",
-       "3600524195250": "structured",
-       "8700216528962": "structured",
-       "8700216528795": "structured",
-       "8700216307307": "structured",
-       "8700216307444": "structured",
-       "8700216307321": "structured",
-       "8700216305952": "structured",
-       "8700216307390": "structured",
-       "3600542159623": "structured",
-       "8700216307765": "structured",
-       "3600542543415": "structured",
-       "3600524194512": "structured",
-       "8720182541338": "structured",
-       "8720182541352": "structured",
-       "8720182541345": "structured",
-       "3600524194437": "structured",
-       "8009740905806": "structured",
-       "8700216421102": "structured",
-       "8700216528771": "structured",
-       "8700216504218": "structured",
-       "8700216502870": "structured",
-       "8700216530286": "structured",
-       "8700216504225": "structured",
-       "8700216528870": "structured"
-      },
-      "prezzi": [
-       [
-        2.69,
-        "EUR"
-       ],
-       [
-        3.29,
-        "EUR"
-       ],
-       [
-        3.49,
-        "EUR"
-       ],
-       [
-        3.99,
-        "EUR"
-       ],
-       [
-        2.99,
-        "EUR"
-       ],
-       [
-        2.49,
-        "EUR"
-       ]
-      ],
-      "titolo": "Shampoo - Cura dei capelli - Igiene e persona - Casa, persona e animali - Prodot"
-     },
-     {
-      "url": "https://www.prezzemoloevitale.it/it/prodotti/ispirami/vegan/dispensa/pane-sostituti-e-barrette.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {
-       "8012678030267": "structured",
-       "8012678030250": "structured",
-       "8003712011304": "structured",
-       "8003712011298": "structured",
-       "8003712011274": "structured",
-       "8003712008656": "structured",
-       "8016323222434": "structured",
-       "8016323222175": "structured",
-       "8003712010758": "structured",
-       "8003712008663": "structured",
-       "8003712007635": "structured",
-       "8003712005891": "structured",
-       "8003712009516": "structured",
-       "8003712008694": "structured",
-       "8003712007284": "structured",
-       "8003712007260": "structured",
-       "8003712010079": "structured",
-       "8008698011683": "structured",
-       "8002859150228": "structured",
-       "8003712010741": "structured",
-       "4000446001025": "structured",
-       "8002590042752": "structured",
-       "4000358092487": "structured",
-       "8001860258633": "structured",
-       "8001860259869": "structured",
-       "8001860355028": "structured"
-      },
-      "prezzi": [
-       [
-        2.79,
-        "EUR"
-       ],
-       [
-        2.29,
-        "EUR"
-       ],
-       [
-        3.49,
-        "EUR"
-       ],
-       [
-        3.99,
-        "EUR"
-       ],
-       [
-        4.99,
-        "EUR"
-       ],
-       [
-        4.19,
-        "EUR"
-       ],
-       [
-        1.49,
-        "EUR"
-       ],
-       [
-        1.99,
-        "EUR"
-       ],
-       [
-        1.89,
-        "EUR"
-       ],
-       [
-        2.39,
-        "EUR"
-       ],
-       [
-        2.49,
-        "EUR"
-       ],
-       [
-        4.69,
-        "EUR"
-       ],
-       [
-        2.19,
-        "EUR"
-       ]
-      ],
-      "titolo": "Pane, sostituti e barrette - Dispensa - Vegan - Ispirami - Prodotti Spesa online"
-     },
-     {
-      "url": "https://www.prezzemoloevitale.it/it/prodotti/salumi-latticini/latte-burro-yogurt/latte-e-bevande-vegetali/latte-fresco.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {
-       "8001790444120": "structured",
-       "8001790444137": "structured",
-       "8000130531025": "structured",
-       "8000130531018": "structured",
-       "8002580323854": "structured",
-       "8002580323601": "structured",
-       "8002670165388": "structured",
-       "8002670165395": "structured",
-       "8002670163179": "structured",
-       "8024927000280": "structured",
-       "8024927000297": "structured"
-      },
-      "prezzi": [
-       [
-        2.59,
-        "EUR"
-       ],
-       [
-        2.15,
-        "EUR"
-       ],
-       [
-        1.69,
-        "EUR"
-       ],
-       [
-        2.19,
-        "EUR"
-       ],
-       [
-        1.99,
-        "EUR"
-       ]
-      ],
-      "titolo": "Latte fresco - Latte e bevande vegetali - Latte, burro e yogurt - Salumi e latti"
-     }
-    ],
-    "pagine_con_gtin": 3,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 3,
-    "pagine_con_codice_e_prezzo": 3,
-    "esito": "codice_e_prezzo"
-   },
-   "ricerca": {
-    "url": "https://www.prezzemoloevitale.it/it/catalogsearch/result/",
-    "parametro": "q"
-   },
-   "prodotti": [
-    {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    },
-    {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    },
-    {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 403,
-      "outcome": "bloccato",
-      "error": null
-     }
-    }
-   ],
-   "esito": "bloccato",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "ecommerce"
   },
   {
@@ -1779,7 +979,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.ctsspesaonline.it/product/misura-privolat-bisc-g-400",
+      "url": "https://www.ctsspesaonline.it/product/gentilini-biscotti-novellini-g-250",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1787,7 +987,7 @@
       "titolo": "cts"
      },
      {
-      "url": "https://www.ctsspesaonline.it/product/morato-spuntinelle-classiche-250-g",
+      "url": "https://www.ctsspesaonline.it/product/gillette-mach-3-radigetta-x3",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1795,7 +995,7 @@
       "titolo": "cts"
      },
      {
-      "url": "https://www.ctsspesaonline.it/product/powerade-citrus-50-cl",
+      "url": "https://www.ctsspesaonline.it/product/maggi-20-dadi-g-200",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1829,7 +1029,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.pimspesaonline.it/product/misura-privolat-bisc-g-400",
+      "url": "https://www.pimspesaonline.it/product/gentilini-biscotti-novellini-g-250",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1837,7 +1037,7 @@
       "titolo": "pim"
      },
      {
-      "url": "https://www.pimspesaonline.it/product/morato-spuntinelle-classiche-250-g",
+      "url": "https://www.pimspesaonline.it/product/gillette-mach-3-radigetta-x3",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1845,7 +1045,7 @@
       "titolo": "pim"
      },
      {
-      "url": "https://www.pimspesaonline.it/product/powerade-citrus-50-cl",
+      "url": "https://www.pimspesaonline.it/product/maggi-20-dadi-g-200",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1898,7 +1098,7 @@
     "url_prodotto_trovati": 1500,
     "pagine": [
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/misura-privolat-bisc-g-400",
+      "url": "https://www.ipertriscountspesaonline.it/product/gentilini-biscotti-novellini-g-250",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1906,7 +1106,7 @@
       "titolo": "ipertriscount"
      },
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/morato-spuntinelle-classiche-250-g",
+      "url": "https://www.ipertriscountspesaonline.it/product/gillette-mach-3-radigetta-x3",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1914,7 +1114,7 @@
       "titolo": "ipertriscount"
      },
      {
-      "url": "https://www.ipertriscountspesaonline.it/product/powerade-citrus-50-cl",
+      "url": "https://www.ipertriscountspesaonline.it/product/maggi-20-dadi-g-200",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -1936,49 +1136,11 @@
    "base": "https://www.basko.it/",
    "in_registro": true,
    "robots": {
-    "status": 404,
-    "nota": "HTTP 404: nessun robots.txt",
+    "status": 403,
+    "nota": "HTTP 403: tutto vietato",
     "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": true,
-   "sitemap_probe": {
-    "sitemap": "https://www.basko.it/sitemap.xml",
-    "sotto_sitemap": "https://www.basko.it/product1.xml",
-    "url_prodotto_trovati": 1500,
-    "pagine": [
-     {
-      "url": "https://www.basko.it/product/bonbons-malizia-fajitas-kit-500-gr",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "basko-spesa-online"
-     },
-     {
-      "url": "https://www.basko.it/product/insalata-songino-80-gr",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "basko-spesa-online"
-     },
-     {
-      "url": "https://www.basko.it/product/misura-fibrextra-biscotti-integrali-330-gr-senza-olio-di-palma",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "basko-spesa-online"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
-   },
-   "esito": "js_senza_form_ricerca",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "accesso"
   },
   {
@@ -2003,8 +1165,8 @@
    },
    "prodotti": [
     {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
+     "gtin": "8008490000021",
+     "brand": "Uliveto",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -2021,8 +1183,8 @@
      }
     },
     {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
+     "gtin": "8020141800002",
+     "brand": "Sant'Anna",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -2039,62 +1201,8 @@
      }
     },
     {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
+     "gtin": "3017620422003",
+     "brand": "Nutella",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -2133,161 +1241,16 @@
    "robots": {
     "status": 200,
     "nota": "ok",
-    "sitemap_dichiarate": 1
+    "sitemap_dichiarate": 0
    },
    "home_status": 200,
    "js_shell": false,
    "sitemap_probe": {
-    "sitemap": "https://www.supermercatidem.com/sitemap_index.xml",
-    "sotto_sitemap": "https://www.supermercatidem.com/post-sitemap.xml",
-    "url_prodotto_trovati": 107,
-    "pagine": [
-     {
-      "url": "https://www.supermercatidem.com/crostini-di-polenta-con-gorgonzola-e-pere/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Crostini di polenta con gorgonzola e pere - Supermercati DEM"
-     },
-     {
-      "url": "https://www.supermercatidem.com/dem-supermercati-a-marino-al-fianco-del-territorio-con-il-pulmino-amico/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Dem Supermercati a Marino: al fianco del territorio con il \"Pulmino Amico\" - Sup"
-     },
-     {
-      "url": "https://www.supermercatidem.com/insieme-per-peter-pan-unisciti-a-noi/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Insieme per Peter Pan! Unisciti a noi! - Supermercati DEM"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
+    "sitemap": "https://www.supermercatidem.com/sitemap.xml",
+    "esito": "sitemap_non_leggibile",
+    "status": 200
    },
-   "ricerca": {
-    "url": "https://www.supermercatidem.com/",
-    "parametro": "s"
-   },
-   "prodotti": [
-    {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_embedded_json",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    }
-   ],
-   "esito": "nessun_candidato",
+   "esito": "nessun_form_ricerca",
    "kind": "accesso"
   },
   {
@@ -2314,163 +1277,11 @@
    "base": "https://www.siconte.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 1
+    "status": 202,
+    "nota": "non leggibile (202): per prudenza vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": false,
-   "sitemap_probe": {
-    "sitemap": "https://www.siconte.it/sitemap_index.xml",
-    "sotto_sitemap": "https://www.siconte.it/curiosity-sitemap.xml",
-    "url_prodotto_trovati": 106,
-    "pagine": [
-     {
-      "url": "https://www.siconte.it/curiosity/cubetti-latte-congelato-antispreco/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Cubetti di latte congelato: l’idea antispreco perfetta"
-     },
-     {
-      "url": "https://www.siconte.it/curiosity/questioni-di-un-certo-peso/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Questioni di un certo peso - Si con te"
-     },
-     {
-      "url": "https://www.siconte.it/curiosity/viaggio-in-cucina-pinxtos-con-tortilla-di-patate-pesto-alla-genovese-e-pachino/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Viaggio in Cucina: Pinxtos con tortilla di patate, pesto alla genovese e Pachino"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
-   },
-   "ricerca": {
-    "url": "https://www.siconte.it/",
-    "parametro": "s"
-   },
-   "prodotti": [
-    {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    }
-   ],
-   "esito": "nessun_candidato",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "accesso"
   },
   {
@@ -2480,37 +1291,14 @@
    "robots": {
     "status": 200,
     "nota": "ok",
-    "sitemap_dichiarate": 1
+    "sitemap_dichiarate": 0
    },
    "home_status": 200,
    "js_shell": false,
    "sitemap_probe": {
-    "sitemap": "https://www.supermercatidok.it/sitemap_index.xml",
-    "sotto_sitemap": "https://www.supermercatidok.it/page-sitemap.xml",
-    "url_prodotto_trovati": 2,
-    "pagine": [
-     {
-      "url": "https://www.supermercatidok.it/dettaglio-ordine-gift-card/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Home Supermercati Dok - Supermercati DOK"
-     },
-     {
-      "url": "https://www.supermercatidok.it/dettaglio-volantini/",
-      "status": 404,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Pagina non trovata"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 1,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
+    "sitemap": "https://www.supermercatidok.it/sitemap.xml",
+    "esito": "sitemap_non_leggibile",
+    "status": 200
    },
    "esito": "nessun_form_ricerca",
    "kind": "accesso"
@@ -2639,11 +1427,49 @@
    "base": "https://www.dambros.it/",
    "in_registro": true,
    "robots": {
-    "status": 403,
-    "nota": "HTTP 403: tutto vietato",
-    "sitemap_dichiarate": 0
+    "status": 200,
+    "nota": "ok",
+    "sitemap_dichiarate": 1
    },
-   "esito": "bloccato_waf_o_robots_illeggibile",
+   "home_status": 200,
+   "js_shell": false,
+   "sitemap_probe": {
+    "sitemap": "https://dambros.it/sitemap_index.xml",
+    "sotto_sitemap": "https://dambros.it/page-sitemap.xml",
+    "url_prodotto_trovati": 31,
+    "pagine": [
+     {
+      "url": "https://dambros.it/catering-dasporto/",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [],
+      "titolo": "Catering d'asporto - D'Ambros Ipermercato"
+     },
+     {
+      "url": "https://dambros.it/privacy/informativa-form-contattaci/",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [],
+      "titolo": "Informativa form contattaci - D'Ambros Ipermercato"
+     },
+     {
+      "url": "https://dambros.it/scuola/",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [],
+      "titolo": "Scuola - D'Ambros Ipermercato"
+     }
+    ],
+    "pagine_con_gtin": 0,
+    "pagine_lette": 3,
+    "pagine_con_prezzo": 0,
+    "pagine_con_codice_e_prezzo": 0,
+    "esito": "ne_codice_ne_prezzo"
+   },
+   "esito": "nessun_form_ricerca",
    "kind": "ecommerce"
   },
   {
@@ -2679,8 +1505,7 @@
    "sitemap_probe": {
     "sitemap": "https://www.cosicomodo.it/sitemap.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "cosicomodo"
@@ -2699,8 +1524,7 @@
    "sitemap_probe": {
     "sitemap": "https://www.cosicomodo.it/sitemap.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "cosicomodo"
@@ -2788,23 +1612,23 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.supermercatipan.it/sitemap.xml",
-    "url_prodotto_trovati": 1329,
+    "url_prodotto_trovati": 1326,
     "pagine": [
      {
-      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/altre-ricette/brunch_un_po-_pranzo_un_po-_colazione",
+      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/altre-ricette/carne_bianca_d-eccellenza_le_cotture",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Brunch: un po' pranzo, un po' colazione"
+      "titolo": "Carne bianca d'eccellenza: le cotture"
      },
      {
-      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/ricette/i-vini/campania-bianchi-e-rossi-divini",
+      "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-articolo/trucchetti-e-ispirazioni/vivere-responsabilmente/souvenir-da-mare-e-monti",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Campania, bianchi e rossi divini"
+      "titolo": "SOUVENIR da mare e monti"
      },
      {
       "url": "https://www.supermercatipan.it/spesa-e-famiglia/dettaglio-ricetta/ricette/ricette-per-le-feste/pandoro-soft",
@@ -2919,8 +1743,7 @@
     "sitemap": "https://it.everli.com/it_everli_com_it_sitemap.xml",
     "sotto_sitemap": "https://it.everli.com/sitemap_it.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "everli"
@@ -2940,8 +1763,7 @@
     "sitemap": "https://it.everli.com/it_everli_com_it_sitemap.xml",
     "sotto_sitemap": "https://it.everli.com/sitemap_it.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "everli"
@@ -2961,8 +1783,7 @@
     "sitemap": "https://it.everli.com/it_everli_com_it_sitemap.xml",
     "sotto_sitemap": "https://it.everli.com/sitemap_it.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "everli"
@@ -2982,8 +1803,7 @@
     "sitemap": "https://it.everli.com/it_everli_com_it_sitemap.xml",
     "sotto_sitemap": "https://it.everli.com/sitemap_it.xml",
     "url_prodotto_trovati": 0,
-    "esito": "nessuna_scheda_in_sitemap",
-    "condiviso": true
+    "esito": "nessuna_scheda_in_sitemap"
    },
    "esito": "nessun_form_ricerca",
    "kind": "everli"
@@ -2993,48 +1813,11 @@
    "base": "https://www.naturasi.it/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
-    "sitemap_dichiarate": 11
+    "status": 403,
+    "nota": "HTTP 403: tutto vietato",
+    "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": true,
-   "sitemap_probe": {
-    "sitemap": "https://www.naturasi.it/category.xml",
-    "url_prodotto_trovati": 29,
-    "pagine": [
-     {
-      "url": "https://www.naturasi.it/cura-della-casa/prodotti-per-il-bucato",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "NaturaSì"
-     },
-     {
-      "url": "https://www.naturasi.it/dettaglio-volantino-new",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "NaturaSì"
-     },
-     {
-      "url": "https://www.naturasi.it/prodotti-richiamati",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "NaturaSì"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
-   },
-   "esito": "js_senza_form_ricerca",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "specialista"
   },
   {
@@ -3051,10 +1834,36 @@
    "sitemap_probe": {
     "sitemap": "https://www.eataly.it/sitemap_index.xml",
     "sotto_sitemap": "https://www.eataly.it/sitemap_0-product.xml",
-    "url_prodotto_trovati": 1709,
+    "url_prodotto_trovati": 1744,
     "pagine": [
      {
-      "url": "https://www.eataly.it/p/la-pizza-fatta-in-casa-2005486972521.html",
+      "url": "https://www.eataly.it/p/busiate-100--grano-italiano-EAT1_00636679.html",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [
+       [
+        6.9,
+        "EUR"
+       ]
+      ],
+      "titolo": "Busiate 100% Grano Italiano 500 g"
+     },
+     {
+      "url": "https://www.eataly.it/p/cornflakes-EAT1_00081668.html",
+      "status": 200,
+      "bloccata": false,
+      "gtin": {},
+      "prezzi": [
+       [
+        3.3,
+        "EUR"
+       ]
+      ],
+      "titolo": "Cornflakes Fuchs 300 g"
+     },
+     {
+      "url": "https://www.eataly.it/p/lunch-box-%3A-idee-da-portare-2005535132569.html",
       "status": 200,
       "bloccata": false,
       "gtin": {},
@@ -3064,33 +1873,7 @@
         "EUR"
        ]
       ],
-      "titolo": "LA PIZZA FATTA IN CASA | Eataly"
-     },
-     {
-      "url": "https://www.eataly.it/p/parmigiano-reggiano-33-mesi-EAT1_00636772.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        18.5,
-        "EUR"
-       ]
-      ],
-      "titolo": "Parmigiano Reggiano 33 Mesi 300g | Eataly"
-     },
-     {
-      "url": "https://www.eataly.it/p/pesto-alla-trapanese-EAT1_00093997.html",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [
-       [
-        7.9,
-        "EUR"
-       ]
-      ],
-      "titolo": "Pesto alla Trapanese Alicos 190 g"
+      "titolo": "LUNCH BOX : IDEE DA PORTARE | Eataly"
      }
     ],
     "pagine_con_gtin": 0,
@@ -3115,7 +1898,7 @@
    "js_shell": false,
    "sitemap_probe": {
     "sitemap": "https://www.aldi.it/sitemap.xml",
-    "url_prodotto_trovati": 492,
+    "url_prodotto_trovati": 493,
     "pagine": [
      {
       "url": "https://www.aldi.it/il-mondo-aldi/rubriche/consigli-in-cucina/come-apparecchiare-la-tavola/idee-per-apparecchiare-la-tavola-in-maniera-elegante",
@@ -3134,12 +1917,12 @@
       "titolo": "Torta ai mandarini rovesciata"
      },
      {
-      "url": "https://www.aldi.it/servizi-aldi/volantino-su-whatsapp",
+      "url": "https://www.aldi.it/servizi-aldi/gift-card",
       "status": 200,
       "bloccata": false,
       "gtin": {},
       "prezzi": [],
-      "titolo": "Volantino su WhatsApp"
+      "titolo": "Gift card"
      }
     ],
     "pagine_con_gtin": 0,
@@ -3165,43 +1948,53 @@
    "sitemap_probe": {
     "sitemap": "https://www.lidl.it/static/sitemap.xml",
     "sotto_sitemap": "https://www.lidl.it/p/export/IT/it/product_sitemap.xml.gz",
-    "url_prodotto_trovati": 498,
+    "url_prodotto_trovati": 311,
     "pagine": [
      {
-      "url": "https://www.lidl.it/p/parkside-sollevatore-a-ventosa-ricaricabile/p11043577",
+      "url": "https://www.lidl.it/p/latteria-panna-da-cucina-xxl/p11141491",
       "status": 200,
       "bloccata": false,
-      "gtin": {
-       "4054599423715": "structured"
-      },
+      "gtin": {},
       "prezzi": [
        [
-        24.99,
+        1.69,
         "EUR"
        ]
       ],
-      "titolo": "Parkside | Sollevatore a ventosa ricaricabile - Lidl"
+      "titolo": "LATTERIA | Panna da cucina XXL - Lidl"
      },
      {
-      "url": "https://www.lidl.it/p/pomodori-ciliegino-pachino-igp/p11151084",
+      "url": "https://www.lidl.it/p/let-s-have-a-party-tortilla-chips-xxl/p11041489",
       "status": 200,
       "bloccata": false,
       "gtin": {},
-      "prezzi": [],
-      "titolo": "Pomodori ciliegino Pachino IGP - Lidl"
+      "prezzi": [
+       [
+        1.39,
+        "EUR"
+       ]
+      ],
+      "titolo": "LET'S HAVE A PARTY! | Tortilla chips XXL - Lidl"
      },
      {
-      "url": "https://www.lidl.it/p/snack-day-patatine-grigliate/p11140268",
+      "url": "https://www.lidl.it/p/sansevieria/p11258589",
       "status": 200,
       "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Snack Day | Patatine grigliate - Lidl"
+      "gtin": {
+       "4335619207509": "structured"
+      },
+      "prezzi": [
+       [
+        7.99,
+        "EUR"
+       ]
+      ],
+      "titolo": "Sansevieria - Lidl"
      }
     ],
     "pagine_con_gtin": 1,
     "pagine_lette": 3,
-    "pagine_con_prezzo": 1,
+    "pagine_con_prezzo": 3,
     "pagine_con_codice_e_prezzo": 1,
     "esito": "codice_e_prezzo"
    },
@@ -3213,41 +2006,11 @@
    "base": "https://www.d-piu.com/",
    "in_registro": true,
    "robots": {
-    "status": 200,
-    "nota": "ok",
+    "status": 202,
+    "nota": "non leggibile (202): per prudenza vietato",
     "sitemap_dichiarate": 0
    },
-   "home_status": 200,
-   "js_shell": false,
-   "sitemap_probe": {
-    "sitemap": "https://www.d-piu.com/sitemap.xml",
-    "sotto_sitemap": "https://www.d-piu.com/copertina-volantini-sitemap.xml",
-    "url_prodotto_trovati": 2,
-    "pagine": [
-     {
-      "url": "https://www.d-piu.com/copertina-volantini/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Archivi Copertina volantini diretti - DPiù"
-     },
-     {
-      "url": "https://www.d-piu.com/copertina-volantini/copertina-p-v-diretti-volantini/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Copertina p.v. diretti volantini"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 2,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
-   },
-   "esito": "nessun_form_ricerca",
+   "esito": "bloccato_waf_o_robots_illeggibile",
    "kind": "informativo"
   },
   {
@@ -3257,45 +2020,14 @@
    "robots": {
     "status": 200,
     "nota": "ok",
-    "sitemap_dichiarate": 1
+    "sitemap_dichiarate": 0
    },
    "home_status": 200,
    "js_shell": false,
    "sitemap_probe": {
-    "sitemap": "https://www.mdspa.it/sitemap_index.xml",
-    "sotto_sitemap": "https://www.mdspa.it/post-sitemap.xml",
-    "url_prodotto_trovati": 70,
-    "pagine": [
-     {
-      "url": "https://www.mdspa.it/md-dona-prodotti-ancora-buoni-ma-non-idonei-alla-vendita/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "MD dona prodotti ancora buoni ma non idonei alla vendita • MD"
-     },
-     {
-      "url": "https://www.mdspa.it/md-e-uno-dei-best-employers-2026-ditalia/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "Da sei anni tra i migliori d’Italia, diamo valore alle nostre persone • MD"
-     },
-     {
-      "url": "https://www.mdspa.it/md-e-vicina-allo-sport/",
-      "status": 200,
-      "bloccata": false,
-      "gtin": {},
-      "prezzi": [],
-      "titolo": "MD Title Sponsor dei Campionati Italiani di Scherma 2021 • MD"
-     }
-    ],
-    "pagine_con_gtin": 0,
-    "pagine_lette": 3,
-    "pagine_con_prezzo": 0,
-    "pagine_con_codice_e_prezzo": 0,
-    "esito": "ne_codice_ne_prezzo"
+    "sitemap": "https://www.mdspa.it/sitemap.xml",
+    "esito": "sitemap_non_leggibile",
+    "status": 200
    },
    "esito": "nessun_form_ricerca",
    "kind": "informativo"
@@ -3377,8 +2109,8 @@
    },
    "prodotti": [
     {
-     "gtin": "8076809523547",
-     "brand": "Barilla",
+     "gtin": "8008490000021",
+     "brand": "Uliveto",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -3395,8 +2127,8 @@
      }
     },
     {
-     "gtin": "8000500426494",
-     "brand": "Ferrero",
+     "gtin": "8020141800002",
+     "brand": "Sant'Anna",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -3413,62 +2145,8 @@
      }
     },
     {
-     "gtin": "8000500310427",
-     "brand": "Ferrero Technical Services Srl",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8002270014901",
-     "brand": "San Pellegrino",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8000500179864",
-     "brand": "Ferrero",
-     "per_codice": {
-      "term": "codice",
-      "status": 200,
-      "codice_nei_risultati": "confirmed_text",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     },
-     "per_nome": {
-      "term": "nome",
-      "status": 200,
-      "codice_nei_risultati": "absent",
-      "candidati": 0,
-      "outcome": "nessun_candidato"
-     }
-    },
-    {
-     "gtin": "8076809513722",
-     "brand": "Barilla",
+     "gtin": "3017620422003",
+     "brand": "Nutella",
      "per_codice": {
       "term": "codice",
       "status": 200,
@@ -3551,5 +2229,5 @@
    "kind": "ecommerce"
   }
  ],
- "richieste": 388
+ "richieste": 285
 }
