@@ -15,8 +15,8 @@ Iper — IperDrive: senza_ricerca
 CRAI — CraiGO: bloccato
 Sigma Online: bloccato
 Unes / U2 / il Viaggiator Goloso: senza_ricerca
-Decò a Casa — Multicedi: senza_ricerca
-Dodecà: senza_ricerca
+Decò a Casa — Multicedi: bloccato
+Dodecà: bloccato
 Todis a Casa: usabile
 Despar a Casa: senza_ricerca
 Nonna Isa Shop: senza_ricerca
@@ -36,7 +36,7 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: senza_ricerca
+D’Ambros: bloccato
 Mercatò: senza_ricerca
 Il Gigante: senza_ricerca
 Emisfero: senza_ricerca
@@ -74,4 +74,4 @@ Zaino Food: usabile
 IMA SpA: ricerca_post
 Conad — spesa online: senza_ricerca
 Esselunga — spesa online: senza_ricerca
-{'usabile': 14, 'senza_ricerca': 43, 'bloccato': 14, 'js_senza_ricerca': 4, 'ricerca_post': 1}
+{'usabile': 14, 'senza_ricerca': 40, 'bloccato': 17, 'js_senza_ricerca': 4, 'ricerca_post': 1}
