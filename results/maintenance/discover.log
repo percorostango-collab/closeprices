@@ -1,23 +1,5 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/closeprices/closeprices/server/cli.py", line 90, in <module>
-    main()
-  File "/home/runner/work/closeprices/closeprices/server/cli.py", line 72, in main
-    print(catalogs.discover_all(conn, fetcher, robots))
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/closeprices/closeprices/server/catalogs.py", line 104, in discover_all
-    save_profile(conn, t, prof)
-  File "/home/runner/work/closeprices/closeprices/server/catalogs.py", line 83, in save_profile
-    conn.execute("INSERT OR REPLACE INTO site_profiles(chain,base,status,search_url,search_param,hidden,checked_at,note) "
-  File "/home/runner/work/closeprices/closeprices/server/db.py", line 213, in execute
-    return self._cursor(self._post([(q, args)])[0])
-                        ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/closeprices/closeprices/server/db.py", line 186, in _post
-    raise DatabaseError(f"connessione a Turso non riuscita ({type(e).__name__}): controlla PV_TURSO_URL") from None
-server.db.DatabaseError: connessione a Turso non riuscita (ConnectionError): controlla PV_TURSO_URL
 Conad: usabile
-Esselunga: senza_ricerca
+Esselunga: bloccato
 Carrefour: bloccato
 EasyCoop: bloccato
 CoopShop: js_senza_ricerca
@@ -54,4 +36,42 @@ DOK: senza_ricerca
 Despar Centro Sud: senza_ricerca
 Coop Sardegna: senza_ricerca
 Famila Sicilia / Ciaospesa: senza_ricerca
-D’Ambros: bloccato
+D’Ambros: senza_ricerca
+Mercatò: senza_ricerca
+Il Gigante: senza_ricerca
+Emisfero: senza_ricerca
+Galassia: senza_ricerca
+Italmark: senza_ricerca
+Pan: senza_ricerca
+Sole365: senza_ricerca
+MD: senza_ricerca
+Elite / Super Elite: senza_ricerca
+Sapore di Mare: senza_ricerca
+Despar: senza_ricerca
+Gelmarket: senza_ricerca
+Pewex: senza_ricerca
+Oasi: senza_ricerca
+Cicalia: senza_ricerca
+Cortilia: senza_ricerca
+NaturaSì: bloccato
+Eataly Italia: senza_ricerca
+Bofrost: usabile
+Eismann: usabile
+Biobottega: usabile
+Selex — prodotti a marchio: senza_ricerca
+ALDI: senza_ricerca
+Lidl: senza_ricerca
+DPiù: senza_ricerca
+MD — sito diretto: senza_ricerca
+Rossetto: senza_ricerca
+Despar Aspiag — offerte: usabile
+Gelmarket — catalogo: senza_ricerca
+Coop a casa — Unicoop Etruria (negozio online): usabile
+SpesaSicura: usabile
+ABC Food Service: bloccato
+Rossofine Food: bloccato
+Zaino Food: usabile
+IMA SpA: ricerca_post
+Conad — spesa online: senza_ricerca
+Esselunga — spesa online: bloccato
+{'usabile': 14, 'bloccato': 16, 'js_senza_ricerca': 4, 'senza_ricerca': 41, 'ricerca_post': 1}
