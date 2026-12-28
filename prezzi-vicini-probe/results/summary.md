@@ -1,22 +1,22 @@
-# Esito della sonda — 2026-12-21 12:55 UTC
+# Esito della sonda — 2026-12-28 14:10 UTC
 
 ## Cataloghi
 
-Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
+Siti provati: **63**. Con il codice a barre confermato nella scheda: **1**.
 
 | Esito | Siti |
 |---|---|
-| nessun_form_ricerca | 38 |
-| bloccato_waf_o_robots_illeggibile | 14 |
+| nessun_form_ricerca | 36 |
+| bloccato_waf_o_robots_illeggibile | 17 |
 | js_senza_form_ricerca | 4 |
 | nessun_candidato | 3 |
-| bloccato | 3 |
-| scheda_senza_codice | 1 |
+| bloccato | 2 |
+| codice_text | 1 |
 
 | Sito | Esito | Ricerca | Dettaglio |
 |---|---|---|---|
+| Todis a Casa | codice_text | https://todisacasa.it/ricerca | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: codice_text; San Pellegrino: nessun_candidato; Barilla |
 | EasyCoop | bloccato | - |  |
-| Iper Tosano — La Tua Spesa | bloccato | - |  |
 | Iperal | bloccato | - |  |
 | Alì / Alìper — Alìperme | bloccato_waf_o_robots_illeggibile | - |  |
 | Basko | bloccato_waf_o_robots_illeggibile | - |  |
@@ -26,6 +26,9 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Coop a casa — Unicoop Etruria | bloccato_waf_o_robots_illeggibile | - |  |
 | DPiù | bloccato_waf_o_robots_illeggibile | - |  |
 | Despar Sicilia (shop regionale) (fuori registro) | bloccato_waf_o_robots_illeggibile | - |  |
+| Esselunga | bloccato_waf_o_robots_illeggibile | - |  |
+| Iper Tosano — La Tua Spesa | bloccato_waf_o_robots_illeggibile | - |  |
+| Italmark | bloccato_waf_o_robots_illeggibile | - |  |
 | Migross — eMigross | bloccato_waf_o_robots_illeggibile | - |  |
 | NaturaSì | bloccato_waf_o_robots_illeggibile | - |  |
 | Prezzemolo & Vitale | bloccato_waf_o_robots_illeggibile | - |  |
@@ -36,9 +39,9 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | CoopShop | js_senza_form_ricerca | - |  |
 | Ipertriscount | js_senza_form_ricerca | - |  |
 | PIM | js_senza_form_ricerca | - |  |
-| Conad | nessun_candidato | https://www.conad.it/ | Uliveto: nessun_candidato; Sant'Anna: nessun_candidato; Nutella: nessun_candidato;  |
-| Despar Aspiag — offerte | nessun_candidato | https://www.despar.it/it/punti-vendita/ | Uliveto: nessun_candidato; Sant'Anna: nessun_candidato; Nutella: nessun_candidato;  |
-| Oasi / Tigre | nessun_candidato | https://www.oasitigre.it/ | Uliveto: nessun_candidato; Sant'Anna: nessun_candidato; Nutella: nessun_candidato;  |
+| Conad | nessun_candidato | https://www.conad.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Ba |
+| Despar Aspiag — offerte | nessun_candidato | https://www.despar.it/it/punti-vendita/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Ba |
+| Oasi / Tigre | nessun_candidato | https://www.oasitigre.it/ | Barilla: nessun_candidato; Ferrero: nessun_candidato; Ferrero Technical Services Srl: nessun_candidato; San Pellegrino: nessun_candidato; Ba |
 | ALDI | nessun_form_ricerca | - |  |
 | Coop Sardegna | nessun_form_ricerca | - |  |
 | Coop.fi — Unicoop Firenze | nessun_form_ricerca | - |  |
@@ -53,7 +56,6 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Eataly Italia | nessun_form_ricerca | - |  |
 | Elite / Super Elite | nessun_form_ricerca | - |  |
 | Emisfero | nessun_form_ricerca | - |  |
-| Esselunga | nessun_form_ricerca | - |  |
 | Eurospin Online | nessun_form_ricerca | - |  |
 | Famila Sicilia / Ciaospesa | nessun_form_ricerca | - |  |
 | Galassia | nessun_form_ricerca | - |  |
@@ -61,7 +63,6 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Gelmarket — catalogo | nessun_form_ricerca | - |  |
 | Il Gigante | nessun_form_ricerca | - |  |
 | Iper — IperDrive | nessun_form_ricerca | - |  |
-| Italmark | nessun_form_ricerca | - |  |
 | Lidl | nessun_form_ricerca | - |  |
 | MD | nessun_form_ricerca | - |  |
 | MD — sito diretto | nessun_form_ricerca | - |  |
@@ -77,7 +78,6 @@ Siti provati: **63**. Con il codice a barre confermato nella scheda: **0**.
 | Sapore di Mare | nessun_form_ricerca | - |  |
 | Sole365 | nessun_form_ricerca | - |  |
 | Unes / U2 / il Viaggiator Goloso | nessun_form_ricerca | - |  |
-| Todis a Casa | scheda_senza_codice | https://todisacasa.it/ricerca | Uliveto: nessun_candidato; Sant'Anna: nessun_candidato; Nutella: nessun_candidato;  |
 
 ## Le schede prodotto espongono codice a barre e prezzo? (misura decisiva)
 
@@ -85,19 +85,19 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 
 | Esito | Catene |
 |---|---|
-| ne_codice_ne_prezzo | 23 |
-| sitemap_non_provata | 17 |
+| ne_codice_ne_prezzo | 20 |
+| sitemap_non_provata | 19 |
 | nessuna_scheda_in_sitemap | 13 |
 | sitemap_non_leggibile | 8 |
+| solo_codice | 1 |
 | solo_prezzo | 1 |
 | codice_e_prezzo | 1 |
 
 | Catena | Esito | Schede lette | Con codice | Con prezzo | Esempio |
 |---|---|---|---|---|---|
-| Lidl | codice_e_prezzo | 3 | 1 | 3 | Sansevieria - Lidl | 4335619207509 (structured) | 7.99 |
+| Lidl | codice_e_prezzo | 2 | 1 | 2 | MILA'S WORLD | Bocconcini in salsa per g | 4335619397996 (structured) | 5.99 |
 | ALDI | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | CTS | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
-| Conad | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Coop Sardegna | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Coop.fi — Unicoop Firenze | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | CoopShop | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
@@ -106,11 +106,9 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Despar a Casa | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Dodecà | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | D’Ambros | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
-| Esselunga | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Eurospin Online | ne_codice_ne_prezzo | 1 | 0 | 0 |  |
 | Gelmarket — catalogo | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Ipertriscount | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
-| Italmark | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Nonna Isa Shop | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | PIM | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
 | Pam — Pam a Casa | ne_codice_ne_prezzo | 3 | 0 | 0 |  |
@@ -139,6 +137,7 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | Oasi / Tigre | sitemap_non_leggibile | - | - | - |  |
 | Pewex | sitemap_non_leggibile | - | - | - |  |
 | Sacoph | sitemap_non_leggibile | - | - | - |  |
+| Conad | solo_codice | 3 | 1 | 0 | Conad.it: il sito ufficiale dedicato ai  | 8003170012141 (json) | - |
 | Eataly Italia | solo_prezzo | 3 | 0 | 3 |  |
 | Alì / Alìper — Alìperme | - | - | - | - |  |
 | Basko | - | - | - | - |  |
@@ -149,8 +148,10 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 | DPiù | - | - | - | - |  |
 | Despar Sicilia (shop regionale) | - | - | - | - |  |
 | EasyCoop | - | - | - | - |  |
+| Esselunga | - | - | - | - |  |
 | Iper Tosano — La Tua Spesa | - | - | - | - |  |
 | Iperal | - | - | - | - |  |
+| Italmark | - | - | - | - |  |
 | Migross — eMigross | - | - | - | - |  |
 | NaturaSì | - | - | - | - |  |
 | Prezzemolo & Vitale | - | - | - | - |  |
@@ -162,38 +163,44 @@ Per ogni catena: 3 schede prese dalla sitemap, senza cercare nulla. 'codice' = G
 
 | Codice | Trovato | Nome | Marca coincide | Prezzi segnalati | HTTP Open Prices |
 |---|---|---|---|---|---|
-| 8008490000021 | True | Acqua minerale naturale | True | None | None ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15) |
-| 8020141800002 | True | Acqua minerale naturale Sant'Anna | True | None | None ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15) |
-| 8001620014172 | True | Acqua naturale | True | 0 | 200  |
-| 80134091 | True | Acqua minerale effervescente naturale | True | 0 | 200  |
-| 80412021 | True | Acqua minerale naturale frizzante | True | 0 | 200  |
-| 80331926 | True | Acqua Minerale Effervescence Naturale | True | 0 | 200  |
-| 8017596003126 | True | Frollini con gocce di cioccolato | True | None | None ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15) |
-| 3017620422003 | True | Nutella | True | None | None ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15) |
-| 5449000000996 | True | Coca-Cola | True | None | None ReadTimeout: HTTPSConnectionPool(host='prices.openfoodfacts.org', port=443): Read timed out. (read timeout=15) |
+| 8076809523547 | True | Pesto Rosso | True | 69 | 200  |
+| 8000500426494 | True | Nutella senza lattosio e senza glutine | True | 101 | 200  |
+| 8000500310427 | True | Nutella B-ready | True | 49 | 200  |
+| 8002270014901 | True | Acqua San Pellegrino | True | 5 | 200  |
+| 8076809513722 | True | Basilico | True | 22 | 200  |
+| 8000500435731 | True | Barretta Protein arachidi, mandorle e caramello salato | True | 11 | 200  |
+| 8000500435670 | True | Protein arachidi e cioccolato fondente extra | True | 10 | 200  |
+| 8000500179864 | True | Nutella | True | 17 | 200  |
+| 8013355999143 | True | Gocciole chocolate | True | 2 | 200  |
+| 8076809517706 | True | BAIOCCHI NOCCIOLA &CACAO SNACK 336g | True | 44 | 200  |
+| 8000500269169 | True | Kinder Cards Confezione da 5 | True | 45 | 200  |
+| 8000500267035 | True | Kinder Delice confezione singola | True | 2 | 200  |
 
 ## Campione di prodotti
 
 ```
-pagina 1: HTTP 503, 0 prodotti, scelti 0 (totale 0)
-campione automatico insufficiente: uso data/golden.json
-8008490000021 | Uliveto | Acqua Minerale Naturale Uliveto | 1500ml
-8020141800002 | Sant'Anna | Acqua minerale naturale | 1,5 l
-8001620014172 | San Benedetto | Acqua Minerale Naturale | 1,5 L
-80134091 | Ferrarelle | Acqua Minerale | 1,5 l
-80412021 | Lete | Acqua minerale naturale frizzante | 1,5 l
-80331926 | Santagata | Acqua Minerale Effervescence Naturale | 1,5 l
-8017596003126 | Dolciando |  | None
-3017620422003 | Nutella | Nutella | 750 g
-5449000000996 | Coca-Cola | Coca-Cola | 330 ml
+pagina 1: HTTP 200, 100 prodotti, scelti 10 (totale 10)
+pagina 2: HTTP 200, 100 prodotti, scelti 2 (totale 12)
+8076809523547 | Barilla | Pesto Rosso | 200 g
+8000500426494 | Ferrero | Nutella senza lattosio e senza glutine | 350 g
+8000500310427 | Ferrero Technical Services Srl | Nutella B-ready | 304 g
+8002270014901 | San Pellegrino | Acqua San Pellegrino | 1 L
+8076809513722 | Barilla | Basilico | 400 g
+8000500435731 | Eat Natural | Barretta Protein arachidi, mandorle e caramello salato | 3 x 40 g
+8000500435670 | Eat Natural | Protein arachidi e cioccolato fondente extra | 3 x 40 g
+8000500179864 | Ferrero | Nutella | 600g
+8013355999143 | Pavesi | Gocciole chocolate | 500 g
+8076809517706 | Mulino Bianco | BAIOCCHI NOCCIOLA &CACAO SNACK 336g | 336 g
+8000500269169 | Kinder | Kinder Cards Confezione da 5 | 128 g
+8000500267035 | Ferrero Technical Services Srl | Kinder Delice confezione singola | 39 g
 ```
 
 ## OpenStreetMap: supermercati entro 5 km dal centro
 
 | Città | Supermercati | con brand:wikidata | con brand | solo nome | Errore |
 |---|---|---|---|---|---|
-| Milano | - | - | - | - | overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError |
-| Roma | - | - | - | - | overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError |
-| Napoli | - | - | - | - | overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError; overpass-api.de ConnectionError; overpass.kumi.systems JSONDecodeError; overpass.private.coffee JSONDecodeError |
+| Milano | 267 | 195 | 198 | 68 |  |
+| Roma | 310 | 171 | 182 | 118 |  |
+| Napoli | 99 | 44 | 45 | 46 |  |
 
-Richieste totali: 285
+Richieste totali: 297
